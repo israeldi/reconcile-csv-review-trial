@@ -6,7 +6,10 @@ source row behind duplicate-reference groups. Export the evidence as CSV or as a
 ZIP containing the CSV and JSON review details. Processing stays in your browser;
 Reconcile does not upload the contents of your files.
 
-**[Try it now with your own CSVs — free, 25 data rows per file](https://html-classic.itch.zone/html/21140822/index.html?v=1796545012)**
+**[Try the current free browser trial on the product page](https://idiego612.itch.io/reconcile-csv-review)**
+
+The product page links the current hosted trial and paid release. The source in
+this repository is the **1.1.1 trial** described below.
 
 This repository contains the complete source and ready-to-open `index.html` for
 the free **1.1.1 browser trial**. It starts empty; a fictional sample is available
