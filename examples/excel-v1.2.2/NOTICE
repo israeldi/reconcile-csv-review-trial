@@ -1,0 +1,47 @@
+Reconcile — Invoice & Payment CSV Review
+Free browser trial of manual edition 1.1.1
+
+Derived from Reconcile source commit:
+a7149febee6112c01a6743a61b462b43fcabfaaf
+
+This distribution retains the Apache License, Version 2.0.
+The deterministic matching rules and synthetic CSV sample inputs are unchanged.
+Report context and CSV export columns were extended as described below.
+No upstream NOTICE file was present in the source snapshot.
+
+Changes made on 2026-11-24:
+- Removed optional AI controls, runtime imports and Firebase configuration.
+- Embedded the synthetic examples, JavaScript and styles into one HTML file.
+- Replaced sample fetches with local embedded sample text.
+- Added a restrictive no-network content policy and a visible license notice.
+- Added packaging instructions, source provenance and verification scripts.
+
+Changes made on 2026-12-06 (version 1.1.0):
+- Captured the selected reference, amount and currency column names per result.
+- Appended those names, any default currency, exact-ID rules, blank-ID rules and
+  per-source blank-ID row counts to each exported evidence row.
+- Preserved existing CSV column order, evidence rows, matching and amounts.
+- Updated sample output, regression checks and release documentation.
+
+Changes made on 2026-12-06 (version 1.1.1):
+- Retained the published 1.1.0 CSV schema and all nine appended context columns.
+- Added a ZIP export pairing that CSV with per-run JSON details including
+  column positions, source row counts and separate empty/whitespace-only counts.
+- Retired the opposite fictional source on the first successful personal import
+  while preserving failed imports and independently pending file reads.
+- Closed and cleared stale evidence dialogs when a review is invalidated.
+- Merged regression checks from both development branches and added CSV/JSON
+  agreement checks. Matching, amount parsing and arithmetic remain unchanged.
+
+AI assistance was used to develop the code, documentation and packaging.
+The distributed application does not call an AI service.
+
+This notice is informational and does not modify the Apache-2.0 license.
+
+Free browser trial changes on 2026-12-06:
+- Reused the paid 1.1.1 engine without changing its bytes or matching rules.
+- Limited all UI imports to 25 parsed data rows per CSV, rejecting larger inputs
+  before source/result changes. No source rows are silently truncated.
+- Started with empty sources; retained explicit sample, mapping and evidence tools.
+- Added truthful trial limits and input scope to JSON exports; CSV schema unchanged.
+- Added a store link and trial disclosure; no analytics or file uploads were added.

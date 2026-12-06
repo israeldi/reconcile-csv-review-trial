@@ -11,6 +11,12 @@ Reconcile does not upload the contents of your files.
 The product page links the current hosted trial and paid release. The source in
 this repository is the **1.1.1 trial** described below.
 
+**[Try the Excel workbook example for v1.2.2](https://github.com/israeldi/reconcile-csv-review-trial/blob/main/examples/excel-v1.2.2/README.md)** —
+Download a fictional two-sheet workbook, trace a USD 20 difference, and inspect
+the recorded CSV/JSON evidence and 52-second walkthrough.
+[Download all example files as a ZIP](https://github.com/israeldi/reconcile-csv-review-trial/raw/refs/heads/main/examples/excel-v1.2.2/reconcile-excel-walkthrough-v1.2.2.zip).
+The example uses the linked v1.2.2 hosted trial; the app source here remains v1.1.1.
+
 This repository contains the complete source and ready-to-open `index.html` for
 the free **1.1.1 browser trial**. It starts empty; a fictional sample is available
 inside the app. Each input needs a header and 1–25 parsed data rows. The header
