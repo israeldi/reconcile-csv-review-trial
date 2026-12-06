@@ -1,21 +1,35 @@
-# Reconcile — invoice and payment CSV review
+# Reconcile — invoice and payment review
 
-**Review two CSV exports that already share an exact invoice or payment reference.**
-Map the columns, see missing references and amount differences, and inspect every
-source row behind duplicate-reference groups. Export the evidence as CSV or as a
-ZIP containing the CSV and JSON review details. Processing stays in your browser;
-Reconcile does not upload the contents of your files.
+**Compare invoice and payment exports, then trace exceptions to their original rows.**
+The current hosted product accepts supported Excel workbooks, delimited text
+and pasted tables. It reviews exact shared references, amount differences and
+customer-ID flags, with customer details, dates and memos available as context.
+File contents are processed in your browser.
 
-**[Try the current free browser trial on the product page](https://idiego612.itch.io/reconcile-csv-review)**
+**[Try the current free browser trial](https://idiego612.itch.io/reconcile-csv-review)** —
+25 selected rows per source. The optional prepared full download is US$9 minimum
+once and supports 10,000 selected rows per source.
 
-The product page links the current hosted trial and paid release. The source in
-this repository is the **1.1.1 trial** described below.
+## Follow a worked example
+
+**[The amounts match. Why does this payment still need review? — v1.3.0](https://github.com/israeldi/reconcile-csv-review-trial/blob/main/examples/customer-id-v1.3.0/README.md)**
+Two tiny fictional CSVs show a USD 100 invoice and payment with differing
+customer-ID text, plus a separate USD 20 amount difference. Copy the inputs,
+inspect the actual screenshot and recorded exports, and reproduce the review.
+Different IDs prompt investigation; they do not prove different real-world
+customers.
 
 **[Try the Excel workbook example for v1.2.2](https://github.com/israeldi/reconcile-csv-review-trial/blob/main/examples/excel-v1.2.2/README.md)** —
 Download a fictional two-sheet workbook, trace a USD 20 difference, and inspect
 the recorded CSV/JSON evidence and 52-second walkthrough.
 [Download all example files as a ZIP](https://github.com/israeldi/reconcile-csv-review-trial/raw/refs/heads/main/examples/excel-v1.2.2/reconcile-excel-walkthrough-v1.2.2.zip).
 The example uses the linked v1.2.2 hosted trial; the app source here remains v1.1.1.
+
+## Application source in this repository: v1.1.1
+
+The hosted product and versioned examples above describe their stated releases.
+The source and instructions below are the earlier **v1.1.1 CSV trial**. Use the
+linked hosted trial for XLSX, pasted tables and the v1.3.0 customer-context view.
 
 This repository contains the complete source and ready-to-open `index.html` for
 the free **1.1.1 browser trial**. It starts empty; a fictional sample is available
