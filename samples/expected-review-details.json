@@ -1,0 +1,115 @@
+{
+  "format": "reconcile-review-details",
+  "formatVersion": 1,
+  "applicationVersion": "1.1.1",
+  "evidenceReport": "reconcile-evidence-report.csv",
+  "sourceFiles": {
+    "left": {
+      "label": "A — Reference",
+      "name": "invoices.csv",
+      "dataRowCount": 9,
+      "blankIdRows": {
+        "total": 0,
+        "empty": 0,
+        "whitespaceOnly": 0
+      },
+      "selectedColumns": {
+        "reference": {
+          "position": 1,
+          "name": "Invoice ID"
+        },
+        "amount": {
+          "position": 3,
+          "name": "Invoice total"
+        },
+        "currency": {
+          "mode": "column",
+          "position": 4,
+          "name": "Currency"
+        }
+      },
+      "parserWarnings": []
+    },
+    "right": {
+      "label": "B — Comparison",
+      "name": "payments.csv",
+      "dataRowCount": 9,
+      "blankIdRows": {
+        "total": 0,
+        "empty": 0,
+        "whitespaceOnly": 0
+      },
+      "selectedColumns": {
+        "reference": {
+          "position": 1,
+          "name": "Reference"
+        },
+        "amount": {
+          "position": 3,
+          "name": "Amount received"
+        },
+        "currency": {
+          "mode": "column",
+          "position": 4,
+          "name": "CCY"
+        }
+      },
+      "parserWarnings": []
+    }
+  },
+  "matchingRules": {
+    "referenceComparison": "Exact string equality: case, leading zeros and all spaces are preserved. Nonblank references are never trimmed or normalized.",
+    "blankReferenceDefinition": "An empty string, or a nonempty string for which JavaScript String.prototype.trim() returns an empty string. This includes whitespace such as spaces, tabs and non-breaking spaces; a zero-width space (U+200B) is not removed by trim().",
+    "blankReferenceHandling": "Each blank-reference source row is an individual invalid record; blank references are never matched to one another.",
+    "duplicateReferences": "Repeated nonblank references remain ambiguous groups; records are not automatically paired, summed, netted or allocated.",
+    "amountComparison": "Exact signed integer cents represented as decimal strings. At most two decimal places; no rounding, tolerance or currency conversion.",
+    "currencyComparison": "Currency cells are trimmed and uppercased. A selected default is used only when no currency column is mapped; a blank mapped currency is invalid.",
+    "groupDifference": "Comparison B minus reference A, only for valid one-to-one pairs in the same currency. The report records each group difference once."
+  },
+  "countDefinitions": {
+    "dataRowCount": "Parsed data records, excluding the header and skipped empty physical lines. A quoted multiline record counts once.",
+    "blankIdRows": "Counts in the selected reference column: total = empty + whitespaceOnly. A nonblank ID with surrounding spaces is not blank.",
+    "columnPosition": "One-based position in the source CSV header; name preserves the original header text.",
+    "sourceLine": "Physical starting line of each original CSV record, not a renumbered data-row index."
+  },
+  "csvExport": {
+    "reportFormatVersion": "1.1.0",
+    "encoding": "UTF-8 with BOM",
+    "formulaSensitiveText": "Formula-sensitive cells have a protective leading apostrophe in the CSV. Original source values remain in the application evidence view.",
+    "scope": "Every source row is exported, regardless of the current screen filter or search."
+  },
+  "summary": {
+    "sourceRows": {
+      "left": 9,
+      "right": 9
+    },
+    "recordCount": 9,
+    "counts": {
+      "matched": 2,
+      "amount_mismatch": 1,
+      "currency_mismatch": 1,
+      "missing_left": 1,
+      "missing_right": 1,
+      "ambiguous_duplicate": 2,
+      "invalid": 1
+    },
+    "matchedGrossByCurrency": {
+      "USD": "173000"
+    },
+    "matchedNetByCurrency": {
+      "USD": "173000"
+    },
+    "amountMismatchDeltaByCurrency": {
+      "USD": "-2000"
+    }
+  },
+  "limitation": "A comparison aid, not proof of payment status, source authenticity or accounting accuracy. Keep the original files and review exceptions.",
+  "applicationEdition": "free-browser-trial",
+  "trialLimits": {
+    "dataRowsPerFile": 25,
+    "bytesPerFile": 5242880,
+    "columnsPerFile": 100,
+    "oversizedInputHandling": "The whole input is rejected; rows are never silently truncated."
+  },
+  "inputScope": "The report covers all rows in the supplied CSVs. Those CSVs may be subsets of larger exports; Reconcile does not establish that they contain every business record."
+}

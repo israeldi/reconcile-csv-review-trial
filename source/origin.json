@@ -1,0 +1,34 @@
+{
+  "sourceCommit": "a7149febee6112c01a6743a61b462b43fcabfaaf",
+  "files": {
+    "dist/engine.js": "9ef39485bb45b9f094fb259461951cae4cd33250bc619ce538e3c2cf8cfc2962",
+    "dist/app.js": "04ff969f4cbb943dca65a1ea56cb7f20f888220c0ac9a097ac5af691bd1a5796",
+    "dist/index.html": "fe315bfe749115f9f9c99b916c232ec3663db90e1f6015b0fcb6535e4792e325",
+    "dist/styles.css": "63887f8b0fe2d32b45674bbe57e1bb1ceaaea2848f27b56fdb33ff8026032d61",
+    "dist/samples/invoices.csv": "2444303b82c3f9a9b6f998c81cad418cf9ad594d2d27de6de57ae34fa3940a9c",
+    "dist/samples/payments.csv": "5da5e10c7c001340368d3e6ceeeedc1d979af879f8472ff294d50b63e5e1414a",
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  "editionChanges": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-06",
+      "files": [
+        "source/engine.js",
+        "source/app.js"
+      ],
+      "description": "Capture selected column names, exact-ID and blank-ID rules, and per-source blank-ID counts; append report context columns. Matching, parsing, totals and sample inputs unchanged."
+    },
+    {
+      "version": "1.1.1",
+      "date": "2026-12-06",
+      "description": "Retain the published 1.1.0 CSV context schema and bytes. Add detailed mapping/count snapshots plus a ZIP pairing the CSV and JSON details. Port tested safeguards that retire the opposite fictional source on personal import and clear stale evidence dialogs; preserve pending concurrent imports."
+    }
+  ],
+  "trialBaseline": {
+    "applicationVersion": "1.1.1",
+    "paidHtmlSha256": "214deaacd4bc04e832312af875bae3bc9459cb8f7e67f6523f0f59e69766e6b7",
+    "engineSha256": "753fa9d735c6985e1ac0c7274392e9439208f6503742503941effc388f5957ed",
+    "description": "Free 25-data-row browser trial; engine unchanged, app import cap and JSON edition context added."
+  }
+}
