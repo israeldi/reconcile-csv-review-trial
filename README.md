@@ -1,0 +1,178 @@
+# Reconcile — invoice and payment CSV review
+
+**Review two CSV exports that already share an exact invoice or payment reference.**
+Map the columns, see missing references and amount differences, and inspect every
+source row behind duplicate-reference groups. Export the evidence as CSV or as a
+ZIP containing the CSV and JSON review details. Processing stays in your browser;
+Reconcile does not upload the contents of your files.
+
+**[Try it now with your own CSVs — free, 25 data rows per file](https://html-classic.itch.zone/html/21140822/index.html?v=1796545012)**
+
+This repository contains the complete source and ready-to-open `index.html` for
+the free **1.1.1 browser trial**. It starts empty; a fictional sample is available
+inside the app. Each input needs a header and 1–25 parsed data rows. The header
+does not count toward the cap. Input with a 26th data row is rejected in full;
+the app never silently truncates an import.
+
+### When this fits
+
+Use Reconcile when you have an invoice CSV and a payment CSV with the same
+reference value on each corresponding record, amounts with at most two decimal
+places, and an explicit or selected supported currency. Reference matching preserves case, spaces and
+leading zeros. Duplicate references are flagged for manual review rather than
+automatically paired or summed. A finding describes only the records you supply.
+
+It does not allocate lump-sum or partial payments, infer missing references, use
+fuzzy matching, convert currencies, connect to a bank, or read Excel/PDF files.
+It is a manual review tool, not an accounting or payment-status certification.
+
+### Free source and the prepared full edition
+
+| Option | Data rows per input CSV | What you receive |
+| --- | ---: | --- |
+| Free browser trial / this repository | 25 | The hosted trial, readable source, full column mapping and evidence exports, fictional fixtures, tests and build script. |
+| [Prepared full edition — US$9 minimum](https://idiego612.itch.io/reconcile-csv-review/purchase) | 10,000 | The prepared standalone app, source, documentation, samples and tests. |
+
+Both editions limit each CSV to **5 MiB and 100 columns** and use the same
+comparison engine. The trial source is **Apache-2.0**: you may use and modify it
+under that license, including changing the row cap. The cap is an interface
+setting, **not DRM**. Buying the full edition is optional; it provides the
+prepared 10,000-row package. This repository does not include that paid package
+or its full-edition standalone HTML.
+
+### Source, rebuild and tests
+
+Application files are in `source/`; `index.html` bundles them with the fictional
+sample data and license text. No package installation or network access is
+required to build or run the tests. From a checkout of this repository, with
+Python 3 and Node.js installed:
+
+```sh
+python3 build.py
+node --test tests/*.test.mjs
+```
+
+The build recreates `index.html`, `SHA256SUMS`, and separate browser/source ZIPs.
+Generated ZIPs are ignored by Git. To preview the checkout over local HTTP:
+
+```sh
+python3 -m http.server 8000
+```
+
+Then open `http://localhost:8000/` in a desktop browser. Direct file opening,
+mobile, Safari and Firefox have not been verified; see the precise check scope
+in [VERIFICATION.md](VERIFICATION.md). The original technical documentation
+continues below.
+
+Created by Israel ([idiego612](https://idiego612.itch.io/)). AI assistance was
+used in development, documentation and packaging. The application makes no AI
+service calls. [LICENSE](LICENSE) and [NOTICE](NOTICE) preserve the license and
+source provenance.
+
+---
+
+## Use the trial
+
+1. Open the hosted trial, or extract the browser ZIP and open `index.html`
+   in a modern desktop browser with JavaScript enabled.
+2. Choose, drop or paste two UTF-8 comma-separated CSV files, each with a header
+   and **1–25 data rows**. The trial begins empty. **Load fictional sample** is
+   available if you want to inspect an example first.
+3. Confirm the reference, amount and optional currency columns. Select a
+   supported default currency if there is no currency column.
+4. Compare, inspect the original source rows behind any finding, and download
+   either the CSV or **CSV + review details** ZIP.
+5. **Clear files** removes working data. Refresh also starts the trial empty.
+
+Reconcile processes your file contents in this browser; it does not upload them.
+The application has no analytics, AI runtime, server processing, browser-storage
+calls or external resource dependencies. The hosting platform still serves the
+page and may handle ordinary visit analytics; that is separate from Reconcile's
+file processing. The purchase link opens the store in another tab. Selected
+original files are not overwritten. Your device, browser extensions and browser
+download/sync settings remain outside this application's control.
+
+## Exact limits and counting
+
+Each source allows **25 parsed data rows, 5 MiB (5,242,880 bytes), and 100
+columns**. A UTF-8 BOM is accepted. The header is not a data row. Empty physical
+lines outside quoted values are skipped with a parser warning. A quoted
+multiline record counts once. A row with an empty reference still counts and
+is reviewed as invalid. Headers must be nonblank and unique.
+
+The entire input is rejected if it exceeds the row limit. It is never silently
+truncated; any previously loaded sources and review remain intact. An invalid
+or header-only CSV is also rejected. After a successful source or mapping
+change, the previous review is cleared and both exports remain disabled until
+another comparison. Adding personal data clears the opposite fictional source
+so real data is not silently compared against the sample.
+
+If you prepare subsets, select records covering the same references from both
+sources. Findings describe only the rows you supply. The trial cannot determine
+whether the supplied CSVs contain all records from your business.
+
+## Same comparison and exports
+
+The paid 1.1.1 engine is reused byte-for-byte. Nonblank references match exactly,
+including case, spaces and leading zeros. Empty or whitespace-only references
+are individual invalid records. Amounts use signed integer cents, at most two
+decimal places and no rounding. Currency codes are normalized as documented in
+the in-app method. No fuzzy matching, payment allocation, exchange conversion,
+bank connection, XLSX, PDF or OCR processing is provided. Duplicate references
+remain ambiguous groups and are never automatically summed or paired.
+
+Valid trial inputs retain the full mapping, evidence and export workflow. The
+CSV keeps schema **1.1.0**, with one evidence row per supplied source row and the
+same selected-column/matching-rule/blank-count context as the full app. Repeated
+source-level blank counts are **not values to sum across rows**. The CSV uses
+UTF-8 with BOM, quoting and protective apostrophes for spreadsheet-sensitive
+text. Preserve the original files when reviewing results.
+
+The ZIP pairs `reconcile-evidence-report.csv` with
+`reconcile-review-details.json`. JSON adds `applicationEdition`, `trialLimits`
+and `inputScope` to the normal 1.1.1 details, making the trial's cap and supplied
+input scope explicit. It retains selected header names/positions, counts,
+matching rules and the result summary. No business result or payment status is
+certified by this software.
+
+## Full edition and license
+
+The paid prepared download accepts up to **10,000 data rows per CSV**, with the
+same 5 MiB and 100-column limits. It includes the standalone app, documentation,
+source, samples and tests. The price is US$9 minimum; there is no subscription,
+account requirement for the application itself, or promised managed service.
+
+The trial remains **Apache-2.0**, with `LICENSE` and `NOTICE`. AI assistance was
+used in development and documentation; the app makes no AI calls. The trial cap
+is a browser-interface limit, not DRM or an access-control guarantee. The paid
+release files were not modified to build this trial.
+
+## Packages, fixtures and rebuilding
+
+The browser ZIP contains root `index.html`, this README, verification notes,
+LICENSE and NOTICE.
+This repository and the generated source ZIP additionally contain readable
+source, tests, examples and the standard-library builder. Neither contains the
+paid application ZIP or its full-edition standalone HTML. Previously generated
+ZIPs are excluded from this repository; the sample CSV and JSON outputs remain
+available as separate files.
+
+In the source package, `samples/trial-25-invoices.csv` and
+`samples/trial-25-payments.csv` are fictional 25-row inputs. Expected result:
+**24 matched groups, one amount difference, 50 source rows, USD +0.01 known
+difference**. `samples/trial-26-invoices.csv` must be rejected completely. The
+original fictional nine-row-per-source example remains available in-app.
+
+Only developers rebuilding the source need Python 3 and Node.js:
+
+```sh
+python3 build.py
+node --test tests/*.test.mjs
+```
+
+The builder uses included files only and creates reproducible browser and
+source ZIPs with fixed timestamps. `VERIFICATION.md` records the actual check
+scope. The trial passed a desktop Chromium check over HTTP, including native file
+selection, paste rejection, exports, the 25/26-row boundary and the purchase
+link. Direct file:// opening, mobile layouts, Safari and Firefox were not
+verified; packaging all assets inline does not itself prove compatibility.
