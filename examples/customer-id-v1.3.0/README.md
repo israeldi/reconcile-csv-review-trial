@@ -4,6 +4,8 @@ An invoice and a payment can share a reference, amount and currency while their 
 
 **Try it:** open the [current free Reconcile trial](https://idiego612.itch.io/reconcile-csv-review), then load the two tiny CSVs below. This walkthrough records **Reconcile v1.3.0** results from December 6, 2026. For that exact release, use the [v1.3.0 standalone trial](https://html-classic.itch.zone/html/21163371/index.html?v=1796593509).
 
+[Watch the 43-second demonstration](https://www.youtube.com/shorts/uKzbPlkYGkc) or [read the illustrated tutorial](https://idiego612.itch.io/reconcile-csv-review/devlog/1838889/reconcile-v13-equal-amounts-can-still-need-review). Both follow the fictional v1.3.0 example below.
+
 ## The two decisions
 
 | Reference | Invoice | Payment | Customer-ID text | Recorded outcome |
