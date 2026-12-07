@@ -51,6 +51,10 @@ the recorded CSV/JSON evidence and 52-second walkthrough.
 The example uses its linked v1.2.2 hosted trial. Current source is in
 `releases/v1.3.0/`; the root application files preserve v1.1.1.
 
+**[Month-end reconciliation checklist: missing and duplicate references](examples/month-end-reconciliation/README.md)** —
+Free manual Excel exercise with exact-reference count formulas, two fictional CSVs
+and seven expected review groups. Use the same inputs in the current browser trial.
+
 ## Historical root application source: v1.1.1
 
 The hosted product and versioned examples above describe their stated releases.
