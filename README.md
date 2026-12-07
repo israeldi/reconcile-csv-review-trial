@@ -6,9 +6,34 @@ and pasted tables. It reviews exact shared references, amount differences and
 customer-ID flags, with customer details, dates and memos available as context.
 File contents are processed in your browser.
 
-**[Try the current free browser trial](https://idiego612.itch.io/reconcile-csv-review)** —
+**[Try the current free browser trial](https://reconcile-spreadsheet-review.idiego612.chatgpt.site/try/)** —
 25 selected rows per source. The optional prepared full download is US$9 minimum
 once and supports 10,000 selected rows per source.
+
+## Current application source — v1.3.0
+
+**[Inspect the current free source and instructions](https://github.com/israeldi/reconcile-csv-review-trial/blob/main/releases/v1.3.0/README.md)** —
+Excel workbook, delimited-text and pasted-table import; customer-context review;
+readable modules, bundled `index.html`, fictional fixtures, tests and licenses.
+The files in `releases/v1.3.0/` are an unchanged copy of the published free
+v1.3.0 source package. Its [checksums](https://github.com/israeldi/reconcile-csv-review-trial/blob/main/releases/v1.3.0/SHA256SUMS) and
+[verification notes](https://github.com/israeldi/reconcile-csv-review-trial/blob/main/releases/v1.3.0/VERIFICATION.md) travel with the code.
+[Download the same source ZIP](https://reconcile-spreadsheet-review.idiego612.chatgpt.site/downloads/reconcile-free-trial-v1.3.0-source.zip).
+
+From a checkout, serve the current trial locally with Python 3:
+
+```sh
+python3 -m http.server 8000 --directory releases/v1.3.0
+```
+
+Then open `http://localhost:8000/` in a desktop browser. The prepared free trial
+allows 25 selected data rows per source; its source limit is editable under
+Apache-2.0. It needs no paid keys or runtime service. Bundled ExcelJS carries
+its MIT license and third-party notices. The optional US$9 minimum prepared
+full package supports 10,000 selected rows per source.
+
+The root application files and the instructions below preserve the historical
+v1.1.1 CSV trial. Start with the versioned source above for the current product.
 
 ## Follow a worked example
 
@@ -23,13 +48,15 @@ customers.
 Download a fictional two-sheet workbook, trace a USD 20 difference, and inspect
 the recorded CSV/JSON evidence and 52-second walkthrough.
 [Download all example files as a ZIP](https://github.com/israeldi/reconcile-csv-review-trial/raw/refs/heads/main/examples/excel-v1.2.2/reconcile-excel-walkthrough-v1.2.2.zip).
-The example uses the linked v1.2.2 hosted trial; the app source here remains v1.1.1.
+The example uses its linked v1.2.2 hosted trial. Current source is in
+`releases/v1.3.0/`; the root application files preserve v1.1.1.
 
-## Application source in this repository: v1.1.1
+## Historical root application source: v1.1.1
 
 The hosted product and versioned examples above describe their stated releases.
-The source and instructions below are the earlier **v1.1.1 CSV trial**. Use the
-linked hosted trial for XLSX, pasted tables and the v1.3.0 customer-context view.
+The root source and instructions below are the earlier **v1.1.1 CSV trial**.
+Use [the current source](https://github.com/israeldi/reconcile-csv-review-trial/blob/main/releases/v1.3.0/README.md) or the linked hosted trial for
+XLSX, pasted tables and the v1.3.0 customer-context view.
 
 This repository contains the complete source and ready-to-open `index.html` for
 the free **1.1.1 browser trial**. It starts empty; a fictional sample is available
