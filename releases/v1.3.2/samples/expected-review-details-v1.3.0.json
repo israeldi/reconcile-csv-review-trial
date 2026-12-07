@@ -1,0 +1,689 @@
+{
+  "format": "reconcile-review-details",
+  "formatVersion": 3,
+  "applicationVersion": "1.3.0",
+  "evidenceReport": "reconcile-evidence-report.csv",
+  "sourceFiles": {
+    "left": {
+      "label": "A — Reference",
+      "name": "invoices.csv",
+      "dataRowCount": 9,
+      "blankIdRows": {
+        "total": 0,
+        "empty": 0,
+        "whitespaceOnly": 0
+      },
+      "selectedColumns": {
+        "reference": {
+          "position": 1,
+          "name": "Invoice ID"
+        },
+        "amount": {
+          "position": 3,
+          "name": "Invoice total"
+        },
+        "currency": {
+          "mode": "column",
+          "position": 4,
+          "name": "Currency"
+        }
+      },
+      "parserWarnings": [],
+      "provenance": {
+        "format": "csv",
+        "sheet": null,
+        "headerRow": 1,
+        "startRow": 2,
+        "endRow": 10,
+        "rowMeaning": "physical text line"
+      },
+      "settings": {
+        "referenceRule": "exact",
+        "amountConvention": "dot",
+        "formulaPolicy": "reject",
+        "referenceFormat": "raw"
+      },
+      "warnings": [],
+      "disclosures": [],
+      "transformations": [
+        {
+          "row": 2,
+          "changes": [
+            {
+              "field": "amount",
+              "original": "1,250.00",
+              "interpreted": "1250.00"
+            }
+          ]
+        }
+      ],
+      "rowErrors": [
+        {
+          "row": 10,
+          "field": "amount",
+          "error": "Amount does not match the selected decimal-point format, or has more than two decimal places."
+        }
+      ]
+    },
+    "right": {
+      "label": "B — Comparison",
+      "name": "payments.csv",
+      "dataRowCount": 9,
+      "blankIdRows": {
+        "total": 0,
+        "empty": 0,
+        "whitespaceOnly": 0
+      },
+      "selectedColumns": {
+        "reference": {
+          "position": 1,
+          "name": "Reference"
+        },
+        "amount": {
+          "position": 3,
+          "name": "Amount received"
+        },
+        "currency": {
+          "mode": "column",
+          "position": 4,
+          "name": "CCY"
+        }
+      },
+      "parserWarnings": [],
+      "provenance": {
+        "format": "csv",
+        "sheet": null,
+        "headerRow": 1,
+        "startRow": 2,
+        "endRow": 10,
+        "rowMeaning": "physical text line"
+      },
+      "settings": {
+        "referenceRule": "exact",
+        "amountConvention": "dot",
+        "formulaPolicy": "reject",
+        "referenceFormat": "raw"
+      },
+      "warnings": [],
+      "disclosures": [],
+      "transformations": [],
+      "rowErrors": []
+    }
+  },
+  "matchingRules": {
+    "referenceComparison": "Exact equality after the recorded import interpretation. Original and comparison references are retained separately in the CSV.",
+    "blankReferenceDefinition": "An empty string, or a nonempty string for which JavaScript String.prototype.trim() returns an empty string. This includes whitespace such as spaces, tabs and non-breaking spaces; a zero-width space (U+200B) is not removed by trim().",
+    "blankReferenceHandling": "Each blank-reference source row is an individual invalid record; blank references are never matched to one another.",
+    "duplicateReferences": "Repeated nonblank references remain ambiguous groups; records are not automatically paired, summed, netted or allocated.",
+    "amountComparison": "Exact signed integer cents after the recorded decimal-convention interpretation. No rounding or exchange-rate conversion.",
+    "currencyComparison": "Currency cells are trimmed and uppercased. A selected default is used only when no currency column is mapped; a blank mapped currency is invalid.",
+    "groupDifference": "Comparison B minus reference A, only for valid one-to-one pairs in the same currency. The report records each group difference once."
+  },
+  "countDefinitions": {
+    "dataRowCount": "Records in the selected source table and row range; blank rows are skipped with disclosure.",
+    "blankIdRows": "Counts in the selected reference column: total = empty + whitespaceOnly. A nonblank ID with surrounding spaces is not blank.",
+    "columnPosition": "One-based position in the selected source table.",
+    "sourceRow": "Original worksheet row for XLSX; physical starting text line for delimited files. See each source import record.",
+    "financialStatus": "The unchanged matching engine status describes reference, amount and currency comparison. Context flags are recorded separately.",
+    "needsReview": "A group needs review when its financial status is not matched or it has a context review flag. UI matched counts exclude flagged groups."
+  },
+  "csvExport": {
+    "reportFormatVersion": "1.3.0",
+    "encoding": "UTF-8 with BOM",
+    "formulaSensitiveText": "Formula-sensitive cells have a protective leading apostrophe in the CSV. Original source values remain in the application evidence view.",
+    "scope": "Every row in the selected source tables/ranges is exported, regardless of the results filter. Excluded rows and import settings are recorded separately."
+  },
+  "summary": {
+    "sourceRows": {
+      "left": 9,
+      "right": 9
+    },
+    "recordCount": 9,
+    "counts": {
+      "matched": 2,
+      "amount_mismatch": 1,
+      "currency_mismatch": 1,
+      "missing_left": 1,
+      "missing_right": 1,
+      "ambiguous_duplicate": 2,
+      "invalid": 1
+    },
+    "matchedGrossByCurrency": {
+      "USD": "173000"
+    },
+    "matchedNetByCurrency": {
+      "USD": "173000"
+    },
+    "amountMismatchDeltaByCurrency": {
+      "USD": "-2000"
+    }
+  },
+  "limitation": "A comparison aid, not proof of payment status, source authenticity or accounting accuracy. Keep the original files and review exceptions.",
+  "matchingEngineVersion": "1.1.1",
+  "applicationEdition": "full",
+  "inputScope": "The review covers the selected tables and ranges. It does not establish completeness of the business records or the correctness of cached spreadsheet formulas.",
+  "valueRepresentations": {
+    "textFiles": "Field text is preserved after decoding the declared/BOM-detected encoding and parsing quoting.",
+    "workbooks": "Source fields contain underlying cell values rendered as text, not a screenshot of Excel formatting. Mapped-cell metadata retains cell type, source numeric text when available, number format, saved formula/result, and supported displayed-ID text.",
+    "comparison": "Original and interpreted reference/amount values are separate. The report does not reproduce workbook layout or attach the source file."
+  },
+  "contextReview": {
+    "version": "1.0.0",
+    "columns": {
+      "left": {
+        "customerId": {
+          "status": "not_found",
+          "matches": []
+        },
+        "customerName": {
+          "status": "not_found",
+          "matches": []
+        },
+        "invoiceDate": {
+          "status": "not_found",
+          "matches": []
+        },
+        "clearingDate": {
+          "status": "not_found",
+          "matches": []
+        },
+        "paymentDate": {
+          "status": "not_found",
+          "matches": []
+        },
+        "memo": {
+          "status": "not_found",
+          "matches": []
+        }
+      },
+      "right": {
+        "customerId": {
+          "status": "not_found",
+          "matches": []
+        },
+        "customerName": {
+          "status": "not_found",
+          "matches": []
+        },
+        "invoiceDate": {
+          "status": "not_found",
+          "matches": []
+        },
+        "clearingDate": {
+          "status": "not_found",
+          "matches": []
+        },
+        "paymentDate": {
+          "status": "not_found",
+          "matches": []
+        },
+        "memo": {
+          "status": "not_found",
+          "matches": []
+        }
+      }
+    },
+    "summary": {
+      "totalGroups": 9,
+      "flaggedGroups": 0,
+      "matchedWithFlags": 0,
+      "reviewGroups": 7,
+      "cleanMatchedGroups": 2,
+      "sameCustomerIdTextGroups": 0,
+      "differentCustomerIdTextGroups": 0,
+      "customerIdNotAssessedGroups": 9
+    },
+    "rules": {
+      "customerId": "Recognizable unambiguous customer-ID columns are compared as exact original text for one-to-one groups only. Different values are advisory: source systems may use different ID namespaces. Missing, blank, ambiguous, formula-derived or unsafe values are not evidence of equal identity.",
+      "otherFields": "Names, invoice dates, clearing dates, payment dates and memos are original review context; they are not validated or used to explain a monetary difference."
+    },
+    "groups": [
+      {
+        "record": 1,
+        "comparisonReference": "INV-1001",
+        "financialStatus": "matched",
+        "needsReview": false,
+        "customerIdAssessment": {
+          "status": "not_assessed",
+          "reason": "An explicit customer-ID column was not recognized on both sides. Customer identity was not checked."
+        },
+        "flags": [],
+        "fields": [
+          {
+            "key": "customerId",
+            "label": "Customer ID",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "customerName",
+            "label": "Customer name",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "invoiceDate",
+            "label": "Invoice date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "clearingDate",
+            "label": "Clearing date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "paymentDate",
+            "label": "Payment date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "memo",
+            "label": "Memo / description",
+            "left": [],
+            "right": []
+          }
+        ]
+      },
+      {
+        "record": 2,
+        "comparisonReference": "INV-1002",
+        "financialStatus": "matched",
+        "needsReview": false,
+        "customerIdAssessment": {
+          "status": "not_assessed",
+          "reason": "An explicit customer-ID column was not recognized on both sides. Customer identity was not checked."
+        },
+        "flags": [],
+        "fields": [
+          {
+            "key": "customerId",
+            "label": "Customer ID",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "customerName",
+            "label": "Customer name",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "invoiceDate",
+            "label": "Invoice date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "clearingDate",
+            "label": "Clearing date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "paymentDate",
+            "label": "Payment date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "memo",
+            "label": "Memo / description",
+            "left": [],
+            "right": []
+          }
+        ]
+      },
+      {
+        "record": 3,
+        "comparisonReference": "INV-1003",
+        "financialStatus": "amount_mismatch",
+        "needsReview": true,
+        "customerIdAssessment": {
+          "status": "not_assessed",
+          "reason": "An explicit customer-ID column was not recognized on both sides. Customer identity was not checked."
+        },
+        "flags": [],
+        "fields": [
+          {
+            "key": "customerId",
+            "label": "Customer ID",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "customerName",
+            "label": "Customer name",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "invoiceDate",
+            "label": "Invoice date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "clearingDate",
+            "label": "Clearing date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "paymentDate",
+            "label": "Payment date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "memo",
+            "label": "Memo / description",
+            "left": [],
+            "right": []
+          }
+        ]
+      },
+      {
+        "record": 4,
+        "comparisonReference": "INV-1004",
+        "financialStatus": "missing_right",
+        "needsReview": true,
+        "customerIdAssessment": {
+          "status": "not_assessed",
+          "reason": "An explicit customer-ID column was not recognized on both sides. Customer identity was not checked."
+        },
+        "flags": [],
+        "fields": [
+          {
+            "key": "customerId",
+            "label": "Customer ID",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "customerName",
+            "label": "Customer name",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "invoiceDate",
+            "label": "Invoice date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "clearingDate",
+            "label": "Clearing date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "paymentDate",
+            "label": "Payment date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "memo",
+            "label": "Memo / description",
+            "left": [],
+            "right": []
+          }
+        ]
+      },
+      {
+        "record": 5,
+        "comparisonReference": "INV-1005",
+        "financialStatus": "currency_mismatch",
+        "needsReview": true,
+        "customerIdAssessment": {
+          "status": "not_assessed",
+          "reason": "An explicit customer-ID column was not recognized on both sides. Customer identity was not checked."
+        },
+        "flags": [],
+        "fields": [
+          {
+            "key": "customerId",
+            "label": "Customer ID",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "customerName",
+            "label": "Customer name",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "invoiceDate",
+            "label": "Invoice date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "clearingDate",
+            "label": "Clearing date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "paymentDate",
+            "label": "Payment date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "memo",
+            "label": "Memo / description",
+            "left": [],
+            "right": []
+          }
+        ]
+      },
+      {
+        "record": 6,
+        "comparisonReference": "INV-1006",
+        "financialStatus": "ambiguous_duplicate",
+        "needsReview": true,
+        "customerIdAssessment": {
+          "status": "not_assessed",
+          "reason": "An explicit customer-ID column was not recognized on both sides. Customer identity was not checked."
+        },
+        "flags": [],
+        "fields": [
+          {
+            "key": "customerId",
+            "label": "Customer ID",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "customerName",
+            "label": "Customer name",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "invoiceDate",
+            "label": "Invoice date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "clearingDate",
+            "label": "Clearing date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "paymentDate",
+            "label": "Payment date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "memo",
+            "label": "Memo / description",
+            "left": [],
+            "right": []
+          }
+        ]
+      },
+      {
+        "record": 7,
+        "comparisonReference": "INV-1007",
+        "financialStatus": "ambiguous_duplicate",
+        "needsReview": true,
+        "customerIdAssessment": {
+          "status": "not_assessed",
+          "reason": "An explicit customer-ID column was not recognized on both sides. Customer identity was not checked."
+        },
+        "flags": [],
+        "fields": [
+          {
+            "key": "customerId",
+            "label": "Customer ID",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "customerName",
+            "label": "Customer name",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "invoiceDate",
+            "label": "Invoice date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "clearingDate",
+            "label": "Clearing date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "paymentDate",
+            "label": "Payment date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "memo",
+            "label": "Memo / description",
+            "left": [],
+            "right": []
+          }
+        ]
+      },
+      {
+        "record": 8,
+        "comparisonReference": "INV-1008",
+        "financialStatus": "invalid",
+        "needsReview": true,
+        "customerIdAssessment": {
+          "status": "not_assessed",
+          "reason": "An explicit customer-ID column was not recognized on both sides. Customer identity was not checked."
+        },
+        "flags": [],
+        "fields": [
+          {
+            "key": "customerId",
+            "label": "Customer ID",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "customerName",
+            "label": "Customer name",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "invoiceDate",
+            "label": "Invoice date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "clearingDate",
+            "label": "Clearing date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "paymentDate",
+            "label": "Payment date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "memo",
+            "label": "Memo / description",
+            "left": [],
+            "right": []
+          }
+        ]
+      },
+      {
+        "record": 9,
+        "comparisonReference": "INV-1099",
+        "financialStatus": "missing_left",
+        "needsReview": true,
+        "customerIdAssessment": {
+          "status": "not_assessed",
+          "reason": "An explicit customer-ID column was not recognized on both sides. Customer identity was not checked."
+        },
+        "flags": [],
+        "fields": [
+          {
+            "key": "customerId",
+            "label": "Customer ID",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "customerName",
+            "label": "Customer name",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "invoiceDate",
+            "label": "Invoice date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "clearingDate",
+            "label": "Clearing date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "paymentDate",
+            "label": "Payment date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "memo",
+            "label": "Memo / description",
+            "left": [],
+            "right": []
+          }
+        ]
+      }
+    ]
+  },
+  "editionLimits": {
+    "dataRowsPerSource": 10000,
+    "bytesPerFile": 5242880,
+    "columnsPerTable": 100
+  }
+}
