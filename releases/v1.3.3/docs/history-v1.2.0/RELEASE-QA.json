@@ -1,0 +1,59 @@
+{
+  "version": "1.2.0",
+  "date": "2026-12-06",
+  "automated": {
+    "command": "node --test tests/*.test.mjs tests/*.test.js connectors/*.test.mjs",
+    "passed": 142,
+    "failed": 0,
+    "skipped": 0
+  },
+  "nativeDraft": {
+    "projectId": 5534950,
+    "uploadId": 21152190,
+    "trialHtmlSha256": "5f5ad7bd3b6ca6be76848ff7c2973a2220ef7674daf4e5fe90111c360fd8da52",
+    "workbookAutoImport": {
+      "sourceRows": 4,
+      "matchedGroups": 1,
+      "amountMismatchGroups": 1,
+      "deltaCurrency": "USD",
+      "deltaCents": "-2000"
+    },
+    "twoTextFormatsAutoImport": {
+      "sourceRows": 4,
+      "matchedGroups": 1,
+      "amountMismatchGroups": 1,
+      "deltaCurrency": "EUR",
+      "deltaCents": "-2000"
+    },
+    "nativeExportDownloadCompleted": true,
+    "nativeExportReopened": false
+  },
+  "scope": "Local engine/import/UI gates plus mocked Google reader. No live OAuth/customer data or revenue is established.",
+  "publicNativeSmoke": {
+    "fixture": "two-tables-happy.xlsx",
+    "action": "One Add my records file selection",
+    "automaticBothSources": true,
+    "worksheets": [
+      "Invoices",
+      "Payments"
+    ],
+    "sourceRows": 4,
+    "coveredRows": 4,
+    "matchedGroups": 1,
+    "amountMismatchGroups": 1,
+    "deltaCurrency": "USD",
+    "deltaCents": -2000,
+    "evidence": {
+      "reference": "00123",
+      "invoiceWorksheetRow": 4,
+      "paymentWorksheetRow": 2,
+      "invoiceOriginalAmount": "920",
+      "paymentOriginalAmount": "900"
+    },
+    "settingsCollapsed": true,
+    "numericReferenceInterpretationDisclosed": true,
+    "testedAppHtmlSha256": "576b3bfc8ed57bf519f02428b85183c3cb567331a2b3b095b215e2fa8def36b6",
+    "uploadId": 21152579,
+    "projectId": 5530024
+  }
+}

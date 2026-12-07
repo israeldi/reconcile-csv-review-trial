@@ -15,15 +15,21 @@ A reproducible fictional example shows how different export ordering creates
 10 missing-reference groups in a small selection. The aligned sample keeps
 the duplicate-reference warning and USD 20 amount difference visible.
 
-## Current application source — v1.3.2
+## Current application source — v1.3.3
 
-**[Inspect the current free source and instructions](https://github.com/israeldi/reconcile-csv-review-trial/blob/main/releases/v1.3.2/README.md)** —
+**[Inspect the current free source and instructions](https://github.com/israeldi/reconcile-csv-review-trial/blob/main/releases/v1.3.3/README.md)** —
 Excel workbook, delimited-text and pasted-table import; customer-context review;
 readable modules, bundled `index.html`, fictional fixtures, tests and licenses.
-The files in `releases/v1.3.2/` are an unchanged copy of the published free
-v1.3.2 source package. Its [checksums](https://github.com/israeldi/reconcile-csv-review-trial/blob/main/releases/v1.3.2/SHA256SUMS) and
-[verification notes](https://github.com/israeldi/reconcile-csv-review-trial/blob/main/releases/v1.3.2/VERIFICATION.md) travel with the code.
-[Download the same source ZIP](https://reconcile-spreadsheet-review.idiego612.chatgpt.site/downloads/reconcile-free-trial-v1.3.2-source.zip).
+The files in `releases/v1.3.3/` are an unchanged copy of the published free
+v1.3.3 source package. Its [checksums](https://github.com/israeldi/reconcile-csv-review-trial/blob/main/releases/v1.3.3/SHA256SUMS) and
+[verification notes](https://github.com/israeldi/reconcile-csv-review-trial/blob/main/releases/v1.3.3/VERIFICATION.md) travel with the code.
+[Download the same source ZIP](https://reconcile-spreadsheet-review.idiego612.chatgpt.site/downloads/reconcile-free-trial-v1.3.3-source.zip).
+
+**v1.3.3 fixes two-file assignment when a filename contains both role words:**
+when `invoice-payments.csv` is selected together with `invoices.csv`, the clear
+invoice filename takes the invoice side in either selection order. This keeps
+payment-minus-invoice differences and exported source roles consistent. Filenames
+remain hints: confirm the labeled source cards when names are ambiguous.
 
 **v1.3.2 adds a purchase link inside the trial's row-limit dialog:** it appears
 only for a current row-limit error with 26–10,000 selected rows. The existing
@@ -39,7 +45,7 @@ or **Clear files**. Matching rules, export formats and edition limits are unchan
 From a checkout, serve the current trial locally with Python 3:
 
 ```sh
-python3 -m http.server 8000 --directory releases/v1.3.2
+python3 -m http.server 8000 --directory releases/v1.3.3
 ```
 
 Then open `http://localhost:8000/` in a desktop browser. The prepared free trial
@@ -65,7 +71,7 @@ Download a fictional two-sheet workbook, trace a USD 20 difference, and inspect
 the recorded CSV/JSON evidence and 52-second walkthrough.
 [Download all example files as a ZIP](https://github.com/israeldi/reconcile-csv-review-trial/raw/refs/heads/main/examples/excel-v1.2.2/reconcile-excel-walkthrough-v1.2.2.zip).
 The example uses its linked v1.2.2 hosted trial. Current source is in
-`releases/v1.3.2/`; the root application files preserve v1.1.1.
+`releases/v1.3.3/`; the root application files preserve v1.1.1.
 
 **[Month-end reconciliation checklist: missing and duplicate references](examples/month-end-reconciliation/README.md)** —
 Free manual Excel exercise with exact-reference count formulas, two fictional CSVs
@@ -75,7 +81,7 @@ and seven expected review groups. Use the same inputs in the current browser tri
 
 The hosted product and versioned examples above describe their stated releases.
 The root source and instructions below are the earlier **v1.1.1 CSV trial**.
-Use [the current source](https://github.com/israeldi/reconcile-csv-review-trial/blob/main/releases/v1.3.2/README.md) or the linked hosted trial for
+Use [the current source](https://github.com/israeldi/reconcile-csv-review-trial/blob/main/releases/v1.3.3/README.md) or the linked hosted trial for
 XLSX, pasted tables and customer-context review.
 
 This repository contains the complete source and ready-to-open `index.html` for
@@ -246,3 +252,4 @@ scope. The trial passed a desktop Chromium check over HTTP, including native fil
 selection, paste rejection, exports, the 25/26-row boundary and the purchase
 link. Direct file:// opening, mobile layouts, Safari and Firefox were not
 verified; packaging all assets inline does not itself prove compatibility.
+
