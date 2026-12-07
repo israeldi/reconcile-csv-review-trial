@@ -1,0 +1,2658 @@
+{
+  "format": "reconcile-review-details",
+  "formatVersion": 3,
+  "applicationVersion": "1.3.0",
+  "evidenceReport": "reconcile-evidence-report.csv",
+  "sourceFiles": {
+    "left": {
+      "label": "A — Reference",
+      "name": "invoices-original.csv",
+      "dataRowCount": 31,
+      "blankIdRows": {
+        "total": 0,
+        "empty": 0,
+        "whitespaceOnly": 0
+      },
+      "selectedColumns": {
+        "reference": {
+          "position": 1,
+          "name": "Invoice Reference"
+        },
+        "amount": {
+          "position": 2,
+          "name": "Amount"
+        },
+        "currency": {
+          "mode": "column",
+          "position": 3,
+          "name": "Currency"
+        }
+      },
+      "parserWarnings": [],
+      "provenance": {
+        "format": "csv",
+        "kind": "delimited",
+        "name": "invoices-original.csv",
+        "sheetName": null,
+        "sheetIndex": null,
+        "rowMeaning": "physical starting text line",
+        "delimiter": ",",
+        "encoding": "utf-8",
+        "selection": {
+          "sheet": 0,
+          "headerRow": 1,
+          "startRow": 2,
+          "endRow": 32,
+          "startColumn": 1,
+          "endColumn": 5
+        },
+        "sourceUsedRange": {
+          "startRow": 1,
+          "endRow": 32,
+          "startColumn": 1,
+          "endColumn": 5
+        },
+        "sourceRowCount": 32,
+        "importedRowCount": 31,
+        "excludedRowCount": 0,
+        "sourceColumns": [
+          {
+            "name": "Invoice Reference",
+            "position": 1
+          },
+          {
+            "name": "Amount",
+            "position": 2
+          },
+          {
+            "name": "Currency",
+            "position": 3
+          },
+          {
+            "name": "Customer ID",
+            "position": 4
+          },
+          {
+            "name": "Original Export Row",
+            "position": 5
+          }
+        ],
+        "columnRangeExplicit": false,
+        "warnings": []
+      },
+      "settings": {
+        "referenceRule": "exact",
+        "amountConvention": "dot",
+        "formulaPolicy": "reject",
+        "referenceFormat": "raw"
+      },
+      "warnings": [],
+      "disclosures": [],
+      "transformations": [],
+      "rowErrors": []
+    },
+    "right": {
+      "label": "B — Comparison",
+      "name": "payments-original.csv",
+      "dataRowCount": 31,
+      "blankIdRows": {
+        "total": 0,
+        "empty": 0,
+        "whitespaceOnly": 0
+      },
+      "selectedColumns": {
+        "reference": {
+          "position": 1,
+          "name": "Invoice Reference"
+        },
+        "amount": {
+          "position": 2,
+          "name": "Amount"
+        },
+        "currency": {
+          "mode": "column",
+          "position": 3,
+          "name": "Currency"
+        }
+      },
+      "parserWarnings": [],
+      "provenance": {
+        "format": "csv",
+        "kind": "delimited",
+        "name": "payments-original.csv",
+        "sheetName": null,
+        "sheetIndex": null,
+        "rowMeaning": "physical starting text line",
+        "delimiter": ",",
+        "encoding": "utf-8",
+        "selection": {
+          "sheet": 0,
+          "headerRow": 1,
+          "startRow": 2,
+          "endRow": 32,
+          "startColumn": 1,
+          "endColumn": 5
+        },
+        "sourceUsedRange": {
+          "startRow": 1,
+          "endRow": 32,
+          "startColumn": 1,
+          "endColumn": 5
+        },
+        "sourceRowCount": 32,
+        "importedRowCount": 31,
+        "excludedRowCount": 0,
+        "sourceColumns": [
+          {
+            "name": "Invoice Reference",
+            "position": 1
+          },
+          {
+            "name": "Amount",
+            "position": 2
+          },
+          {
+            "name": "Currency",
+            "position": 3
+          },
+          {
+            "name": "Customer ID",
+            "position": 4
+          },
+          {
+            "name": "Original Export Row",
+            "position": 5
+          }
+        ],
+        "columnRangeExplicit": false,
+        "warnings": []
+      },
+      "settings": {
+        "referenceRule": "exact",
+        "amountConvention": "dot",
+        "formulaPolicy": "reject",
+        "referenceFormat": "raw"
+      },
+      "warnings": [],
+      "disclosures": [],
+      "transformations": [],
+      "rowErrors": []
+    }
+  },
+  "matchingRules": {
+    "referenceComparison": "Exact equality after the recorded import interpretation. Original and comparison references are retained separately in the CSV.",
+    "blankReferenceDefinition": "An empty string, or a nonempty string for which JavaScript String.prototype.trim() returns an empty string. This includes whitespace such as spaces, tabs and non-breaking spaces; a zero-width space (U+200B) is not removed by trim().",
+    "blankReferenceHandling": "Each blank-reference source row is an individual invalid record; blank references are never matched to one another.",
+    "duplicateReferences": "Repeated nonblank references remain ambiguous groups; records are not automatically paired, summed, netted or allocated.",
+    "amountComparison": "Exact signed integer cents after the recorded decimal-convention interpretation. No rounding or exchange-rate conversion.",
+    "currencyComparison": "Currency cells are trimmed and uppercased. A selected default is used only when no currency column is mapped; a blank mapped currency is invalid.",
+    "groupDifference": "Comparison B minus reference A, only for valid one-to-one pairs in the same currency. The report records each group difference once."
+  },
+  "countDefinitions": {
+    "dataRowCount": "Records in the selected source table and row range; blank rows are skipped with disclosure.",
+    "blankIdRows": "Counts in the selected reference column: total = empty + whitespaceOnly. A nonblank ID with surrounding spaces is not blank.",
+    "columnPosition": "One-based position in the selected source table.",
+    "sourceRow": "Original worksheet row for XLSX; physical starting text line for delimited files. See each source import record.",
+    "financialStatus": "The unchanged matching engine status describes reference, amount and currency comparison. Context flags are recorded separately.",
+    "needsReview": "A group needs review when its financial status is not matched or it has a context review flag. UI matched counts exclude flagged groups."
+  },
+  "csvExport": {
+    "reportFormatVersion": "1.3.0",
+    "encoding": "UTF-8 with BOM",
+    "formulaSensitiveText": "Formula-sensitive cells have a protective leading apostrophe in the CSV. Original source values remain in the application evidence view.",
+    "scope": "Every row in the selected source tables/ranges is exported, regardless of the results filter. Excluded rows and import settings are recorded separately."
+  },
+  "summary": {
+    "sourceRows": {
+      "left": 31,
+      "right": 31
+    },
+    "recordCount": 30,
+    "counts": {
+      "matched": 28,
+      "amount_mismatch": 1,
+      "currency_mismatch": 0,
+      "missing_left": 0,
+      "missing_right": 0,
+      "ambiguous_duplicate": 1,
+      "invalid": 0
+    },
+    "matchedGrossByCurrency": {
+      "USD": "324800"
+    },
+    "matchedNetByCurrency": {
+      "USD": "324800"
+    },
+    "amountMismatchDeltaByCurrency": {
+      "USD": "-2000"
+    }
+  },
+  "limitation": "A comparison aid, not proof of payment status, source authenticity or accounting accuracy. Keep the original files and review exceptions.",
+  "matchingEngineVersion": "1.1.1",
+  "applicationEdition": "full-application-source-simulation",
+  "inputScope": "The review covers the selected tables and ranges. It does not establish completeness of the business records or the correctness of cached spreadsheet formulas.",
+  "valueRepresentations": {
+    "textFiles": "Field text is preserved after decoding the declared/BOM-detected encoding and parsing quoting.",
+    "workbooks": "Source fields contain underlying cell values rendered as text, not a screenshot of Excel formatting. Mapped-cell metadata retains cell type, source numeric text when available, number format, saved formula/result, and supported displayed-ID text.",
+    "comparison": "Original and interpreted reference/amount values are separate. The report does not reproduce workbook layout or attach the source file."
+  },
+  "contextReview": {
+    "version": "1.0.0",
+    "columns": {
+      "left": {
+        "customerId": {
+          "status": "identified",
+          "matches": [
+            {
+              "column": 4,
+              "header": "Customer ID"
+            }
+          ]
+        },
+        "customerName": {
+          "status": "not_found",
+          "matches": []
+        },
+        "invoiceDate": {
+          "status": "not_found",
+          "matches": []
+        },
+        "clearingDate": {
+          "status": "not_found",
+          "matches": []
+        },
+        "paymentDate": {
+          "status": "not_found",
+          "matches": []
+        },
+        "memo": {
+          "status": "not_found",
+          "matches": []
+        }
+      },
+      "right": {
+        "customerId": {
+          "status": "identified",
+          "matches": [
+            {
+              "column": 4,
+              "header": "Customer ID"
+            }
+          ]
+        },
+        "customerName": {
+          "status": "not_found",
+          "matches": []
+        },
+        "invoiceDate": {
+          "status": "not_found",
+          "matches": []
+        },
+        "clearingDate": {
+          "status": "not_found",
+          "matches": []
+        },
+        "paymentDate": {
+          "status": "not_found",
+          "matches": []
+        },
+        "memo": {
+          "status": "not_found",
+          "matches": []
+        }
+      }
+    },
+    "summary": {
+      "totalGroups": 30,
+      "flaggedGroups": 0,
+      "matchedWithFlags": 0,
+      "reviewGroups": 2,
+      "cleanMatchedGroups": 28,
+      "sameCustomerIdTextGroups": 29,
+      "differentCustomerIdTextGroups": 0,
+      "customerIdNotAssessedGroups": 1
+    },
+    "rules": {
+      "customerId": "Recognizable unambiguous customer-ID columns are compared as exact original text for one-to-one groups only. Different values are advisory: source systems may use different ID namespaces. Missing, blank, ambiguous, formula-derived or unsafe values are not evidence of equal identity.",
+      "otherFields": "Names, invoice dates, clearing dates, payment dates and memos are original review context; they are not validated or used to explain a monetary difference."
+    },
+    "groups": [
+      {
+        "record": 1,
+        "comparisonReference": "INV-001",
+        "financialStatus": "matched",
+        "needsReview": false,
+        "customerIdAssessment": {
+          "status": "same",
+          "reason": "Customer ID source text agrees exactly. This does not establish that the sources use the same ID system or validate customer identity."
+        },
+        "flags": [],
+        "fields": [
+          {
+            "key": "customerId",
+            "label": "Customer ID",
+            "left": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 2,
+                "rawValue": "CUST-001",
+                "value": "CUST-001",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-001"
+                }
+              }
+            ],
+            "right": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 27,
+                "rawValue": "CUST-001",
+                "value": "CUST-001",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-001"
+                }
+              }
+            ]
+          },
+          {
+            "key": "customerName",
+            "label": "Customer name",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "invoiceDate",
+            "label": "Invoice date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "clearingDate",
+            "label": "Clearing date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "paymentDate",
+            "label": "Payment date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "memo",
+            "label": "Memo / description",
+            "left": [],
+            "right": []
+          }
+        ]
+      },
+      {
+        "record": 2,
+        "comparisonReference": "INV-002",
+        "financialStatus": "matched",
+        "needsReview": false,
+        "customerIdAssessment": {
+          "status": "same",
+          "reason": "Customer ID source text agrees exactly. This does not establish that the sources use the same ID system or validate customer identity."
+        },
+        "flags": [],
+        "fields": [
+          {
+            "key": "customerId",
+            "label": "Customer ID",
+            "left": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 3,
+                "rawValue": "CUST-002",
+                "value": "CUST-002",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-002"
+                }
+              }
+            ],
+            "right": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 28,
+                "rawValue": "CUST-002",
+                "value": "CUST-002",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-002"
+                }
+              }
+            ]
+          },
+          {
+            "key": "customerName",
+            "label": "Customer name",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "invoiceDate",
+            "label": "Invoice date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "clearingDate",
+            "label": "Clearing date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "paymentDate",
+            "label": "Payment date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "memo",
+            "label": "Memo / description",
+            "left": [],
+            "right": []
+          }
+        ]
+      },
+      {
+        "record": 3,
+        "comparisonReference": "INV-003",
+        "financialStatus": "matched",
+        "needsReview": false,
+        "customerIdAssessment": {
+          "status": "same",
+          "reason": "Customer ID source text agrees exactly. This does not establish that the sources use the same ID system or validate customer identity."
+        },
+        "flags": [],
+        "fields": [
+          {
+            "key": "customerId",
+            "label": "Customer ID",
+            "left": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 4,
+                "rawValue": "CUST-003",
+                "value": "CUST-003",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-003"
+                }
+              }
+            ],
+            "right": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 29,
+                "rawValue": "CUST-003",
+                "value": "CUST-003",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-003"
+                }
+              }
+            ]
+          },
+          {
+            "key": "customerName",
+            "label": "Customer name",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "invoiceDate",
+            "label": "Invoice date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "clearingDate",
+            "label": "Clearing date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "paymentDate",
+            "label": "Payment date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "memo",
+            "label": "Memo / description",
+            "left": [],
+            "right": []
+          }
+        ]
+      },
+      {
+        "record": 4,
+        "comparisonReference": "INV-004",
+        "financialStatus": "matched",
+        "needsReview": false,
+        "customerIdAssessment": {
+          "status": "same",
+          "reason": "Customer ID source text agrees exactly. This does not establish that the sources use the same ID system or validate customer identity."
+        },
+        "flags": [],
+        "fields": [
+          {
+            "key": "customerId",
+            "label": "Customer ID",
+            "left": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 5,
+                "rawValue": "CUST-004",
+                "value": "CUST-004",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-004"
+                }
+              }
+            ],
+            "right": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 30,
+                "rawValue": "CUST-004",
+                "value": "CUST-004",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-004"
+                }
+              }
+            ]
+          },
+          {
+            "key": "customerName",
+            "label": "Customer name",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "invoiceDate",
+            "label": "Invoice date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "clearingDate",
+            "label": "Clearing date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "paymentDate",
+            "label": "Payment date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "memo",
+            "label": "Memo / description",
+            "left": [],
+            "right": []
+          }
+        ]
+      },
+      {
+        "record": 5,
+        "comparisonReference": "INV-005",
+        "financialStatus": "ambiguous_duplicate",
+        "needsReview": true,
+        "customerIdAssessment": {
+          "status": "not_assessed",
+          "reason": "This group does not contain exactly one row on each side. Customer IDs were not paired or compared."
+        },
+        "flags": [],
+        "fields": [
+          {
+            "key": "customerId",
+            "label": "Customer ID",
+            "left": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 6,
+                "rawValue": "CUST-005",
+                "value": "CUST-005",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-005"
+                }
+              },
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 7,
+                "rawValue": "CUST-005",
+                "value": "CUST-005",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-005"
+                }
+              }
+            ],
+            "right": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 31,
+                "rawValue": "CUST-005",
+                "value": "CUST-005",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-005"
+                }
+              },
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 32,
+                "rawValue": "CUST-005",
+                "value": "CUST-005",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-005"
+                }
+              }
+            ]
+          },
+          {
+            "key": "customerName",
+            "label": "Customer name",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "invoiceDate",
+            "label": "Invoice date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "clearingDate",
+            "label": "Clearing date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "paymentDate",
+            "label": "Payment date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "memo",
+            "label": "Memo / description",
+            "left": [],
+            "right": []
+          }
+        ]
+      },
+      {
+        "record": 6,
+        "comparisonReference": "INV-006",
+        "financialStatus": "matched",
+        "needsReview": false,
+        "customerIdAssessment": {
+          "status": "same",
+          "reason": "Customer ID source text agrees exactly. This does not establish that the sources use the same ID system or validate customer identity."
+        },
+        "flags": [],
+        "fields": [
+          {
+            "key": "customerId",
+            "label": "Customer ID",
+            "left": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 8,
+                "rawValue": "CUST-006",
+                "value": "CUST-006",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-006"
+                }
+              }
+            ],
+            "right": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 2,
+                "rawValue": "CUST-006",
+                "value": "CUST-006",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-006"
+                }
+              }
+            ]
+          },
+          {
+            "key": "customerName",
+            "label": "Customer name",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "invoiceDate",
+            "label": "Invoice date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "clearingDate",
+            "label": "Clearing date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "paymentDate",
+            "label": "Payment date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "memo",
+            "label": "Memo / description",
+            "left": [],
+            "right": []
+          }
+        ]
+      },
+      {
+        "record": 7,
+        "comparisonReference": "INV-007",
+        "financialStatus": "matched",
+        "needsReview": false,
+        "customerIdAssessment": {
+          "status": "same",
+          "reason": "Customer ID source text agrees exactly. This does not establish that the sources use the same ID system or validate customer identity."
+        },
+        "flags": [],
+        "fields": [
+          {
+            "key": "customerId",
+            "label": "Customer ID",
+            "left": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 9,
+                "rawValue": "CUST-007",
+                "value": "CUST-007",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-007"
+                }
+              }
+            ],
+            "right": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 3,
+                "rawValue": "CUST-007",
+                "value": "CUST-007",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-007"
+                }
+              }
+            ]
+          },
+          {
+            "key": "customerName",
+            "label": "Customer name",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "invoiceDate",
+            "label": "Invoice date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "clearingDate",
+            "label": "Clearing date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "paymentDate",
+            "label": "Payment date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "memo",
+            "label": "Memo / description",
+            "left": [],
+            "right": []
+          }
+        ]
+      },
+      {
+        "record": 8,
+        "comparisonReference": "INV-008",
+        "financialStatus": "matched",
+        "needsReview": false,
+        "customerIdAssessment": {
+          "status": "same",
+          "reason": "Customer ID source text agrees exactly. This does not establish that the sources use the same ID system or validate customer identity."
+        },
+        "flags": [],
+        "fields": [
+          {
+            "key": "customerId",
+            "label": "Customer ID",
+            "left": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 10,
+                "rawValue": "CUST-008",
+                "value": "CUST-008",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-008"
+                }
+              }
+            ],
+            "right": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 4,
+                "rawValue": "CUST-008",
+                "value": "CUST-008",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-008"
+                }
+              }
+            ]
+          },
+          {
+            "key": "customerName",
+            "label": "Customer name",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "invoiceDate",
+            "label": "Invoice date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "clearingDate",
+            "label": "Clearing date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "paymentDate",
+            "label": "Payment date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "memo",
+            "label": "Memo / description",
+            "left": [],
+            "right": []
+          }
+        ]
+      },
+      {
+        "record": 9,
+        "comparisonReference": "INV-009",
+        "financialStatus": "matched",
+        "needsReview": false,
+        "customerIdAssessment": {
+          "status": "same",
+          "reason": "Customer ID source text agrees exactly. This does not establish that the sources use the same ID system or validate customer identity."
+        },
+        "flags": [],
+        "fields": [
+          {
+            "key": "customerId",
+            "label": "Customer ID",
+            "left": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 11,
+                "rawValue": "CUST-009",
+                "value": "CUST-009",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-009"
+                }
+              }
+            ],
+            "right": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 5,
+                "rawValue": "CUST-009",
+                "value": "CUST-009",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-009"
+                }
+              }
+            ]
+          },
+          {
+            "key": "customerName",
+            "label": "Customer name",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "invoiceDate",
+            "label": "Invoice date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "clearingDate",
+            "label": "Clearing date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "paymentDate",
+            "label": "Payment date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "memo",
+            "label": "Memo / description",
+            "left": [],
+            "right": []
+          }
+        ]
+      },
+      {
+        "record": 10,
+        "comparisonReference": "INV-010",
+        "financialStatus": "matched",
+        "needsReview": false,
+        "customerIdAssessment": {
+          "status": "same",
+          "reason": "Customer ID source text agrees exactly. This does not establish that the sources use the same ID system or validate customer identity."
+        },
+        "flags": [],
+        "fields": [
+          {
+            "key": "customerId",
+            "label": "Customer ID",
+            "left": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 12,
+                "rawValue": "CUST-010",
+                "value": "CUST-010",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-010"
+                }
+              }
+            ],
+            "right": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 6,
+                "rawValue": "CUST-010",
+                "value": "CUST-010",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-010"
+                }
+              }
+            ]
+          },
+          {
+            "key": "customerName",
+            "label": "Customer name",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "invoiceDate",
+            "label": "Invoice date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "clearingDate",
+            "label": "Clearing date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "paymentDate",
+            "label": "Payment date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "memo",
+            "label": "Memo / description",
+            "left": [],
+            "right": []
+          }
+        ]
+      },
+      {
+        "record": 11,
+        "comparisonReference": "INV-011",
+        "financialStatus": "matched",
+        "needsReview": false,
+        "customerIdAssessment": {
+          "status": "same",
+          "reason": "Customer ID source text agrees exactly. This does not establish that the sources use the same ID system or validate customer identity."
+        },
+        "flags": [],
+        "fields": [
+          {
+            "key": "customerId",
+            "label": "Customer ID",
+            "left": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 13,
+                "rawValue": "CUST-011",
+                "value": "CUST-011",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-011"
+                }
+              }
+            ],
+            "right": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 7,
+                "rawValue": "CUST-011",
+                "value": "CUST-011",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-011"
+                }
+              }
+            ]
+          },
+          {
+            "key": "customerName",
+            "label": "Customer name",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "invoiceDate",
+            "label": "Invoice date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "clearingDate",
+            "label": "Clearing date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "paymentDate",
+            "label": "Payment date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "memo",
+            "label": "Memo / description",
+            "left": [],
+            "right": []
+          }
+        ]
+      },
+      {
+        "record": 12,
+        "comparisonReference": "INV-012",
+        "financialStatus": "amount_mismatch",
+        "needsReview": true,
+        "customerIdAssessment": {
+          "status": "same",
+          "reason": "Customer ID source text agrees exactly. This does not establish that the sources use the same ID system or validate customer identity."
+        },
+        "flags": [],
+        "fields": [
+          {
+            "key": "customerId",
+            "label": "Customer ID",
+            "left": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 14,
+                "rawValue": "CUST-012",
+                "value": "CUST-012",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-012"
+                }
+              }
+            ],
+            "right": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 8,
+                "rawValue": "CUST-012",
+                "value": "CUST-012",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-012"
+                }
+              }
+            ]
+          },
+          {
+            "key": "customerName",
+            "label": "Customer name",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "invoiceDate",
+            "label": "Invoice date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "clearingDate",
+            "label": "Clearing date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "paymentDate",
+            "label": "Payment date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "memo",
+            "label": "Memo / description",
+            "left": [],
+            "right": []
+          }
+        ]
+      },
+      {
+        "record": 13,
+        "comparisonReference": "INV-013",
+        "financialStatus": "matched",
+        "needsReview": false,
+        "customerIdAssessment": {
+          "status": "same",
+          "reason": "Customer ID source text agrees exactly. This does not establish that the sources use the same ID system or validate customer identity."
+        },
+        "flags": [],
+        "fields": [
+          {
+            "key": "customerId",
+            "label": "Customer ID",
+            "left": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 15,
+                "rawValue": "CUST-013",
+                "value": "CUST-013",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-013"
+                }
+              }
+            ],
+            "right": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 9,
+                "rawValue": "CUST-013",
+                "value": "CUST-013",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-013"
+                }
+              }
+            ]
+          },
+          {
+            "key": "customerName",
+            "label": "Customer name",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "invoiceDate",
+            "label": "Invoice date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "clearingDate",
+            "label": "Clearing date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "paymentDate",
+            "label": "Payment date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "memo",
+            "label": "Memo / description",
+            "left": [],
+            "right": []
+          }
+        ]
+      },
+      {
+        "record": 14,
+        "comparisonReference": "INV-014",
+        "financialStatus": "matched",
+        "needsReview": false,
+        "customerIdAssessment": {
+          "status": "same",
+          "reason": "Customer ID source text agrees exactly. This does not establish that the sources use the same ID system or validate customer identity."
+        },
+        "flags": [],
+        "fields": [
+          {
+            "key": "customerId",
+            "label": "Customer ID",
+            "left": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 16,
+                "rawValue": "CUST-014",
+                "value": "CUST-014",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-014"
+                }
+              }
+            ],
+            "right": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 10,
+                "rawValue": "CUST-014",
+                "value": "CUST-014",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-014"
+                }
+              }
+            ]
+          },
+          {
+            "key": "customerName",
+            "label": "Customer name",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "invoiceDate",
+            "label": "Invoice date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "clearingDate",
+            "label": "Clearing date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "paymentDate",
+            "label": "Payment date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "memo",
+            "label": "Memo / description",
+            "left": [],
+            "right": []
+          }
+        ]
+      },
+      {
+        "record": 15,
+        "comparisonReference": "INV-015",
+        "financialStatus": "matched",
+        "needsReview": false,
+        "customerIdAssessment": {
+          "status": "same",
+          "reason": "Customer ID source text agrees exactly. This does not establish that the sources use the same ID system or validate customer identity."
+        },
+        "flags": [],
+        "fields": [
+          {
+            "key": "customerId",
+            "label": "Customer ID",
+            "left": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 17,
+                "rawValue": "CUST-015",
+                "value": "CUST-015",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-015"
+                }
+              }
+            ],
+            "right": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 11,
+                "rawValue": "CUST-015",
+                "value": "CUST-015",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-015"
+                }
+              }
+            ]
+          },
+          {
+            "key": "customerName",
+            "label": "Customer name",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "invoiceDate",
+            "label": "Invoice date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "clearingDate",
+            "label": "Clearing date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "paymentDate",
+            "label": "Payment date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "memo",
+            "label": "Memo / description",
+            "left": [],
+            "right": []
+          }
+        ]
+      },
+      {
+        "record": 16,
+        "comparisonReference": "INV-016",
+        "financialStatus": "matched",
+        "needsReview": false,
+        "customerIdAssessment": {
+          "status": "same",
+          "reason": "Customer ID source text agrees exactly. This does not establish that the sources use the same ID system or validate customer identity."
+        },
+        "flags": [],
+        "fields": [
+          {
+            "key": "customerId",
+            "label": "Customer ID",
+            "left": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 18,
+                "rawValue": "CUST-016",
+                "value": "CUST-016",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-016"
+                }
+              }
+            ],
+            "right": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 12,
+                "rawValue": "CUST-016",
+                "value": "CUST-016",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-016"
+                }
+              }
+            ]
+          },
+          {
+            "key": "customerName",
+            "label": "Customer name",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "invoiceDate",
+            "label": "Invoice date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "clearingDate",
+            "label": "Clearing date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "paymentDate",
+            "label": "Payment date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "memo",
+            "label": "Memo / description",
+            "left": [],
+            "right": []
+          }
+        ]
+      },
+      {
+        "record": 17,
+        "comparisonReference": "INV-017",
+        "financialStatus": "matched",
+        "needsReview": false,
+        "customerIdAssessment": {
+          "status": "same",
+          "reason": "Customer ID source text agrees exactly. This does not establish that the sources use the same ID system or validate customer identity."
+        },
+        "flags": [],
+        "fields": [
+          {
+            "key": "customerId",
+            "label": "Customer ID",
+            "left": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 19,
+                "rawValue": "CUST-017",
+                "value": "CUST-017",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-017"
+                }
+              }
+            ],
+            "right": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 13,
+                "rawValue": "CUST-017",
+                "value": "CUST-017",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-017"
+                }
+              }
+            ]
+          },
+          {
+            "key": "customerName",
+            "label": "Customer name",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "invoiceDate",
+            "label": "Invoice date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "clearingDate",
+            "label": "Clearing date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "paymentDate",
+            "label": "Payment date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "memo",
+            "label": "Memo / description",
+            "left": [],
+            "right": []
+          }
+        ]
+      },
+      {
+        "record": 18,
+        "comparisonReference": "INV-018",
+        "financialStatus": "matched",
+        "needsReview": false,
+        "customerIdAssessment": {
+          "status": "same",
+          "reason": "Customer ID source text agrees exactly. This does not establish that the sources use the same ID system or validate customer identity."
+        },
+        "flags": [],
+        "fields": [
+          {
+            "key": "customerId",
+            "label": "Customer ID",
+            "left": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 20,
+                "rawValue": "CUST-018",
+                "value": "CUST-018",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-018"
+                }
+              }
+            ],
+            "right": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 14,
+                "rawValue": "CUST-018",
+                "value": "CUST-018",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-018"
+                }
+              }
+            ]
+          },
+          {
+            "key": "customerName",
+            "label": "Customer name",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "invoiceDate",
+            "label": "Invoice date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "clearingDate",
+            "label": "Clearing date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "paymentDate",
+            "label": "Payment date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "memo",
+            "label": "Memo / description",
+            "left": [],
+            "right": []
+          }
+        ]
+      },
+      {
+        "record": 19,
+        "comparisonReference": "INV-019",
+        "financialStatus": "matched",
+        "needsReview": false,
+        "customerIdAssessment": {
+          "status": "same",
+          "reason": "Customer ID source text agrees exactly. This does not establish that the sources use the same ID system or validate customer identity."
+        },
+        "flags": [],
+        "fields": [
+          {
+            "key": "customerId",
+            "label": "Customer ID",
+            "left": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 21,
+                "rawValue": "CUST-019",
+                "value": "CUST-019",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-019"
+                }
+              }
+            ],
+            "right": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 15,
+                "rawValue": "CUST-019",
+                "value": "CUST-019",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-019"
+                }
+              }
+            ]
+          },
+          {
+            "key": "customerName",
+            "label": "Customer name",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "invoiceDate",
+            "label": "Invoice date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "clearingDate",
+            "label": "Clearing date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "paymentDate",
+            "label": "Payment date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "memo",
+            "label": "Memo / description",
+            "left": [],
+            "right": []
+          }
+        ]
+      },
+      {
+        "record": 20,
+        "comparisonReference": "INV-020",
+        "financialStatus": "matched",
+        "needsReview": false,
+        "customerIdAssessment": {
+          "status": "same",
+          "reason": "Customer ID source text agrees exactly. This does not establish that the sources use the same ID system or validate customer identity."
+        },
+        "flags": [],
+        "fields": [
+          {
+            "key": "customerId",
+            "label": "Customer ID",
+            "left": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 22,
+                "rawValue": "CUST-020",
+                "value": "CUST-020",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-020"
+                }
+              }
+            ],
+            "right": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 16,
+                "rawValue": "CUST-020",
+                "value": "CUST-020",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-020"
+                }
+              }
+            ]
+          },
+          {
+            "key": "customerName",
+            "label": "Customer name",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "invoiceDate",
+            "label": "Invoice date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "clearingDate",
+            "label": "Clearing date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "paymentDate",
+            "label": "Payment date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "memo",
+            "label": "Memo / description",
+            "left": [],
+            "right": []
+          }
+        ]
+      },
+      {
+        "record": 21,
+        "comparisonReference": "INV-021",
+        "financialStatus": "matched",
+        "needsReview": false,
+        "customerIdAssessment": {
+          "status": "same",
+          "reason": "Customer ID source text agrees exactly. This does not establish that the sources use the same ID system or validate customer identity."
+        },
+        "flags": [],
+        "fields": [
+          {
+            "key": "customerId",
+            "label": "Customer ID",
+            "left": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 23,
+                "rawValue": "CUST-021",
+                "value": "CUST-021",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-021"
+                }
+              }
+            ],
+            "right": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 17,
+                "rawValue": "CUST-021",
+                "value": "CUST-021",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-021"
+                }
+              }
+            ]
+          },
+          {
+            "key": "customerName",
+            "label": "Customer name",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "invoiceDate",
+            "label": "Invoice date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "clearingDate",
+            "label": "Clearing date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "paymentDate",
+            "label": "Payment date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "memo",
+            "label": "Memo / description",
+            "left": [],
+            "right": []
+          }
+        ]
+      },
+      {
+        "record": 22,
+        "comparisonReference": "INV-022",
+        "financialStatus": "matched",
+        "needsReview": false,
+        "customerIdAssessment": {
+          "status": "same",
+          "reason": "Customer ID source text agrees exactly. This does not establish that the sources use the same ID system or validate customer identity."
+        },
+        "flags": [],
+        "fields": [
+          {
+            "key": "customerId",
+            "label": "Customer ID",
+            "left": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 24,
+                "rawValue": "CUST-022",
+                "value": "CUST-022",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-022"
+                }
+              }
+            ],
+            "right": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 18,
+                "rawValue": "CUST-022",
+                "value": "CUST-022",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-022"
+                }
+              }
+            ]
+          },
+          {
+            "key": "customerName",
+            "label": "Customer name",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "invoiceDate",
+            "label": "Invoice date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "clearingDate",
+            "label": "Clearing date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "paymentDate",
+            "label": "Payment date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "memo",
+            "label": "Memo / description",
+            "left": [],
+            "right": []
+          }
+        ]
+      },
+      {
+        "record": 23,
+        "comparisonReference": "INV-023",
+        "financialStatus": "matched",
+        "needsReview": false,
+        "customerIdAssessment": {
+          "status": "same",
+          "reason": "Customer ID source text agrees exactly. This does not establish that the sources use the same ID system or validate customer identity."
+        },
+        "flags": [],
+        "fields": [
+          {
+            "key": "customerId",
+            "label": "Customer ID",
+            "left": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 25,
+                "rawValue": "CUST-023",
+                "value": "CUST-023",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-023"
+                }
+              }
+            ],
+            "right": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 19,
+                "rawValue": "CUST-023",
+                "value": "CUST-023",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-023"
+                }
+              }
+            ]
+          },
+          {
+            "key": "customerName",
+            "label": "Customer name",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "invoiceDate",
+            "label": "Invoice date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "clearingDate",
+            "label": "Clearing date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "paymentDate",
+            "label": "Payment date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "memo",
+            "label": "Memo / description",
+            "left": [],
+            "right": []
+          }
+        ]
+      },
+      {
+        "record": 24,
+        "comparisonReference": "INV-024",
+        "financialStatus": "matched",
+        "needsReview": false,
+        "customerIdAssessment": {
+          "status": "same",
+          "reason": "Customer ID source text agrees exactly. This does not establish that the sources use the same ID system or validate customer identity."
+        },
+        "flags": [],
+        "fields": [
+          {
+            "key": "customerId",
+            "label": "Customer ID",
+            "left": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 26,
+                "rawValue": "CUST-024",
+                "value": "CUST-024",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-024"
+                }
+              }
+            ],
+            "right": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 20,
+                "rawValue": "CUST-024",
+                "value": "CUST-024",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-024"
+                }
+              }
+            ]
+          },
+          {
+            "key": "customerName",
+            "label": "Customer name",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "invoiceDate",
+            "label": "Invoice date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "clearingDate",
+            "label": "Clearing date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "paymentDate",
+            "label": "Payment date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "memo",
+            "label": "Memo / description",
+            "left": [],
+            "right": []
+          }
+        ]
+      },
+      {
+        "record": 25,
+        "comparisonReference": "INV-025",
+        "financialStatus": "matched",
+        "needsReview": false,
+        "customerIdAssessment": {
+          "status": "same",
+          "reason": "Customer ID source text agrees exactly. This does not establish that the sources use the same ID system or validate customer identity."
+        },
+        "flags": [],
+        "fields": [
+          {
+            "key": "customerId",
+            "label": "Customer ID",
+            "left": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 27,
+                "rawValue": "CUST-025",
+                "value": "CUST-025",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-025"
+                }
+              }
+            ],
+            "right": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 21,
+                "rawValue": "CUST-025",
+                "value": "CUST-025",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-025"
+                }
+              }
+            ]
+          },
+          {
+            "key": "customerName",
+            "label": "Customer name",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "invoiceDate",
+            "label": "Invoice date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "clearingDate",
+            "label": "Clearing date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "paymentDate",
+            "label": "Payment date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "memo",
+            "label": "Memo / description",
+            "left": [],
+            "right": []
+          }
+        ]
+      },
+      {
+        "record": 26,
+        "comparisonReference": "INV-026",
+        "financialStatus": "matched",
+        "needsReview": false,
+        "customerIdAssessment": {
+          "status": "same",
+          "reason": "Customer ID source text agrees exactly. This does not establish that the sources use the same ID system or validate customer identity."
+        },
+        "flags": [],
+        "fields": [
+          {
+            "key": "customerId",
+            "label": "Customer ID",
+            "left": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 28,
+                "rawValue": "CUST-026",
+                "value": "CUST-026",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-026"
+                }
+              }
+            ],
+            "right": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 22,
+                "rawValue": "CUST-026",
+                "value": "CUST-026",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-026"
+                }
+              }
+            ]
+          },
+          {
+            "key": "customerName",
+            "label": "Customer name",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "invoiceDate",
+            "label": "Invoice date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "clearingDate",
+            "label": "Clearing date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "paymentDate",
+            "label": "Payment date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "memo",
+            "label": "Memo / description",
+            "left": [],
+            "right": []
+          }
+        ]
+      },
+      {
+        "record": 27,
+        "comparisonReference": "INV-027",
+        "financialStatus": "matched",
+        "needsReview": false,
+        "customerIdAssessment": {
+          "status": "same",
+          "reason": "Customer ID source text agrees exactly. This does not establish that the sources use the same ID system or validate customer identity."
+        },
+        "flags": [],
+        "fields": [
+          {
+            "key": "customerId",
+            "label": "Customer ID",
+            "left": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 29,
+                "rawValue": "CUST-027",
+                "value": "CUST-027",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-027"
+                }
+              }
+            ],
+            "right": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 23,
+                "rawValue": "CUST-027",
+                "value": "CUST-027",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-027"
+                }
+              }
+            ]
+          },
+          {
+            "key": "customerName",
+            "label": "Customer name",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "invoiceDate",
+            "label": "Invoice date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "clearingDate",
+            "label": "Clearing date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "paymentDate",
+            "label": "Payment date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "memo",
+            "label": "Memo / description",
+            "left": [],
+            "right": []
+          }
+        ]
+      },
+      {
+        "record": 28,
+        "comparisonReference": "INV-028",
+        "financialStatus": "matched",
+        "needsReview": false,
+        "customerIdAssessment": {
+          "status": "same",
+          "reason": "Customer ID source text agrees exactly. This does not establish that the sources use the same ID system or validate customer identity."
+        },
+        "flags": [],
+        "fields": [
+          {
+            "key": "customerId",
+            "label": "Customer ID",
+            "left": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 30,
+                "rawValue": "CUST-028",
+                "value": "CUST-028",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-028"
+                }
+              }
+            ],
+            "right": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 24,
+                "rawValue": "CUST-028",
+                "value": "CUST-028",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-028"
+                }
+              }
+            ]
+          },
+          {
+            "key": "customerName",
+            "label": "Customer name",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "invoiceDate",
+            "label": "Invoice date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "clearingDate",
+            "label": "Clearing date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "paymentDate",
+            "label": "Payment date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "memo",
+            "label": "Memo / description",
+            "left": [],
+            "right": []
+          }
+        ]
+      },
+      {
+        "record": 29,
+        "comparisonReference": "INV-029",
+        "financialStatus": "matched",
+        "needsReview": false,
+        "customerIdAssessment": {
+          "status": "same",
+          "reason": "Customer ID source text agrees exactly. This does not establish that the sources use the same ID system or validate customer identity."
+        },
+        "flags": [],
+        "fields": [
+          {
+            "key": "customerId",
+            "label": "Customer ID",
+            "left": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 31,
+                "rawValue": "CUST-029",
+                "value": "CUST-029",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-029"
+                }
+              }
+            ],
+            "right": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 25,
+                "rawValue": "CUST-029",
+                "value": "CUST-029",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-029"
+                }
+              }
+            ]
+          },
+          {
+            "key": "customerName",
+            "label": "Customer name",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "invoiceDate",
+            "label": "Invoice date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "clearingDate",
+            "label": "Clearing date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "paymentDate",
+            "label": "Payment date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "memo",
+            "label": "Memo / description",
+            "left": [],
+            "right": []
+          }
+        ]
+      },
+      {
+        "record": 30,
+        "comparisonReference": "INV-030",
+        "financialStatus": "matched",
+        "needsReview": false,
+        "customerIdAssessment": {
+          "status": "same",
+          "reason": "Customer ID source text agrees exactly. This does not establish that the sources use the same ID system or validate customer identity."
+        },
+        "flags": [],
+        "fields": [
+          {
+            "key": "customerId",
+            "label": "Customer ID",
+            "left": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 32,
+                "rawValue": "CUST-030",
+                "value": "CUST-030",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-030"
+                }
+              }
+            ],
+            "right": [
+              {
+                "column": 4,
+                "header": "Customer ID",
+                "row": 26,
+                "rawValue": "CUST-030",
+                "value": "CUST-030",
+                "assessment": {
+                  "status": "usable",
+                  "reason": "Original source text is available for an exact value comparison.",
+                  "type": "s",
+                  "display": "CUST-030"
+                }
+              }
+            ]
+          },
+          {
+            "key": "customerName",
+            "label": "Customer name",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "invoiceDate",
+            "label": "Invoice date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "clearingDate",
+            "label": "Clearing date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "paymentDate",
+            "label": "Payment date",
+            "left": [],
+            "right": []
+          },
+          {
+            "key": "memo",
+            "label": "Memo / description",
+            "left": [],
+            "right": []
+          }
+        ]
+      }
+    ]
+  }
+}

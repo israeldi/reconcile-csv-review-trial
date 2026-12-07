@@ -10,6 +10,11 @@ File contents are processed in your browser.
 25 selected rows per source. The optional prepared full download is US$9 minimum
 once and supports 10,000 selected rows per source.
 
+**[Before selecting 25 rows: keep the same complete reference groups](examples/complete-reference-sampling-v1.3.0/README.md)** —
+A reproducible fictional example shows how different export ordering creates
+10 missing-reference groups in a small selection. The aligned sample keeps
+the duplicate-reference warning and USD 20 amount difference visible.
+
 ## Current application source — v1.3.0
 
 **[Inspect the current free source and instructions](https://github.com/israeldi/reconcile-csv-review-trial/blob/main/releases/v1.3.0/README.md)** —
