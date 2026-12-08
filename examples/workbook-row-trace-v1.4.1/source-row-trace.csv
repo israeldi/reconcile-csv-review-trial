@@ -1,0 +1,13 @@
+reference,invoice_worksheet_row,invoice_usd,payment_worksheet_rows,payments_usd,review_status
+1,2,10.00,2;22,5.00;5.00,ambiguous_duplicate
+2,3,10.00,3;23,5.00;5.00,ambiguous_duplicate
+3,4,10.00,4;24,5.00;5.00,ambiguous_duplicate
+4,5,10.00,5;25,5.00;5.00,ambiguous_duplicate
+5,6,10.00,6;26,5.00;5.00,ambiguous_duplicate
+6,7,10.00,7;27,5.00;5.00,ambiguous_duplicate
+7,8,10.00,8;28,5.00;5.00,ambiguous_duplicate
+8,9,10.00,9;29,5.00;5.00,ambiguous_duplicate
+9,10,10.00,10;30,5.00;5.00,ambiguous_duplicate
+10,11,10.00,11;31,5.00;5.00,ambiguous_duplicate
+11,12,10.00,12;32,5.00;5.00,ambiguous_duplicate
+12,13,10.00,13;33,5.00;5.00,ambiguous_duplicate

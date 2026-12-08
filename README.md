@@ -86,6 +86,10 @@ v1.1.1 CSV trial. Start with the versioned source above for the current product.
 
 ## Follow a worked example
 
+**[Trace every reviewed workbook row: a complete-reference sample](examples/workbook-row-trace-v1.4.1/README.md)** —
+Inspect all 36 recorded source-row locations from a fictional v1.4.1 workbook review,
+including distant repeated payment rows, and try the equivalent fictional CSVs.
+
 **[Three monthly reviews: matching totals are not matching records](examples/repeated-month-control-2026/README.md)** —
 Reproduce an engine-only fictional comparison across three months, retaining every
 original row and ambiguous repeated-reference group despite equal group totals.
