@@ -2,6 +2,26 @@
 
 **Try the free [Reconcile own-file review](https://reconcile-spreadsheet-review.idiego612.chatgpt.site/review/).** This worked example is for operators who must preserve repeated references and original source rows for investigation, not automatically clear a group because its amounts add up.
 
+## Try this example without code
+
+**Start with the free six-row sample.** Download both fictional CSVs, then open the [free desktop-browser trial](https://reconcile-spreadsheet-review.idiego612.chatgpt.site/review/). No installation, account or purchase is needed for the trial.
+
+- [Download invoice CSV](https://raw.githubusercontent.com/israeldi/reconcile-csv-review-trial/main/examples/repeated-month-control-2026/samples/free-six-row/invoices.csv) · [Download payment CSV](https://raw.githubusercontent.com/israeldi/reconcile-csv-review-trial/main/examples/repeated-month-control-2026/samples/free-six-row/payments.csv)
+- Select both files through **Add my records**. Confirm the reference, amount and currency columns and the intended invoice/payment sides. If your browser displays the CSV instead of downloading it, save the raw file or use the linked [GitHub sample folder](samples/free-six-row/) and its Download raw file controls.
+- Expected comparison: two one-to-one matches, one ambiguous duplicate group with four original rows, one USD -20 amount difference (payment minus invoice), and two missing-reference groups (one on each side). All 12 source rows are retained by the tested engine. This was independently checked with the same engine blob identified below; it is not a new browser-level test or customer review.
+
+This six-row-per-source example is a deliberately selected subset of September: the first two matched references and every row from the final four source records on each side. It retains complete reference groups and all four exception groups from that particular synthetic month. It is not a representative sample of real invoices or evidence about omitted records.
+
+**Download the original complete monthly files (32 data rows per source):**
+
+| Month | Invoice CSV | Payment CSV |
+| --- | --- | --- |
+| 2026-09 | [Download](https://raw.githubusercontent.com/israeldi/reconcile-csv-review-trial/main/examples/repeated-month-control-2026/samples/2026-09/invoices.csv) | [Download](https://raw.githubusercontent.com/israeldi/reconcile-csv-review-trial/main/examples/repeated-month-control-2026/samples/2026-09/payments.csv) |
+| 2026-10 | [Download](https://raw.githubusercontent.com/israeldi/reconcile-csv-review-trial/main/examples/repeated-month-control-2026/samples/2026-10/invoices.csv) | [Download](https://raw.githubusercontent.com/israeldi/reconcile-csv-review-trial/main/examples/repeated-month-control-2026/samples/2026-10/payments.csv) |
+| 2026-11 | [Download](https://raw.githubusercontent.com/israeldi/reconcile-csv-review-trial/main/examples/repeated-month-control-2026/samples/2026-11/invoices.csv) | [Download](https://raw.githubusercontent.com/israeldi/reconcile-csv-review-trial/main/examples/repeated-month-control-2026/samples/2026-11/payments.csv) |
+
+The original six monthly CSVs are byte-identical to the recorded test inputs. The 32-row files exceed the free interface's 25-selected-row allowance. Use its explicit complete-reference sample option where suitable, or an eligible full edition; the free six-row example above fits without sampling. All fixtures are fictional. Do not post private financial records when sharing feedback.
+
 ## Why review the group?
 
 Fictional September example; all amounts are USD.
