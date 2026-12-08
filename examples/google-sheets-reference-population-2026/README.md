@@ -2,6 +2,8 @@
 
 *A free, reproducible Google Sheets exercise using fictional data. No Reconcile purchase, account or extension is needed to complete the spreadsheet steps.*
 
+**[Download the ready-to-use Excel workbook (.xlsx)](https://github.com/israeldi/reconcile-csv-review-trial/raw/refs/heads/main/examples/google-sheets-reference-population-2026/reconcile-reference-population-lab.xlsx)** — seven tabs, all three fictional source tables, 555 formulas, and a summary of the first-25, aligned-25 and full-31 comparisons. Open locally in Excel, or import a copy into Google Sheets. Start on the `Start` tab; the prebuilt group-level tabs use `PaymentsAligned` (the sorted working copy), while the manual tutorial below uses the name `PaymentsSorted`. The lab's group-level `COUNTIF`/`SUMIF` formulas and summary were verified in a native Google Sheet, and the exported `.xlsx` contains the matching cached results without spreadsheet error cells. The specific row-helper formulas later in this guide are a separate manual exercise and were not run live. All records are fictional and amounts here are USD; no signup or purchase is required to download the workbook.
+
 **The problem:** two exports may contain the *same* invoice references but list them in different orders. Comparing their first 25 rows independently can make references appear absent even though the full files agree on which references exist. A lookup formula alone cannot tell whether the selected populations are comparable.
 
 In this example, both original exports have **31 data rows and 30 distinct IDs**, with **INV-005 twice on each side**. **INV-012** is USD **920** in the invoice register and USD **900** in the payment export. All example records are fictional.
