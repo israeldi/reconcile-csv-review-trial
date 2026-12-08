@@ -6,9 +6,15 @@ and pasted tables. It reviews exact shared references, amount differences and
 customer-ID flags, with customer details, dates and memos available as context.
 File contents are processed in your browser.
 
-**[Try the current free browser trial](https://reconcile-spreadsheet-review.idiego612.chatgpt.site/try/)** —
-25 selected rows per source. The optional prepared full download is US$9 minimum
-once and supports 10,000 selected rows per source.
+**[Try Reconcile with your own files — free](https://reconcile-spreadsheet-review.idiego612.chatgpt.site/review/)** —
+a guided entry to the existing 25-selected-row-per-source browser trial. To open
+the import controls directly, [use the standalone trial](https://reconcile-spreadsheet-review.idiego612.chatgpt.site/try/).
+The optional prepared full download is US$9 minimum once and supports
+10,000 selected rows per source.
+
+**[How to compare invoice and payment spreadsheets](https://reconcile-spreadsheet-review.idiego612.chatgpt.site/guides/compare-invoices-and-payments/)** —
+review source scope, duplicate references and original-row evidence before
+drawing conclusions from a difference.
 
 **[Is exact-reference review right for you?](docs/buyer-fit-and-alternatives.md)** —
 A candid buyer-fit guide: when matching reference IDs and source-linked evidence help,
