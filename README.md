@@ -100,6 +100,9 @@ the recorded CSV/JSON evidence and 52-second walkthrough.
 The example uses its linked v1.2.2 hosted trial. Current source is in
 `releases/v1.4.1/`; the root application files preserve v1.1.1.
 
+**[Free Google Sheets walkthrough: do not manufacture missing invoices](examples/google-sheets-reference-population-2026/README.md)** —
+A formula-based exercise using fictional 31-row exports. Reproduce misleading first-25-row checks, preserve duplicate groups, and align reference populations without buying software.
+
 **[Month-end reconciliation checklist: missing and duplicate references](examples/month-end-reconciliation/README.md)** —
 Free manual Excel exercise with exact-reference count formulas, two fictional CSVs
 and seven expected review groups. Use the same inputs in the current browser trial.
