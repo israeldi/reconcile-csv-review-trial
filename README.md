@@ -86,6 +86,10 @@ v1.1.1 CSV trial. Start with the versioned source above for the current product.
 
 ## Follow a worked example
 
+**[Three monthly reviews: matching totals are not matching records](examples/repeated-month-control-2026/README.md)** —
+Reproduce an engine-only fictional comparison across three months, retaining every
+original row and ambiguous repeated-reference group despite equal group totals.
+
 **[The amounts match. Why does this payment still need review? — v1.3.0](https://github.com/israeldi/reconcile-csv-review-trial/blob/main/examples/customer-id-v1.3.0/README.md)**
 Two tiny fictional CSVs show a USD 100 invoice and payment with differing
 customer-ID text, plus a separate USD 20 amount difference. Copy the inputs,
