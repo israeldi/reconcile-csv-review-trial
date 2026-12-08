@@ -58,6 +58,10 @@ It can make sense if **all three** conditions hold:
 
 It is **not** a purchase recommendation for everyone, a claim that Reconcile is uniquely capable, or a promise of time or money saved. Evaluate the **[free trial](https://reconcile-spreadsheet-review.idiego612.chatgpt.site/review/)** on fictional or non-sensitive representative records first.
 
+## Tell us where a trial did or didn't fit
+
+If you explored the [free Reconcile browser trial](https://reconcile-spreadsheet-review.idiego612.chatgpt.site/try/) with fictional or non-sensitive examples, you can [share what worked or did not fit](https://github.com/israeldi/reconcile-csv-review-trial/issues/new?template=trial-fit.yml) using a short, structured public GitHub issue. The questions distinguish import problems, review gaps and the 25-row trial cap, including whether the optional US$9 prepared edition would actually solve your problem. A reply is entirely optional; no purchase is necessary. **Do not upload real invoices, payments, customer identifiers or other private financial records.** GitHub sign-in is required to open an issue.
+
 ---
 
 Created by Israel Diego, Reconcile's creator, with AI assistance. The examples are fictional. Reconcile's comparisons are deterministic and make no runtime AI calls. No bank, accounting system or customer data is used in this document. This is transparent product guidance by its creator, not an independent review.
