@@ -10,6 +10,11 @@ File contents are processed in your browser.
 25 selected rows per source. The optional prepared full download is US$9 minimum
 once and supports 10,000 selected rows per source.
 
+**[Is exact-reference review right for you?](docs/buyer-fit-and-alternatives.md)** —
+A candid buyer-fit guide: when matching reference IDs and source-linked evidence help,
+when another reconciliation workflow is needed, and when the free Apache-2.0 source
+is a better choice than the optional US$9 prepared download.
+
 **[Before selecting 25 rows: keep the same complete reference groups](examples/complete-reference-sampling-v1.3.0/README.md)** —
 A reproducible fictional example shows how different export ordering creates
 10 missing-reference groups in a small selection. The aligned sample keeps
