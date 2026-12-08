@@ -1,23 +1,25 @@
 # Repeated-reference advisory prototype — development only
 
-**Not part of Reconcile v1.4.1 or the paid download.** This isolated branch implements a candidate for issue #2. It addresses a concrete question about split payments or negative adjustments sharing a stable reference. It does not establish demand or a customer purchase.
+**Not part of Reconcile v1.4.1, the live website, or the paid download.** This branch is a read-only experimental sidecar for issue #2. It does not change the released comparison engine.
 
-The released engine already preserves repeated references as `ambiguous_duplicate`. The prototype accepts its enriched result (after `attachImportEvidence`), produces a separate, read-only JSON advisory sidecar and leaves that result unchanged. No model, network, dependency, parsing, settlement or source mutation.
+Given a v1.4.1 result after import evidence and context attachment, `reviewRepeatedReferences` can provide positive movements, negative movements, net, expected amount and signed comparison-minus-reference difference. The caller must confirm the same comparable signed-amount basis. Exactly one reference row and multiple comparison rows, exact original IDs, explicit currencies and safe integer cents are required. Groups remain ambiguous and require review even when the arithmetic agrees; negative movements are not automatically classified as refunds. No allocation, settlement, row deduplication, fuzzy matching, or AI calls.
 
-## Trust boundary
+The implementation indexes source metadata once per side, accepts the actual released delimited format names, uses the released workbook provenance field `sheetName`, and reports selected rows, known excluded-row counts, explicit selections, and no assertion of completeness. It checks declared source row counts and positions against evidence, blocks invalid rows and cached/formula-derived XLSX cells, and preserves the original financial result, CSV and metadata. Exclusion counts refer to recorded source scope; other worksheets and unselected rows are not reviewed.
 
-Caller must explicitly confirm amounts are comparable signed values on the same basis (`amountBasis: "comparable_signed_movements", confirmComparableSignedAmounts: true`). There must be exactly one reference row on the left and at least two comparison movements on the right with the same nonblank **original and compared** reference, explicit mapped currency, supported currency, valid integer cents, unique source row positions, exact reference interpretation, and usable provenance. XLSX requires safe mapped metadata for all three columns; mapped formula results are rejected even if the released application permits cached values. Unconfirmed sign conventions, mixed currency, repeated reference rows on the left, errors, unsafe cells, reused rows and missing metadata block arithmetic. Inputs are bounded to 10,000 selected rows per source.
+## Reproduce tests
 
-Eligible groups show separate positive, negative and net movement totals, the expected reference amount, and signed comparison-minus-reference difference, in integer-cent strings. Negative movements are not automatically classified as refunds. Repeated amounts are retained, not deduplicated. The original financial status stays ambiguous, and `needsReview` stays true even when the arithmetic agrees. Evidence identifies original and compared references, amounts, source file, sheet, and row. Scope is the selected source rows only: excluded data are not reviewed.
-
-Example (fictional USD): left 100.00, comparison 120.00 and -20.00. Positive 120.00, negative -20.00, net 100.00, difference 0.00. This is a numerical agreement requiring review, not proof that a payment cleared or that each movement belongs to the same invoice.
-
-## Run tests
+From the repository root:
 
 ```sh
 node experiments/repeated-reference-review/test.mjs
+node experiments/repeated-reference-review/integration.test.mjs
 ```
 
-The 28 assertions were executed in the JavaScript development session before publishing this branch, against synthetic v1.4.1-shaped records, including partial shortages, excess, signed movements, repeated amounts, arbitrary-precision cents, mixed currency, row reuse, normalized IDs, invalid data, source provenance and unsafe Excel formula cells. Each scenario checks that inputs remain unchanged. This is not yet an integration run against the actual bundled application; Node rerun, importer integration, UX wording, sidecar/export validation, and full release regression tests remain required. No existing app or release files are edited.
+Development verification on December 8, 2026:
 
-Next decision: confirm the intended business interpretation with a suitable consenting operator; integrate behind an explicit advisory choice only after validating actual importer output and complete-group selection behavior. Do not advertise or deploy this as a shipping feature before release verification.
+- 33 synthetic scenarios passed, including a 5,000-group / 10,000-movement stress case with a check that metadata is not rebuilt per group.
+- 15 integration scenarios passed against the **unchanged v1.4.1 source modules** at commit 94bc8246cf0edfa325c27a076c1067e266ffdf48. Real CSV, TSV, semicolon and pipe input bytes traverse openImport, materializeImport, validateMappedImport, interpretSmartSource, reconcile, attachImportEvidence and attachContextReview. Complete-reference sampling and explicit noncontiguous selections preserve original rows and disclose exclusions. Existing CSV and metadata serialization is checked before/after for every successful integration scenario.
+- Three XLSX contract scenarios substitute a decoded workbook document at the adapter boundary. They exercise released materialization, mapped-cell validation, interpretation and evidence attachment, including `sheetName`, default formula rejection, and advisory refusal to sum cached formulas. They do **not** exercise real XLSX ZIP decompression or ExcelJS.
+- Tests were executed in an isolated JavaScript runtime by loading the pinned module source with its static imports/exports adapted to the harness and a UTF-8-only encoding shim. The published Node integration runner imports the real ESM modules. Native Node rerun, real XLSX browser ingestion, browser UX, safe downloadable sidecar, bundled build and the full production regression gate remain pending.
+
+No production code, release package, price, data-collection setting or public feature promise changed. Do not infer customer adoption from these fictional tests.

@@ -34,7 +34,7 @@ function runTests(reviewRepeatedReferences) {
   check("normalized ids",normalized,v=>blocked(v,"nonliteral_reference_interpretation"));
   const error=simple("10000",["5000","5000"]);error.imports.right.rowErrors=[{row:3,error:"unsafe"}];
   check("import errors",error,v=>blocked(v,"invalid_or_unsafe_source_row"));
-  const xlsx=simple("10000",["5000","5000"]);xlsx.imports.right.provenance={format:"xlsx",sheet:"Payments"};xlsx.imports.right.mappedCellMetadata=[2,3].map(row=>({row,cells:["id","amount","currency"].map((role,i)=>({role,column:i+1,type:i===1?"n":"s",formula:null}))}));
+  const xlsx=simple("10000",["5000","5000"]);xlsx.imports.right.provenance={format:"xlsx",sheetName:"Payments"};xlsx.imports.right.mappedCellMetadata=[2,3].map(row=>({row,cells:["id","amount","currency"].map((role,i)=>({role,column:i+1,type:i===1?"n":"s",formula:null}))}));
   check("xlsx raw cells",xlsx,v=>{const a=eligible(v);assert(a.evidence[1].sheet==="Payments","sheet identity lost");});
   const fx=JSON.parse(JSON.stringify(xlsx));fx.imports.right.mappedCellMetadata[0].cells[1].formula="SUM(B1:B2)";
   check("xlsx formula",fx,v=>blocked(v,"formula_derived_or_unsafe_mapped_cell"));
@@ -45,6 +45,21 @@ function runTests(reviewRepeatedReferences) {
   check("one-to-one remains untouched",result([group("X",[cell(2,"X","10000")],[cell(2,"X","10000")],"matched")]),v=>assert(v.records.length===0,"not duplicate"));
   check("deterministic serialization",simple("10000",["5000","5000"]),v=>assert(JSON.stringify(v)===JSON.stringify(reviewRepeatedReferences(simple("10000",["5000","5000"]),opt)),"non deterministic"));
   let thrown=false;try{reviewRepeatedReferences({records:[{left:[],right:Array.from({length:10001},(_,i)=>cell(i+1,"R","1"))}]},opt);}catch(e){thrown=e instanceof RangeError;}assert(thrown,"row cap");pass++;
+  const wrongCount=simple("10000",["5000","5000"]);wrongCount.imports.right.provenance.importedRowCount=3;
+  check("wrong declared count",wrongCount,v=>blocked(v,"selected_row_count_disagrees"));
+  const wrongPositions=simple("10000",["5000","5000"]);wrongPositions.imports.right.provenance.selection={sourceRows:[2,4]};
+  check("wrong declared row positions",wrongPositions,v=>blocked(v,"selected_row_positions_disagree"));
+  const excluded=simple("10000",["5000","5000"]);excluded.imports.right.provenance.excludedRowCount=1;
+  check("visible selection exclusions",excluded,v=>{const a=eligible(v);assert(a.reasons.includes("source_has_excluded_rows")&&v.sourceScope.right.excludedRowCount===1&&v.sourceScope.right.completenessEstablished===false,"scope disclosure");});
+  const metadataType=JSON.parse(JSON.stringify(xlsx));metadataType.imports.right.mappedCellMetadata[0].cells[1].type="d";
+  check("unsupported mapped date",metadataType,v=>blocked(v,"formula_derived_or_unsafe_mapped_cell"));
+  const many=Array.from({length:5000},(_,i)=>group("X"+i,[cell(i+2,"X"+i,"100")],[cell(2*i+2,"X"+i,"60"),cell(2*i+3,"X"+i,"40")]));
+  const large=result(many);large.imports.right.provenance={format:"xlsx",sheetName:"Payments",importedRowCount:10000,excludedRowCount:0};
+  let accesses=0;const metadata=Array.from({length:10000},(_,i)=>({row:i+2,cells:["id","amount","currency"].map((role,c)=>({role,column:c+1,type:role==="amount"?"n":"s",formula:null}))}));
+  Object.defineProperty(large.imports.right,"mappedCellMetadata",{enumerable:true,get(){accesses++;return metadata;}});
+  const full=reviewRepeatedReferences(large,opt);
+  assert(full.records.length===5000&&full.records.every(x=>x.advisoryStatus==="subtotal_for_review"),"large grouped input");
+  assert(accesses<=5,"metadata rebuilt per group");pass++;
   return {passed:pass,failed:0};
 }
 console.log(JSON.stringify(runTests(reviewRepeatedReferences),null,2));
