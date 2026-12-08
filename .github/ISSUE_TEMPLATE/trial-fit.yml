@@ -1,0 +1,64 @@
+name: "Reconcile trial fit or limitation"
+description: "Tell the maintainer what a non-sensitive Reconcile test could or could not do. Do not upload financial records."
+title: "[Trial feedback] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for trying Reconcile. Please use only fictional or redacted descriptions. **Do not attach actual invoices, payment exports, names, IDs, account information, amounts from real customers, or screenshots containing confidential data.** This is a public GitHub issue, not private support.
+        
+        Reconcile compares two exports that already share exact invoice/reference IDs. It cannot infer bank-description matches or allocate pooled/partial payments. The [browser trial](https://reconcile-spreadsheet-review.idiego612.chatgpt.site/try/) is free for up to 25 selected rows per source; its [editable source](https://github.com/israeldi/reconcile-csv-review-trial) is available under Apache-2.0.
+  - type: dropdown
+    id: data-workflow
+    attributes:
+      label: Your intended review
+      description: Select the closest fit. Do not name actual customers or accounts.
+      options:
+        - Two invoice/payment exports with the same reference IDs
+        - Two lists with shared IDs, but not invoices and payments
+        - Bank statement to invoices without shared reference IDs
+        - One payment covering multiple invoices, or partial payments
+        - I was exploring; no trial yet
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: test-outcome
+    attributes:
+      label: What happened?
+      options:
+        - I reviewed a fictional or non-sensitive example successfully
+        - I imported my own non-sensitive representative data successfully
+        - I could not import the expected supported format
+        - I reached the free row or inspection limit
+        - The review output did not answer my question
+        - I have not tried it
+    validations:
+      required: true
+  - type: textarea
+    id: missing-step
+    attributes:
+      label: What was the main obstacle or missing outcome?
+      description: Describe the workflow in general terms only. No records, screenshots, customer details or sensitive values.
+      placeholder: "Example: Both CSVs have invoice numbers, but one export uses a different header location and I could not select the right range."
+    validations:
+      required: true
+  - type: dropdown
+    id: prepared-package
+    attributes:
+      label: Would the optional $9 prepared edition solve that obstacle?
+      description: This is product research, not a purchase request. Free editable source remains available.
+      options:
+        - Yes — I need a ready-to-run review above 25 rows per source
+        - No — my obstacle is unrelated to the row cap
+        - No — I prefer modifying the free source or using spreadsheets
+        - I do not know
+    validations:
+      required: false
+  - type: checkboxes
+    id: public-data-safety
+    attributes:
+      label: Public data safety check
+      options:
+        - label: "This report has no real customer or financial records, personal identifiers, credentials, or confidential attachments."
+          required: true
