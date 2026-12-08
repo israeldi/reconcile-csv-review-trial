@@ -15,15 +15,24 @@ A reproducible fictional example shows how different export ordering creates
 10 missing-reference groups in a small selection. The aligned sample keeps
 the duplicate-reference warning and USD 20 amount difference visible.
 
-## Current application source — v1.4.0
+## Current application source — v1.4.1
 
-**[Inspect the current free source and instructions](https://github.com/israeldi/reconcile-csv-review-trial/blob/main/releases/v1.4.0/README.md)** —
+**[Inspect the current free source and instructions](https://github.com/israeldi/reconcile-csv-review-trial/blob/main/releases/v1.4.1/README.md)** —
 Excel workbook, delimited-text and pasted-table import; customer-context review;
 readable modules, bundled `index.html`, fictional fixtures, tests and licenses.
-The files in `releases/v1.4.0/` are an unchanged copy of the published free
-v1.4.0 source package. Its [checksums](https://github.com/israeldi/reconcile-csv-review-trial/blob/main/releases/v1.4.0/SHA256SUMS) and
-[verification notes](https://github.com/israeldi/reconcile-csv-review-trial/blob/main/releases/v1.4.0/VERIFICATION.md) travel with the code.
-[Download the same source ZIP](https://reconcile-spreadsheet-review.idiego612.chatgpt.site/downloads/reconcile-free-trial-v1.4.0-source.zip).
+The files in `releases/v1.4.1/` are an unchanged copy of the published free
+v1.4.1 source package. Its [checksums](https://github.com/israeldi/reconcile-csv-review-trial/blob/main/releases/v1.4.1/SHA256SUMS) and
+[verification notes](https://github.com/israeldi/reconcile-csv-review-trial/blob/main/releases/v1.4.1/VERIFICATION.md) travel with the code.
+[Download the same source ZIP](https://reconcile-spreadsheet-review.idiego612.chatgpt.site/downloads/reconcile-free-trial-v1.4.1-source.zip).
+
+**v1.4.1 keeps an oversized paired workbook table available:** when a recognized
+invoice sheet fits the free trial but its paired payment sheet is larger, the
+payment import settings retain the error and recovery choices. The same applies
+when the payment sheet fits first. Use **Choose complete sample** to preview
+whole reference groups from both tables. For 26–10,000 selected rows, the existing
+optional prepared-full link also remains available. The app does not discard
+the second table or silently truncate it; other import checks, edition limits
+and matching rules are unchanged.
 
 **v1.4.0 adds an explicit complete-reference sample for the free trial:**
 choose both tables and their reference columns, preview the proposed sample,
@@ -52,7 +61,7 @@ or **Clear files**. Matching rules, export formats and edition limits are unchan
 From a checkout, serve the current trial locally with Python 3:
 
 ```sh
-python3 -m http.server 8000 --directory releases/v1.4.0
+python3 -m http.server 8000 --directory releases/v1.4.1
 ```
 
 Then open `http://localhost:8000/` in a desktop browser. The prepared free trial
@@ -78,7 +87,7 @@ Download a fictional two-sheet workbook, trace a USD 20 difference, and inspect
 the recorded CSV/JSON evidence and 52-second walkthrough.
 [Download all example files as a ZIP](https://github.com/israeldi/reconcile-csv-review-trial/raw/refs/heads/main/examples/excel-v1.2.2/reconcile-excel-walkthrough-v1.2.2.zip).
 The example uses its linked v1.2.2 hosted trial. Current source is in
-`releases/v1.4.0/`; the root application files preserve v1.1.1.
+`releases/v1.4.1/`; the root application files preserve v1.1.1.
 
 **[Month-end reconciliation checklist: missing and duplicate references](examples/month-end-reconciliation/README.md)** —
 Free manual Excel exercise with exact-reference count formulas, two fictional CSVs
@@ -88,7 +97,7 @@ and seven expected review groups. Use the same inputs in the current browser tri
 
 The hosted product and versioned examples above describe their stated releases.
 The root source and instructions below are the earlier **v1.1.1 CSV trial**.
-Use [the current source](https://github.com/israeldi/reconcile-csv-review-trial/blob/main/releases/v1.4.0/README.md) or the linked hosted trial for
+Use [the current source](https://github.com/israeldi/reconcile-csv-review-trial/blob/main/releases/v1.4.1/README.md) or the linked hosted trial for
 XLSX, pasted tables and customer-context review.
 
 This repository contains the complete source and ready-to-open `index.html` for
