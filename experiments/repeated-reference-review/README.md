@@ -23,3 +23,15 @@ Development verification on December 8, 2026:
 - Tests were executed in an isolated JavaScript runtime by loading the pinned module source with its static imports/exports adapted to the harness and a UTF-8-only encoding shim. The published Node integration runner imports the real ESM modules. Native Node rerun, real XLSX browser ingestion, browser UX, safe downloadable sidecar, bundled build and the full production regression gate remain pending.
 
 No production code, release package, price, data-collection setting or public feature promise changed. Do not infer customer adoption from these fictional tests.
+
+## Actual XLSX archive integration — December 9, 2026
+
+8 additional scenarios passed using independently generated standards-based OOXML **ZIP archives**, the unchanged `xlsx-reader.js` and vendored ExcelJS 4.4.0 (`0b07c1ee50eefd56c0f363540750bbcc6225b75b`), the released import/review modules, and the prototype. Tests cover paired worksheets, signed adjustments and shortages, mixed currency refusal, mapped formula rejection including opt-in cached results, complete-group sampling with scattered original worksheet rows and exclusions, duplicate invoice ambiguity, and explicit signed-basis confirmation. Every successful pipeline checks existing CSV, metadata and financial result unchanged.
+
+Run from the repository root:
+
+```sh
+node experiments/repeated-reference-review/xlsx.integration.test.mjs
+```
+
+Execution evidence: 8 passed / 0 failed in an isolated JavaScript runtime loading the actual vendored parser and actual byte archives (stored ZIP entries only). An initial test-harness failure came from incomplete simulated browser built-ins: supplying the native Array/Symbol and other built-ins to the vendored parser corrected it, without changing Reconcile or counting the failed run as a pass. The harness supplied UTF-8 and scheduling shims and adapted static module imports/exports; native Node runner rerun remains unverified. This closes the decoded-document-only gap for **stored-entry XLSX**. Compressed ZIP/browser decompression, integrated UI/download behavior and full compiled release regression remain pending. No production change or revenue claim.
