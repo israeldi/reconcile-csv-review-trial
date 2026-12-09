@@ -1,0 +1,14 @@
+import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {fileURLToPath} from 'node:url';
+import {dirname,join} from 'node:path';
+import {applyPreviewOverlay,previewPanel,previewCss} from './preview-overlay.mjs';
+const here=dirname(fileURLToPath(import.meta.url));
+const baseline=readFileSync(join(here,'../../releases/v1.4.1/index.html'));
+const sha=createHash('sha256').update(baseline).digest('hex');
+if(sha!=='6fa31dd5435cd2f9361e04cb50747a5a73751a01ffef832674ea29ec307bfff3')throw Error('Release HTML checksum mismatch');
+const outdir=join(here,'preview-dist'),out=join(outdir,'reconcile-experimental-trial.html');
+const html=applyPreviewOverlay(baseline.toString('utf8'),readFileSync(join(here,'review.mjs'),'utf8'),readFileSync(join(here,'preview-ui.js'),'utf8'),previewPanel,previewCss);
+mkdirSync(outdir,{recursive:true});if(existsSync(out))throw Error('Preview already exists; move the previous experimental output before rebuilding.');
+writeFileSync(out,html,{flag:'wx'});
+console.log(JSON.stringify({path:out,baseSha256:sha,sha256:createHash('sha256').update(html).digest('hex'),edition:'experimental trial',maxRowsPerSource:25},null,2));

@@ -35,3 +35,20 @@ node experiments/repeated-reference-review/xlsx.integration.test.mjs
 ```
 
 Execution evidence: 8 passed / 0 failed in an isolated JavaScript runtime loading the actual vendored parser and actual byte archives (stored ZIP entries only). An initial test-harness failure came from incomplete simulated browser built-ins: supplying the native Array/Symbol and other built-ins to the vendored parser corrected it, without changing Reconcile or counting the failed run as a pass. The harness supplied UTF-8 and scheduling shims and adapted static module imports/exports; native Node runner rerun remains unverified. This closes the decoded-document-only gap for **stored-entry XLSX**. Compressed ZIP/browser decompression, integrated UI/download behavior and full compiled release regression remain pending. No production change or revenue claim.
+
+## Experimental application integration — December 9, 2026
+
+The overlay adds an optional repeated-reference panel to the exact packaged v1.4.1 free trial, retaining the 25-selected-row cap. It requires explicit comparable-signed-amount confirmation for each comparison, invalidates the report on new comparisons/source changes/mapping changes/import-settings operations, displays positive/negative/net/difference columns and original-row navigation, and warns about incomplete selected scope. Existing financial statuses, summary amounts, CSV and review bundle remain unchanged. The separate JSON is labelled experimental and contains selected financial evidence; no network or telemetry is added.
+
+From the repository root:
+
+```sh
+node experiments/repeated-reference-review/build-preview.mjs
+node experiments/repeated-reference-review/ui.test.mjs
+```
+
+Open `experiments/repeated-reference-review/preview-dist/reconcile-experimental-trial.html` locally. The builder checks the released trial SHA-256, applies exact one-occurrence anchors, preserves CSP and row cap, and refuses to overwrite a prior preview. The preview is not a shipping package; no full-edition binary is produced.
+
+18 UI scenarios passed in the isolated JavaScript harness using the actual generated application script with a DOM/download double. Regular CSV and ZIP bytes were compared with the unchanged released trial. Tests cover consent, signed arithmetic, original-row navigation, JSON export, invalidation, blocked currencies, escaped references, trial limits and no network calls. The initial harness attempt used incorrectly escaped fixture line breaks and failed to capture baseline exports; that failed run was not counted. Native rendering, layout/accessibility, native Node rerun and full compiled release regression remain required. The concurrent developer's compressed-workbook test source `actual-workbook.test.mjs` is preserved; this UI harness does not execute that suite.
+
+No paid-package, site, price or production application change. No sale or revenue evidence.
