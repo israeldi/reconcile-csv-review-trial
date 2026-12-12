@@ -86,6 +86,10 @@ v1.1.1 CSV trial. Start with the versioned source above for the current product.
 
 ## Follow a worked example
 
+**[Work through a currency mismatch in Reconcile](https://israeldi.github.io/reconcile-currency-mismatch/)**
+Compare three fictional invoice and payment pairs in the free browser trial. See why equal digits
+in different currencies need review, and trace a same-currency amount difference to its source rows.
+
 **[Trace every reviewed workbook row: a complete-reference sample](examples/workbook-row-trace-v1.4.1/README.md)** —
 Inspect all 36 recorded source-row locations from a fictional v1.4.1 workbook review,
 including distant repeated payment rows, and try the equivalent fictional CSVs.
