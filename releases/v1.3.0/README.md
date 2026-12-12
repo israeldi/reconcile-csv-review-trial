@@ -1,5 +1,7 @@
 # Reconcile — Invoice & Payment Review
 
+This directory documents Reconcile v1.3.0. See the [latest GitHub release](https://github.com/israeldi/reconcile-csv-review-trial/releases/latest) for the current release notes, or [open the free browser trial](https://reconcile-spreadsheet-review.idiego612.chatgpt.site/review/).
+
 Local file review edition **1.3.0**, prepared for release. The full edition and free browser trial use the same import and comparison workflow; their selected-data-row limits differ. Both compiled editions passed the recorded automated gate, and the trial passed the recorded native Chrome scenarios. `VERIFICATION.md` describes that tested scope; separate publication receipts establish which build is available on the product page.
 
 Version 1.3.0 adds a side-by-side review of recognizable customer IDs, customer names, dates and memos. Separate customer-ID flags can require review even when the selected reference, amount and currency agree. The earlier XLSX namespace and repeated-import repairs are retained. The CSV schema is **1.3.0**, JSON details format is **3**, and the underlying comparison engine remains **1.1.1**.
