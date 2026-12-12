@@ -48,6 +48,8 @@ Both offered editions retain limits including **5 MiB per file, 100 selected col
 
 **Do not purchase solely because you need automatic bank matching, fuzzy matching, allocation or accounting-system posting:** Reconcile does not provide those functions. A spreadsheet formula, Power Query, or another suitable free tool may be sufficient when you do not need this particular source-linked review presentation and export package.
 
+[Compare Excel formulas, Power Query, and Reconcile](https://reconcile-spreadsheet-review.idiego612.chatgpt.site/guides/excel-reconciliation-methods/) to choose a starting method for invoice and payment spreadsheets.
+
 ## When is the prepared package worth US$9?
 
 It can make sense if **all three** conditions hold:
