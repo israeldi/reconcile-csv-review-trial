@@ -16,6 +16,11 @@ The optional prepared full download is US$9 minimum once and supports
 review source scope, duplicate references and original-row evidence before
 drawing conclusions from a difference.
 
+If you only have the reference columns, [run the free reference checker](https://reconcile-spreadsheet-review.idiego612.chatgpt.site/tools/reference-check/)
+to flag repeated IDs and references without a counterpart. For a flagged group,
+[follow the duplicate-reference guide](https://reconcile-spreadsheet-review.idiego612.chatgpt.site/guides/duplicate-invoice-references/)
+to keep all rows visible before choosing a matching rule.
+
 **[Is exact-reference review right for you?](docs/buyer-fit-and-alternatives.md)** —
 A candid buyer-fit guide: when matching reference IDs and source-linked evidence help,
 when another reconciliation workflow is needed, and when the free Apache-2.0 source
