@@ -42,6 +42,22 @@ v1.4.1 source package. Its [checksums](https://github.com/israeldi/reconcile-csv
 [Download the same source ZIP](https://reconcile-spreadsheet-review.idiego612.chatgpt.site/downloads/reconcile-free-trial-v1.4.1-source.zip).
 [Find the same ZIP and its checksum on GitHub Releases](https://github.com/israeldi/reconcile-csv-review-trial/releases/tag/v1.4.1).
 
+### Verify the free source download
+
+The GitHub and project downloads contain the same ZIP. On macOS or Linux, run
+the following command in the directory containing the downloaded file.
+
+```sh
+shasum -a 256 reconcile-free-trial-v1.4.1-source.zip
+```
+
+The expected SHA-256 is `aba9b2d7746c4f5cfd9a1cff0c8deb7562bd6ce2dc835d239da4cba6856ffc99`.
+
+The `index.html` checksum in the source package applies to the
+[pinned archived application bundle](https://github.com/israeldi/reconcile-csv-review-trial/blob/e236ef0391fff99b2cfcae54dbdd48e9b3e47184/releases/v1.4.1/index.html). The web host adds
+markup when serving the browser trial, so verify a downloaded source copy
+against that HTML entry.
+
 **v1.4.1 keeps an oversized paired workbook table available:** when a recognized
 invoice sheet fits the free trial but its paired payment sheet is larger, the
 payment import settings retain the error and recovery choices. The same applies
@@ -91,6 +107,9 @@ The root application files and the instructions below preserve the historical
 v1.1.1 CSV trial. Start with the versioned source above for the current product.
 
 ## Follow a worked example
+
+**[Why equal invoice and payment totals still need review](https://israeldi.github.io/reconcile-matching-reference-totals/)**
+Compare two fictional six-row files and inspect a repeated reference that totals $100 on each side.
 
 **[Work through a currency mismatch in Reconcile](https://israeldi.github.io/reconcile-currency-mismatch/)**
 Compare three fictional invoice and payment pairs in the free browser trial. See why equal digits
