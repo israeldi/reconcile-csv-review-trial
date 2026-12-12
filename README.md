@@ -40,6 +40,7 @@ The files in `releases/v1.4.1/` are an unchanged copy of the published free
 v1.4.1 source package. Its [checksums](https://github.com/israeldi/reconcile-csv-review-trial/blob/main/releases/v1.4.1/SHA256SUMS) and
 [verification notes](https://github.com/israeldi/reconcile-csv-review-trial/blob/main/releases/v1.4.1/VERIFICATION.md) travel with the code.
 [Download the same source ZIP](https://reconcile-spreadsheet-review.idiego612.chatgpt.site/downloads/reconcile-free-trial-v1.4.1-source.zip).
+[Find the same ZIP and its checksum on GitHub Releases](https://github.com/israeldi/reconcile-csv-review-trial/releases/tag/v1.4.1).
 
 **v1.4.1 keeps an oversized paired workbook table available:** when a recognized
 invoice sheet fits the free trial but its paired payment sheet is larger, the
