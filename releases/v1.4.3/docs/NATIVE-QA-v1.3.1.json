@@ -1,0 +1,46 @@
+{
+  "verified_at_utc": "2026-12-07T05:22:07Z",
+  "environment": "Cloud Chrome, managed internal HTTP preview",
+  "trial_html_sha256": "9af82cbe1b7cf1e717f8695e5a843e0fd7e35e186ab2698dd96cb622dd9e172d",
+  "full_html_sha256": "b629b7cbb66f1e379ef8a801bf019eb96b8c92426edb766e34654a7d79970f9a",
+  "native_observations": {
+    "trial_sequential_picker": "invoice then payment retained; 4/4 rows, 0 clean matched groups, 2 review groups, -USD20",
+    "full_sequential_picker": "invoice then payment retained; same expected review",
+    "third_single_file": "trial blocked implicit replacement with source-card instruction; first pair and enabled exports retained",
+    "single_workbook": "trial main picker after Clear files loaded both Invoices and Payments sheets, 4/4 rows, 1 matched, 1 review, -USD20",
+    "worked_example": "version-guard updated private wrapper reached Example ready; fixed fictional inputs and expected 4/4,0,2 counts",
+    "automation_recovery": "Two mouse dispatch timeouts caused no action; native keyboard activation completed the intended controls. No app error or safeguard bypass."
+  },
+  "exports": [
+    {
+      "edition": "trial",
+      "bytes": 22444,
+      "sha256": "3d01cd97d5fbba2e3ad7c128caa08344deb55689064efa90187517d0b11dfd9c",
+      "application_version": "1.3.1",
+      "csv_schema": "1.3.0",
+      "limit": 25,
+      "csv_exactly_matches_recorded_v130": true,
+      "source_rows": 4,
+      "source_filenames_preserved": true,
+      "export_file": "trial-sequential-review.zip"
+    },
+    {
+      "edition": "full",
+      "bytes": 22433,
+      "sha256": "28dd91b42365f42e0f81bae429ac2213f16565a7fbbe1d2e449237e87fdbbb25",
+      "application_version": "1.3.1",
+      "csv_schema": "1.3.0",
+      "limit": 10000,
+      "csv_exactly_matches_recorded_v130": true,
+      "source_rows": 4,
+      "source_filenames_preserved": true,
+      "export_file": "full-sequential-review.zip"
+    }
+  ],
+  "validation_note": "Initial QA script assumed input row order; actual export groups by reference. Corrected the assertion to reference-and-side mapping; CSV also byte-matches the independently recorded v1.3.0 expected export. No product change was made to satisfy that assertion.",
+  "limitations": [
+    "No Safari, Firefox, mobile or file:// compatibility claim",
+    "No public release or customer use established by this internal QA"
+  ],
+  "artifact_note": "Export downloads are identified by filename and checksum. They are retained separately with release QA evidence, not included in this application package."
+}

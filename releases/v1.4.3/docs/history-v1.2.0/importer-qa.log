@@ -1,0 +1,42 @@
+✔ detects csv and preserves exact reference text (9.478698ms)
+✔ detects tsv and preserves exact reference text (0.770187ms)
+✔ detects semicolon and preserves exact reference text (0.504368ms)
+✔ detects pipe and preserves exact reference text (0.451829ms)
+✔ quoted delimiter, quote and embedded CRLF retain physical starting line (0.673862ms)
+✔ BOM UTF-16 is decoded explicitly and bad UTF-8 fails (1.55016ms)
+✔ ambiguous delimiter needs explicit selection, never silent import (0.702887ms)
+✔ preamble/header detection retains source positions and discloses exclusions (0.70522ms)
+✔ duplicate and blank headers are visible but materialization rejects them (0.935236ms)
+✔ inconsistent record width is rejected, while blank lines are disclosed (0.509416ms)
+✔ total-like rows are preserved and no end range is silently shortened (0.59226ms)
+✔ trial cap rejects 26 rows while preview still shows total count (5.36814ms)
+✔ file, document row and cell limits fail without truncation (0.462606ms)
+✔ column cropping records original positions and blocks unexplained outside data (0.358099ms)
+✔ XLSX simple rows and currency values match equivalent CSV engine results (62.14697ms)
+✔ irregular workbook finds row3 B:D, records hidden sheets, preserves row4–6 (28.116745ms)
+✔ numeric zero-mask reference requires disclosed displayed choice; no mutation (23.453856ms)
+✔ mapped formula rejects by default, missing cache rejects even opted in (21.201219ms)
+✔ cached formula is explicitly disclosed and never recalculated (30.004733ms)
+✔ formula-only row with no cache is retained and rejected, never skipped (33.738115ms)
+✔ spreadsheet errors and nonnumeric date values cannot be mapped as amounts (23.156183ms)
+✔ unsafe numeric IDs block despite displayed option (23.35627ms)
+✔ scientific and unsupported custom numeric ID formats block (44.113467ms)
+✔ declared expansion cap rejects before workbook parser (0.663517ms)
+✔ actual inflation rejects a lying ZIP size rather than allocating its output (4.68659ms)
+✔ CRC errors, duplicate ZIP entries and unsafe paths are rejected (6.907563ms)
+✔ physical cell count and sparse position are bounded before parsing (17.654739ms)
+✔ entity declarations and macro workbook types are refused (11.315179ms)
+✔ merged selected rows are blocked; merged titles outside selected table can remain (20.348388ms)
+✔ duplicate cell addresses are rejected instead of last value winning (8.196025ms)
+✔ 16-digit numeric IDs block even when trailing zeros are exactly representable (19.317358ms)
+✔ happy two-table fixture preserves merged title outside its selected table (22.092295ms)
+✔ duplicate row positions cannot merge distinct source records (7.385191ms)
+✔ blank worksheet row positions are counted and disclosed inside a selection (19.564219ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 644.426957

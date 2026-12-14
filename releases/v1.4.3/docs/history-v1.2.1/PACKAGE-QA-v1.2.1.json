@@ -1,0 +1,32 @@
+[
+  {
+    "name": "reconcile-manual-v1.2.1.zip",
+    "bytes": 768246,
+    "sha256": "cff284dc0aecf3343e4886fdc6bcb1d054e473cd0bcea617a44ade3ac7b5b062",
+    "entries": 70,
+    "edition": "full",
+    "zipCrcAndManifest": "pass",
+    "internalPathRecordExcluded": true,
+    "runtimeSha256": "fca7b8de8dd4ff3e80086a26523a076a081272fc627f3bd917e20bcef78ad89d"
+  },
+  {
+    "name": "reconcile-free-trial-v1.2.1-browser.zip",
+    "bytes": 328391,
+    "sha256": "f2fc2e84d52f02f296095211dd5650982a8bb9ede0761319bf608b3fef703181",
+    "entries": 8,
+    "edition": "free-browser-trial",
+    "zipCrcAndManifest": "pass",
+    "internalPathRecordExcluded": true,
+    "runtimeSha256": "dfde2b4a84faa68495bdcd285abc0def0d4385c20a13697876765ec8528c78a3"
+  },
+  {
+    "name": "reconcile-free-trial-v1.2.1-source.zip",
+    "bytes": 769231,
+    "sha256": "c349727e694c01857796a61da43018beebcf46e8bb6bdda405bb0513ced4196e",
+    "entries": 70,
+    "edition": "free-browser-trial",
+    "zipCrcAndManifest": "pass",
+    "internalPathRecordExcluded": true,
+    "runtimeSha256": "dfde2b4a84faa68495bdcd285abc0def0d4385c20a13697876765ec8528c78a3"
+  }
+]

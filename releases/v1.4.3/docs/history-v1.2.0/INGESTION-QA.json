@@ -1,0 +1,22 @@
+{
+  "scope": "ingestion module only; application UI/integration tested separately",
+  "suite": "node --test tests/importer.test.mjs",
+  "passed": 34,
+  "failed": 0,
+  "matchingEngineUnchanged": true,
+  "files": {
+    "source/engine.js": "753fa9d735c6985e1ac0c7274392e9439208f6503742503941effc388f5957ed",
+    "source/importer.js": "751e22471fbadc535e27801e501387a9a88d64015e555d40a11ce00f1bb69ecb",
+    "source/xlsx-reader.js": "781c65fc3afb048561c19d05b0f2699071bc423b3cb87bd43916d6ec48d2dfd6",
+    "vendor/exceljs-4.4.0.min.js": "7e49da68588e250dbb8bba190d2caa8ab3787cc0284bda1d8b2f805c4df742c9",
+    "tests/importer.test.mjs": "cdc6a6d245c2536f98988a2dbb09b13c99077d2c6394e3220119d5ce4542bfa4",
+    "IMPORTER_API.md": "e06003ebdcd24f9f49df42deb386d8569dae7c68a43b08d45e1eaf56fa5d3cb5",
+    "build.py": "eb1a803f3da42cdf4817ef3cb1c73b8e82911283bbbbf627bf115b53cd7f8027"
+  },
+  "remaining": [
+    "Final combined build and bundle gate owned by root/income_assets",
+    "Native browser QA owned by root",
+    "Final docs/notices owned by distribution_channels/income_assets"
+  ],
+  "published": false
+}

@@ -31,15 +31,15 @@ A reproducible fictional example shows how different export ordering creates
 10 missing-reference groups in a small selection. The aligned sample keeps
 the duplicate-reference warning and USD 20 amount difference visible.
 
-## Current application source — v1.4.2
+## Current application source — v1.4.3
 
-**[Inspect the current free source and instructions](https://github.com/israeldi/reconcile-csv-review-trial/blob/main/releases/v1.4.2/README.md)** —
+**[Inspect the current free source and instructions](https://github.com/israeldi/reconcile-csv-review-trial/blob/main/releases/v1.4.3/README.md)** —
 Excel workbook, delimited-text and pasted-table import; customer-context review;
 readable modules, bundled `index.html`, fictional fixtures, tests and licenses.
-The files in `releases/v1.4.2/` are an unchanged copy of the published free
-v1.4.2 source package. Its [checksums](https://github.com/israeldi/reconcile-csv-review-trial/blob/main/releases/v1.4.2/SHA256SUMS) and
-[verification notes](https://github.com/israeldi/reconcile-csv-review-trial/blob/main/releases/v1.4.2/VERIFICATION.md) travel with the code.
-[Download the same source ZIP](https://reconcile-spreadsheet-review.idiego612.chatgpt.site/downloads/reconcile-free-trial-v1.4.2-source.zip).
+The files in `releases/v1.4.3/` are an unchanged copy of the published free
+v1.4.3 source package. Its [checksums](https://github.com/israeldi/reconcile-csv-review-trial/blob/main/releases/v1.4.3/SHA256SUMS) and
+[verification notes](https://github.com/israeldi/reconcile-csv-review-trial/blob/main/releases/v1.4.3/VERIFICATION.md) travel with the code.
+[Download the same source ZIP](https://reconcile-spreadsheet-review.idiego612.chatgpt.site/downloads/reconcile-free-trial-v1.4.3-source.zip).
 [Previous v1.4.1 source release](https://github.com/israeldi/reconcile-csv-review-trial/releases/tag/v1.4.1) remains available.
 
 ### Verify the free source download
@@ -48,15 +48,22 @@ The project download contains the same files as the versioned source directory. 
 the following command in the directory containing the downloaded file.
 
 ```sh
-shasum -a 256 reconcile-free-trial-v1.4.2-source.zip
+shasum -a 256 reconcile-free-trial-v1.4.3-source.zip
 ```
 
-The expected SHA-256 is `614c8a4407c11551512d3d5f67b1df9ffab37217b37aa8b3a15458b5c739fc6a`.
+The expected SHA-256 is `9b22826409cdd15bd700f3d8391d5deb5151db8fc6ada18192345c320d0c57ba`.
 
 The `index.html` checksum in the source package applies to the
-[versioned application bundle](https://github.com/israeldi/reconcile-csv-review-trial/blob/main/releases/v1.4.2/index.html). The web host adds
+[versioned application bundle](https://github.com/israeldi/reconcile-csv-review-trial/blob/main/releases/v1.4.3/index.html). The web host adds
 markup when serving the browser trial, so verify a downloaded source copy
 against that HTML entry.
+
+**v1.4.3 clarifies import confirmation:** when Reconcile cannot select a table
+confidently, it asks you to confirm the header and table range, then select
+any unidentified reference or amount columns. A single table with an
+unrecognized heading is no longer described as multiple plausible tables.
+Detection, mapping, matching and limits are unchanged. The existing compiled
+and source gate passed 248 tests with zero failures or skips.
 
 **v1.4.2 repairs pasted-table recovery:** a pasted table above the trial limit
 now enables the missing-source action or complete-reference sample as soon as
@@ -100,7 +107,7 @@ or **Clear files**. Matching rules, export formats and edition limits are unchan
 From a checkout, serve the current trial locally with Python 3:
 
 ```sh
-python3 -m http.server 8000 --directory releases/v1.4.2
+python3 -m http.server 8000 --directory releases/v1.4.3
 ```
 
 Then open `http://localhost:8000/` in a desktop browser. The prepared free trial

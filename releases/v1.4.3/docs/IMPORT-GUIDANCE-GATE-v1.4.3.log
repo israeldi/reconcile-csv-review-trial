@@ -1,0 +1,1502 @@
+TAP version 13
+# Subtest: accepts spreadsheet IDs and genuine Sheets URLs; rejects hostile or ambiguous URLs
+ok 1 - accepts spreadsheet IDs and genuine Sheets URLs; rejects hostile or ambiguous URLs
+  ---
+  duration_ms: 4.457604
+  type: 'test'
+  ...
+# Subtest: unconfigured connector never opens authorization or performs a network read
+ok 2 - unconfigured connector never opens authorization or performs a network read
+  ---
+  duration_ms: 1.548373
+  type: 'test'
+  ...
+# Subtest: requests only read-only Sheets permission and returns no token in public status
+ok 3 - requests only read-only Sheets permission and returns no token in public status
+  ---
+  duration_ms: 2.018412
+  type: 'test'
+  ...
+# Subtest: metadata first, bounded chunks, and complete cell provenance survive import
+ok 4 - metadata first, bounded chunks, and complete cell provenance survive import
+  ---
+  duration_ms: 16.431568
+  type: 'test'
+  ...
+# Subtest: unbounded, overlapping, oversized, or outside-grid ranges do not fetch grid data
+ok 5 - unbounded, overlapping, oversized, or outside-grid ranges do not fetch grid data
+  ---
+  duration_ms: 2.727562
+  type: 'test'
+  ...
+# Subtest: preview explicitly identifies its partial scope and unscanned sheets
+ok 6 - preview explicitly identifies its partial scope and unscanned sheets
+  ---
+  duration_ms: 3.675178
+  type: 'test'
+  ...
+# Subtest: expired token blocks reads without automatic refresh or additional consent
+ok 7 - expired token blocks reads without automatic refresh or additional consent
+  ---
+  duration_ms: 0.257349
+  type: 'test'
+  ...
+# Subtest: HTTP authorization and permission failures are explicit and disclose no response data
+ok 8 - HTTP authorization and permission failures are explicit and disclose no response data
+  ---
+  duration_ms: 1.112764
+  type: 'test'
+  ...
+# Subtest: abort, timeout, and disconnect cancel a running read
+ok 9 - abort, timeout, and disconnect cancel a running read
+  ---
+  duration_ms: 11.398929
+  type: 'test'
+  ...
+# Subtest: disconnect attempts real revocation and reports failed revocation honestly
+ok 10 - disconnect attempts real revocation and reports failed revocation honestly
+  ---
+  duration_ms: 0.919013
+  type: 'test'
+  ...
+# Subtest: late cancelled popup cannot satisfy a newer authorization request
+ok 11 - late cancelled popup cannot satisfy a newer authorization request
+  ---
+  duration_ms: 0.797042
+  type: 'test'
+  ...
+# Subtest: denied scope, popup failure, and cancelled authorization are separate errors
+ok 12 - denied scope, popup failure, and cancelled authorization are separate errors
+  ---
+  duration_ms: 0.608238
+  type: 'test'
+  ...
+# Subtest: oversized response is rejected before grid interpretation
+ok 13 - oversized response is rejected before grid interpretation
+  ---
+  duration_ms: 0.859079
+  type: 'test'
+  ...
+# Subtest: cell normalization retains an unsafe numeric ID instead of inventing its lost digits
+ok 14 - cell normalization retains an unsafe numeric ID instead of inventing its lost digits
+  ---
+  duration_ms: 0.197327
+  type: 'test'
+  ...
+# Subtest: row-limit offer: trial opens the purchase path at 26 rows and clears it when the range fits
+ok 15 - row-limit offer: trial opens the purchase path at 26 rows and clears it when the range fits
+  ---
+  duration_ms: 201.2456
+  type: 'test'
+  ...
+# Subtest: row-limit offer: 10000 selected rows qualify but 10001 do not imply a paid resolution
+ok 16 - row-limit offer: 10000 selected rows qualify but 10001 do not imply a paid resolution
+  ---
+  duration_ms: 547.679173
+  type: 'test'
+  ...
+# Subtest: row-limit offer: an unrelated range or header error clears the prior purchase callout
+ok 17 - row-limit offer: an unrelated range or header error clears the prior purchase callout
+  ---
+  duration_ms: 40.813284
+  type: 'test'
+  ...
+# Subtest: row-limit offer: Cancel, native dismissal and Clear files reset the visible notice
+ok 18 - row-limit offer: Cancel, native dismissal and Clear files reset the visible notice
+  ---
+  duration_ms: 31.940907
+  type: 'test'
+  ...
+# Subtest: row-limit offer: the next pending source is evaluated afresh and ignores the prior close event
+ok 19 - row-limit offer: the next pending source is evaluated afresh and ignores the prior close event
+  ---
+  duration_ms: 42.048416
+  type: 'test'
+  ...
+# Subtest: row-limit offer: delimiter re-read hides stale eligibility before a new parse failure
+ok 20 - row-limit offer: delimiter re-read hides stale eligibility before a new parse failure
+  ---
+  duration_ms: 24.892213
+  type: 'test'
+  ...
+# Subtest: row-limit offer: the full edition never shows an upgrade offer, including its own row-limit error
+ok 21 - row-limit offer: the full edition never shows an upgrade offer, including its own row-limit error
+  ---
+  duration_ms: 595.11809
+  type: 'test'
+  ...
+# Subtest: row-limit offer: the link is inside the modal, explicit and separate from any automatic request
+ok 22 - row-limit offer: the link is inside the modal, explicit and separate from any automatic request
+  ---
+  duration_ms: 14.97087
+  type: 'test'
+  ...
+# Subtest: full: successive main-picker selections retain the first file and export both sources
+ok 23 - full: successive main-picker selections retain the first file and export both sources
+  ---
+  duration_ms: 34.820506
+  type: 'test'
+  ...
+# Subtest: full: a third main-picker file preserves a completed review while explicit replacement still works
+ok 24 - full: a third main-picker file preserves a completed review while explicit replacement still works
+  ---
+  duration_ms: 18.999531
+  type: 'test'
+  ...
+# Subtest: full: main-picker in-flight files keep their slots when invoice completes first
+ok 25 - full: main-picker in-flight files keep their slots when invoice completes first
+  ---
+  duration_ms: 43.150526
+  type: 'test'
+  ...
+# Subtest: full: main-picker in-flight files keep their slots when payment completes first
+ok 26 - full: main-picker in-flight files keep their slots when payment completes first
+  ---
+  duration_ms: 27.769664
+  type: 'test'
+  ...
+# Subtest: full: a main-picker table awaiting confirmation keeps its slot and retains its original values
+ok 27 - full: a main-picker table awaiting confirmation keeps its slot and retains its original values
+  ---
+  duration_ms: 15.315016
+  type: 'test'
+  ...
+# Subtest: full: a failed second main-picker import leaves the invoice available for a valid retry
+ok 28 - full: a failed second main-picker import leaves the invoice available for a valid retry
+  ---
+  duration_ms: 11.786888
+  type: 'test'
+  ...
+# Subtest: full: main-picker own records replace a fictional sample without retaining its opposite side
+ok 29 - full: main-picker own records replace a fictional sample without retaining its opposite side
+  ---
+  duration_ms: 14.680937
+  type: 'test'
+  ...
+# Subtest: full: a two-file main-picker selection still assigns filenames and intentionally replaces the pair
+ok 30 - full: a two-file main-picker selection still assigns filenames and intentionally replaces the pair
+  ---
+  duration_ms: 14.709824
+  type: 'test'
+  ...
+# Subtest: full: filename priority keeps exclusive source roles and exported amounts in either selection order
+ok 31 - full: filename priority keeps exclusive source roles and exported amounts in either selection order
+  ---
+  duration_ms: 66.421918
+  type: 'test'
+  ...
+# Subtest: full: filename priority preserves the existing fallback when no unique exclusive role exists
+ok 32 - full: filename priority preserves the existing fallback when no unique exclusive role exists
+  ---
+  duration_ms: 85.274266
+  type: 'test'
+  ...
+# Subtest: full: a single two-sheet workbook from the main picker still fills both empty sources
+ok 33 - full: a single two-sheet workbook from the main picker still fills both empty sources
+  ---
+  duration_ms: 129.958306
+  type: 'test'
+  ...
+# Subtest: full: namespace-prefixed workbook auto-compares and exports every original row
+ok 34 - full: namespace-prefixed workbook auto-compares and exports every original row
+  ---
+  duration_ms: 50.880861
+  type: 'test'
+  ...
+# Subtest: full: standalone local vendor/app, CSP and no external resources
+ok 35 - full: standalone local vendor/app, CSP and no external resources
+  ---
+  duration_ms: 4.549441
+  type: 'test'
+  ...
+# Subtest: full: empty startup and explicitly loaded sample produce all original evidence
+ok 36 - full: empty startup and explicitly loaded sample produce all original evidence
+  ---
+  duration_ms: 15.694847
+  type: 'test'
+  ...
+# Subtest: trial: successive main-picker selections retain the first file and export both sources
+ok 37 - trial: successive main-picker selections retain the first file and export both sources
+  ---
+  duration_ms: 31.805735
+  type: 'test'
+  ...
+# Subtest: trial: a third main-picker file preserves a completed review while explicit replacement still works
+ok 38 - trial: a third main-picker file preserves a completed review while explicit replacement still works
+  ---
+  duration_ms: 14.896445
+  type: 'test'
+  ...
+# Subtest: trial: main-picker in-flight files keep their slots when invoice completes first
+ok 39 - trial: main-picker in-flight files keep their slots when invoice completes first
+  ---
+  duration_ms: 29.817407
+  type: 'test'
+  ...
+# Subtest: trial: main-picker in-flight files keep their slots when payment completes first
+ok 40 - trial: main-picker in-flight files keep their slots when payment completes first
+  ---
+  duration_ms: 27.091832
+  type: 'test'
+  ...
+# Subtest: trial: a main-picker table awaiting confirmation keeps its slot and retains its original values
+ok 41 - trial: a main-picker table awaiting confirmation keeps its slot and retains its original values
+  ---
+  duration_ms: 14.027555
+  type: 'test'
+  ...
+# Subtest: trial: a failed second main-picker import leaves the invoice available for a valid retry
+ok 42 - trial: a failed second main-picker import leaves the invoice available for a valid retry
+  ---
+  duration_ms: 12.839905
+  type: 'test'
+  ...
+# Subtest: trial: main-picker own records replace a fictional sample without retaining its opposite side
+ok 43 - trial: main-picker own records replace a fictional sample without retaining its opposite side
+  ---
+  duration_ms: 14.509009
+  type: 'test'
+  ...
+# Subtest: trial: a two-file main-picker selection still assigns filenames and intentionally replaces the pair
+ok 44 - trial: a two-file main-picker selection still assigns filenames and intentionally replaces the pair
+  ---
+  duration_ms: 16.56804
+  type: 'test'
+  ...
+# Subtest: trial: filename priority keeps exclusive source roles and exported amounts in either selection order
+ok 45 - trial: filename priority keeps exclusive source roles and exported amounts in either selection order
+  ---
+  duration_ms: 63.63086
+  type: 'test'
+  ...
+# Subtest: trial: filename priority preserves the existing fallback when no unique exclusive role exists
+ok 46 - trial: filename priority preserves the existing fallback when no unique exclusive role exists
+  ---
+  duration_ms: 89.34407
+  type: 'test'
+  ...
+# Subtest: trial: a single two-sheet workbook from the main picker still fills both empty sources
+ok 47 - trial: a single two-sheet workbook from the main picker still fills both empty sources
+  ---
+  duration_ms: 102.443769
+  type: 'test'
+  ...
+# Subtest: trial: namespace-prefixed workbook auto-compares and exports every original row
+ok 48 - trial: namespace-prefixed workbook auto-compares and exports every original row
+  ---
+  duration_ms: 53.469976
+  type: 'test'
+  ...
+# Subtest: trial: standalone local vendor/app, CSP and no external resources
+ok 49 - trial: standalone local vendor/app, CSP and no external resources
+  ---
+  duration_ms: 4.694335
+  type: 'test'
+  ...
+# Subtest: trial: empty startup and explicitly loaded sample produce all original evidence
+ok 50 - trial: empty startup and explicitly loaded sample produce all original evidence
+  ---
+  duration_ms: 14.378317
+  type: 'test'
+  ...
+# Subtest: async pasted tables auto-compare with Ccy columns, retaining distinct leading-zero references
+ok 51 - async pasted tables auto-compare with Ccy columns, retaining distinct leading-zero references
+  ---
+  duration_ms: 16.057704
+  type: 'test'
+  ...
+# Subtest: absent currencies never acquire an implicit USD default
+ok 52 - absent currencies never acquire an implicit USD default
+  ---
+  duration_ms: 13.725416
+  type: 'test'
+  ...
+# Subtest: failed paste preserves the old review and opposite fictional sample
+ok 53 - failed paste preserves the old review and opposite fictional sample
+  ---
+  duration_ms: 16.503035
+  type: 'test'
+  ...
+# Subtest: reset invalidates a pending read, and embedded sample files download without network
+ok 54 - reset invalidates a pending read, and embedded sample files download without network
+  ---
+  duration_ms: 13.467062
+  type: 'test'
+  ...
+# Subtest: later source selection wins over a slower prior read on the same side
+ok 55 - later source selection wins over a slower prior read on the same side
+  ---
+  duration_ms: 32.926749
+  type: 'test'
+  ...
+# Subtest: manual columns and blank-ID counts survive in the full smart review bundle
+ok 56 - manual columns and blank-ID counts survive in the full smart review bundle
+  ---
+  duration_ms: 16.187196
+  type: 'test'
+  ...
+# Subtest: bundle CSV equals standalone CSV and includes all rows regardless of filter/search
+ok 57 - bundle CSV equals standalone CSV and includes all rows regardless of filter/search
+  ---
+  duration_ms: 15.889496
+  type: 'test'
+  ...
+# Subtest: invalid mapping clears old exports; new valid mapping recomputes all metadata
+ok 58 - invalid mapping clears old exports; new valid mapping recomputes all metadata
+  ---
+  duration_ms: 16.05514
+  type: 'test'
+  ...
+# Subtest: successful personal source retires the opposite sample
+ok 59 - successful personal source retires the opposite sample
+  ---
+  duration_ms: 13.59386
+  type: 'test'
+  ...
+# Subtest: concurrent personal reads survive sample retirement: left first
+ok 60 - concurrent personal reads survive sample retirement: left first
+  ---
+  duration_ms: 12.857977
+  type: 'test'
+  ...
+# Subtest: concurrent personal reads survive sample retirement: right first
+ok 61 - concurrent personal reads survive sample retirement: right first
+  ---
+  duration_ms: 16.122173
+  type: 'test'
+  ...
+# Subtest: replacement closes stale evidence and explicit settings preserve raw values
+ok 62 - replacement closes stale evidence and explicit settings preserve raw values
+  ---
+  duration_ms: 21.943568
+  type: 'test'
+  ...
+# Subtest: configured editions enforce their 25/26-row boundary without loading an absent edition
+ok 63 - configured editions enforce their 25/26-row boundary without loading an absent edition
+  ---
+  duration_ms: 36.743462
+  type: 'test'
+  ...
+# Subtest: full import accepts exactly 10,000 selected rows and rejects 10,001 without replacement
+ok 64 - full import accepts exactly 10,000 selected rows and rejects 10,001 without replacement
+  ---
+  duration_ms: 553.151619
+  type: 'test'
+  ...
+# Subtest: named two-table XLSX fills both empty sources and exports original worksheet evidence
+ok 65 - named two-table XLSX fills both empty sources and exports original worksheet evidence
+  ---
+  duration_ms: 109.545899
+  type: 'test'
+  ...
+# Subtest: workbook auto-fill never overwrites an existing or still-loading selected source
+ok 66 - workbook auto-fill never overwrites an existing or still-loading selected source
+  ---
+  duration_ms: 109.965491
+  type: 'test'
+  ...
+# Subtest: new source selection clears an old explicit currency even with the same filename and headers
+ok 67 - new source selection clears an old explicit currency even with the same filename and headers
+  ---
+  duration_ms: 14.046603
+  type: 'test'
+  ...
+# Subtest: same-source settings retain manual mappings and explicit currency for unchanged table columns
+ok 68 - same-source settings retain manual mappings and explicit currency for unchanged table columns
+  ---
+  duration_ms: 14.970637
+  type: 'test'
+  ...
+# Subtest: new source selection resets interpretation choices instead of inheriting prior normalization
+ok 69 - new source selection resets interpretation choices instead of inheriting prior normalization
+  ---
+  duration_ms: 15.212237
+  type: 'test'
+  ...
+# Subtest: switching worksheet does not reuse a currency choice from an identical header layout
+ok 70 - switching worksheet does not reuse a currency choice from an identical header layout
+  ---
+  duration_ms: 62.458889
+  type: 'test'
+  ...
+# Subtest: Clear files permits the next workbook to fill both empty sides again
+ok 71 - Clear files permits the next workbook to fill both empty sides again
+  ---
+  duration_ms: 93.159936
+  type: 'test'
+  ...
+# Subtest: a pre-reset read neither blocks workbook auto-fill nor overwrites its new payment source
+ok 72 - a pre-reset read neither blocks workbook auto-fill nor overwrites its new payment source
+  ---
+  duration_ms: 52.950812
+  type: 'test'
+  ...
+# Subtest: after Clear files a current payment read or pending table choice still prevents workbook auto-fill
+ok 73 - after Clear files a current payment read or pending table choice still prevents workbook auto-fill
+  ---
+  duration_ms: 115.020533
+  type: 'test'
+  ...
+# Subtest: an older completed read cannot clear the protection for a newer pending source
+ok 74 - an older completed read cannot clear the protection for a newer pending source
+  ---
+  duration_ms: 68.068833
+  type: 'test'
+  ...
+# Subtest: stale settings cannot restore a source replaced by a later completed selection
+ok 75 - stale settings cannot restore a source replaced by a later completed selection
+  ---
+  duration_ms: 15.183728
+  type: 'test'
+  ...
+# Subtest: the 1.3 sample preserves every previous financial and original-source CSV field and engine summary
+ok 76 - the 1.3 sample preserves every previous financial and original-source CSV field and engine summary
+  ---
+  duration_ms: 15.703852
+  type: 'test'
+  ...
+# Subtest: full: customer context enters Needs review, is escaped side by side, and exports all rows even from the empty Matched view
+ok 77 - full: customer context enters Needs review, is escaped side by side, and exports all rows even from the empty Matched view
+  ---
+  duration_ms: 20.005273
+  type: 'test'
+  ...
+# Subtest: full: XLSX formatted and formula-derived customer IDs remain unassessed in the compiled UI and exported evidence
+ok 78 - full: XLSX formatted and formula-derived customer IDs remain unassessed in the compiled UI and exported evidence
+  ---
+  duration_ms: 116.323866
+  type: 'test'
+  ...
+# Subtest: trial: customer context enters Needs review, is escaped side by side, and exports all rows even from the empty Matched view
+ok 79 - trial: customer context enters Needs review, is escaped side by side, and exports all rows even from the empty Matched view
+  ---
+  duration_ms: 29.76631
+  type: 'test'
+  ...
+# Subtest: trial: XLSX formatted and formula-derived customer IDs remain unassessed in the compiled UI and exported evidence
+ok 80 - trial: XLSX formatted and formula-derived customer IDs remain unassessed in the compiled UI and exported evidence
+  ---
+  duration_ms: 41.752865
+  type: 'test'
+  ...
+# Subtest: replacement sources and Clear files discard old customer-context flags and selected context columns
+ok 81 - replacement sources and Clear files discard old customer-context flags and selected context columns
+  ---
+  duration_ms: 21.739461
+  type: 'test'
+  ...
+# Subtest: ambiguous customer-ID columns remain visible and flagged in the compiled review and exports
+ok 82 - ambiguous customer-ID columns remain visible and flagged in the compiled review and exports
+  ---
+  duration_ms: 15.873009
+  type: 'test'
+  ...
+# Subtest: reference sample: scattered duplicates remain complete and CSV/JSON disclose exact limited scope
+ok 83 - reference sample: scattered duplicates remain complete and CSV/JSON disclose exact limited scope
+  ---
+  duration_ms: 25.581506
+  type: 'test'
+  ...
+# Subtest: reference sample: reversed payment order does not invent missing records
+ok 84 - reference sample: reversed payment order does not invent missing records
+  ---
+  duration_ms: 25.29009
+  type: 'test'
+  ...
+# Subtest: reference sample: first oversized paste enables adding its missing peer
+ok 85 - reference sample: first oversized paste enables adding its missing peer
+  ---
+  duration_ms: 15.945855
+  type: 'test'
+  ...
+# Subtest: reference sample: second-source paste enables a ready pair without editing settings
+ok 86 - reference sample: second-source paste enables a ready pair without editing settings
+  ---
+  duration_ms: 48.892161
+  type: 'test'
+  ...
+# Subtest: reference sample: paste completion preserves an opposite-source read guard
+ok 87 - reference sample: paste completion preserves an opposite-source read guard
+  ---
+  duration_ms: 16.391376
+  type: 'test'
+  ...
+# Subtest: reference sample: first oversized source can retain its settings while adding the other file
+ok 88 - reference sample: first oversized source can retain its settings while adding the other file
+  ---
+  duration_ms: 20.545066
+  type: 'test'
+  ...
+# Subtest: reference sample: Cancel preserves pending sources and Clear files closes all sample state
+ok 89 - reference sample: Cancel preserves pending sources and Clear files closes all sample state
+  ---
+  duration_ms: 17.253625
+  type: 'test'
+  ...
+# Subtest: reference sample: changing and reverting the ID mapping still requires a fresh preview
+ok 90 - reference sample: changing and reverting the ID mapping still requires a fresh preview
+  ---
+  duration_ms: 22.86308
+  type: 'test'
+  ...
+# Subtest: reference sample: a source replaced during preview cannot be overwritten by Apply
+ok 91 - reference sample: a source replaced during preview cannot be overwritten by Apply
+  ---
+  duration_ms: 35.077897
+  type: 'test'
+  ...
+# Subtest: reference sample: source replacement invalidates both comparison and exports until resampled
+ok 92 - reference sample: source replacement invalidates both comparison and exports until resampled
+  ---
+  duration_ms: 35.833586
+  type: 'test'
+  ...
+# Subtest: reference sample: amount settings retain the row sample, reference interpretation requires resampling
+ok 93 - reference sample: amount settings retain the row sample, reference interpretation requires resampling
+  ---
+  duration_ms: 33.659841
+  type: 'test'
+  ...
+# Subtest: reference sample: manual contiguous exclusions remain visible after comparison
+ok 94 - reference sample: manual contiguous exclusions remain visible after comparison
+  ---
+  duration_ms: 18.024574
+  type: 'test'
+  ...
+# Subtest: reference sample: replacement read cannot reuse the old committed source in a new preview
+ok 95 - reference sample: replacement read cannot reuse the old committed source in a new preview
+  ---
+  duration_ms: 27.336052
+  type: 'test'
+  ...
+# Subtest: reference sample: paired batch waits for the other current read before enabling preview
+ok 96 - reference sample: paired batch waits for the other current read before enabling preview
+  ---
+  duration_ms: 18.85522
+  type: 'test'
+  ...
+# Subtest: reference sample: pending replacement cannot be overwritten by an already open preview
+ok 97 - reference sample: pending replacement cannot be overwritten by an already open preview
+  ---
+  duration_ms: 21.896574
+  type: 'test'
+  ...
+# Subtest: reference sample: losing both paired markers cannot revive stale explicit-row exports
+ok 98 - reference sample: losing both paired markers cannot revive stale explicit-row exports
+  ---
+  duration_ms: 27.598842
+  type: 'test'
+  ...
+# Subtest: paired workbook preserves the oversized mate after a fitting invoice worksheet
+ok 99 - paired workbook preserves the oversized mate after a fitting invoice worksheet
+  ---
+  duration_ms: 89.357178
+  type: 'test'
+  ...
+# Subtest: paired workbook preserves the oversized mate after a fitting payment worksheet
+ok 100 - paired workbook preserves the oversized mate after a fitting payment worksheet
+  ---
+  duration_ms: 72.235973
+  type: 'test'
+  ...
+# Subtest: reference sample: one oversized two-sheet workbook supplies both complete table scopes
+ok 101 - reference sample: one oversized two-sheet workbook supplies both complete table scopes
+  ---
+  duration_ms: 93.572425
+  type: 'test'
+  ...
+# Subtest: the native customer-context case preserves all context and brings a financial match with differing IDs into review
+ok 102 - the native customer-context case preserves all context and brings a financial match with differing IDs into review
+  ---
+  duration_ms: 8.96618
+  type: 'test'
+  ...
+# Subtest: header recognition is explicit and unique, while customer-ID values retain case, spaces and leading zeros
+ok 103 - header recognition is explicit and unique, while customer-ID values retain case, spaces and leading zeros
+  ---
+  duration_ms: 7.899466
+  type: 'test'
+  ...
+# Subtest: names alone, generic account IDs and one-sided customer columns do not imply an identity check or create flags
+ok 104 - names alone, generic account IDs and one-sided customer columns do not imply an identity check or create flags
+  ---
+  duration_ms: 3.361852
+  type: 'test'
+  ...
+# Subtest: duplicate and one-sided reference groups keep all source context without inventing customer-ID pairs
+ok 105 - duplicate and one-sided reference groups keep all source context without inventing customer-ID pairs
+  ---
+  duration_ms: 1.458102
+  type: 'test'
+  ...
+# Subtest: ambiguous customer-ID columns remain visible and require review rather than choosing one
+ok 106 - ambiguous customer-ID columns remain visible and require review rather than choosing one
+  ---
+  duration_ms: 11.604061
+  type: 'test'
+  ...
+# Subtest: recognized blank customer IDs are unassessed even when both blanks agree
+ok 107 - recognized blank customer IDs are unassessed even when both blanks agree
+  ---
+  duration_ms: 39.214926
+  type: 'test'
+  ...
+# Subtest: formula, error, missing metadata and unsafe or formatted numeric XLSX IDs never become automatic same-value assessments
+ok 108 - formula, error, missing metadata and unsafe or formatted numeric XLSX IDs never become automatic same-value assessments
+  ---
+  duration_ms: 10.395011
+  type: 'test'
+  ...
+# Subtest: context data preserves literal HTML, formulas-as-text, multiline memos and ambiguous date strings without interpreting them
+ok 109 - context data preserves literal HTML, formulas-as-text, multiline memos and ambiguous date strings without interpreting them
+  ---
+  duration_ms: 0.811062
+  type: 'test'
+  ...
+# Subtest: CSV preserves BOM-safe headers, quoted commas, doubled quotes, CRLF, and physical line numbers
+ok 110 - CSV preserves BOM-safe headers, quoted commas, doubled quotes, CRLF, and physical line numbers
+  ---
+  duration_ms: 2.754426
+  type: 'test'
+  ...
+# Subtest: CSV preserves whitespace, empty quoted fields, trailing empty cells, and final unterminated line
+ok 111 - CSV preserves whitespace, empty quoted fields, trailing empty cells, and final unterminated line
+  ---
+  duration_ms: 0.561318
+  type: 'test'
+  ...
+# Subtest: CSV rejects malformed syntax, malformed headers, and inconsistent field counts
+ok 112 - CSV rejects malformed syntax, malformed headers, and inconsistent field counts
+  ---
+  duration_ms: 1.314437
+  type: 'test'
+  ...
+# Subtest: CSV enforces configurable limits and checks limit configuration
+ok 113 - CSV enforces configurable limits and checks limit configuration
+  ---
+  duration_ms: 0.562804
+  type: 'test'
+  ...
+# Subtest: mapping inference uses unique conservative aliases only
+ok 114 - mapping inference uses unique conservative aliases only
+  ---
+  duration_ms: 0.74131
+  type: 'test'
+  ...
+# Subtest: money accepts exact cents, common USD signs, valid grouping, and negative parentheses
+ok 115 - money accepts exact cents, common USD signs, valid grouping, and negative parentheses
+  ---
+  duration_ms: 4.070387
+  type: 'test'
+  ...
+# Subtest: money rejects malformed grouping, excess precision, exponent syntax, ambiguous locale formats, and conflicting signs
+ok 116 - money rejects malformed grouping, excess precision, exponent syntax, ambiguous locale formats, and conflicting signs
+  ---
+  duration_ms: 12.005417
+  type: 'test'
+  ...
+# Subtest: arithmetic stays exact beyond Number.MAX_SAFE_INTEGER and JSON serialization remains valid
+ok 117 - arithmetic stays exact beyond Number.MAX_SAFE_INTEGER and JSON serialization remains valid
+  ---
+  duration_ms: 0.845656
+  type: 'test'
+  ...
+# Subtest: currency is explicit, case-normalized, limited to supported two-decimal codes, and never inferred from dollars
+ok 118 - currency is explicit, case-normalized, limited to supported two-decimal codes, and never inferred from dollars
+  ---
+  duration_ms: 28.756288
+  type: 'test'
+  ...
+# Subtest: IDs remain exact, preserving leading zeros, case, whitespace, and Unicode distinctions
+ok 119 - IDs remain exact, preserving leading zeros, case, whitespace, and Unicode distinctions
+  ---
+  duration_ms: 0.744856
+  type: 'test'
+  ...
+# Subtest: synthetic demo covers every status with transparent evidence and no cross-currency arithmetic
+ok 120 - synthetic demo covers every status with transparent evidence and no cross-currency arithmetic
+  ---
+  duration_ms: 0.795119
+  type: 'test'
+  ...
+# Subtest: duplicates are never auto-paired or netted, including identical amounts and invalid members
+ok 121 - duplicates are never auto-paired or netted, including identical amounts and invalid members
+  ---
+  duration_ms: 0.628691
+  type: 'test'
+  ...
+# Subtest: blank IDs are separate invalid rows; other invalid rows remain visible even when unpaired
+ok 122 - blank IDs are separate invalid rows; other invalid rows remain visible even when unpaired
+  ---
+  duration_ms: 0.285018
+  type: 'test'
+  ...
+# Subtest: delta is right minus left, summarized by currency only for valid unique pairs
+ok 123 - delta is right minus left, summarized by currency only for valid unique pairs
+  ---
+  duration_ms: 0.168852
+  type: 'test'
+  ...
+# Subtest: invalid mappings and forged parsed rows are rejected before reconciliation
+ok 124 - invalid mappings and forged parsed rows are rejected before reconciliation
+  ---
+  duration_ms: 0.220732
+  type: 'test'
+  ...
+# Subtest: empty sources produce an empty, serializable summary and a header-only report
+ok 125 - empty sources produce an empty, serializable summary and a header-only report
+  ---
+  duration_ms: 0.564943
+  type: 'test'
+  ...
+# Subtest: CSV evidence export contains every source value and only one delta per group
+ok 126 - CSV evidence export contains every source value and only one delta per group
+  ---
+  duration_ms: 2.900245
+  type: 'test'
+  ...
+# Subtest: CSV export neutralizes spreadsheet formulas including whitespace, Unicode/control prefixes, and quoted attacks
+ok 127 - CSV export neutralizes spreadsheet formulas including whitespace, Unicode/control prefixes, and quoted attacks
+  ---
+  duration_ms: 1.06254
+  type: 'test'
+  ...
+# Subtest: conservation holds across deterministic mixed groups and both sides of duplicates
+ok 128 - conservation holds across deterministic mixed groups and both sides of duplicates
+  ---
+  duration_ms: 33.254179
+  type: 'test'
+  ...
+# Subtest: mapping suggestions prefer invoice references, disclose gross/net and leave ambiguity unresolved
+ok 129 - mapping suggestions prefer invoice references, disclose gross/net and leave ambiguity unresolved
+  ---
+  duration_ms: 1.871301
+  type: 'test'
+  ...
+# Subtest: clear dot/comma conventions and mixed sources are distinguished
+ok 130 - clear dot/comma conventions and mixed sources are distinguished
+  ---
+  duration_ms: 1.737644
+  type: 'test'
+  ...
+# Subtest: auto requires a deliberate choice for solitary three-digit separators
+    # Subtest: 1.234
+    ok 1 - 1.234
+      ---
+      duration_ms: 0.32698
+      type: 'test'
+      ...
+    # Subtest: 1,234
+    ok 2 - 1,234
+      ---
+      duration_ms: 0.21752
+      type: 'test'
+      ...
+    # Subtest: 0.123
+    ok 3 - 0.123
+      ---
+      duration_ms: 0.149723
+      type: 'test'
+      ...
+    # Subtest: 0,123
+    ok 4 - 0,123
+      ---
+      duration_ms: 0.164664
+      type: 'test'
+      ...
+    # Subtest: €-1.234
+    ok 5 - €-1.234
+      ---
+      duration_ms: 0.141968
+      type: 'test'
+      ...
+    # Subtest: $+1,234
+    ok 6 - $+1,234
+      ---
+      duration_ms: 0.141286
+      type: 'test'
+      ...
+    # Subtest: (€1.234)
+    ok 7 - (€1.234)
+      ---
+      duration_ms: 0.171771
+      type: 'test'
+      ...
+    # Subtest: -£1,234
+    ok 8 - -£1,234
+      ---
+      duration_ms: 0.25232
+      type: 'test'
+      ...
+    1..8
+ok 131 - auto requires a deliberate choice for solitary three-digit separators
+  ---
+  duration_ms: 11.307422
+  type: 'test'
+  ...
+# Subtest: a clear neighboring decimal establishes grouping; contradictory precision remains invalid
+ok 132 - a clear neighboring decimal establishes grouping; contradictory precision remains invalid
+  ---
+  duration_ms: 3.287936
+  type: 'test'
+  ...
+# Subtest: explicit format contradictions cannot fall through to the legacy parser
+    # Subtest: comma: 1,234
+    ok 1 - comma: 1,234
+      ---
+      duration_ms: 1.607054
+      type: 'test'
+      ...
+    # Subtest: comma: 1.23
+    ok 2 - comma: 1.23
+      ---
+      duration_ms: 0.64616
+      type: 'test'
+      ...
+    # Subtest: comma: 12.34
+    ok 3 - comma: 12.34
+      ---
+      duration_ms: 8.743103
+      type: 'test'
+      ...
+    # Subtest: dot: 1.234
+    ok 4 - dot: 1.234
+      ---
+      duration_ms: 0.569635
+      type: 'test'
+      ...
+    # Subtest: dot: 1.234,56
+    ok 5 - dot: 1.234,56
+      ---
+      duration_ms: 0.485877
+      type: 'test'
+      ...
+    1..5
+ok 133 - explicit format contradictions cannot fall through to the legacy parser
+  ---
+  duration_ms: 13.402427
+  type: 'test'
+  ...
+# Subtest: explicit grouping choice works and integer cents are exact
+ok 134 - explicit grouping choice works and integer cents are exact
+  ---
+  duration_ms: 45.328195
+  type: 'test'
+  ...
+# Subtest: common currency/sign positions and accounting parentheses retain the correct sign
+    # Subtest: -$1,234.56
+    ok 1 - -$1,234.56
+      ---
+      duration_ms: 0.82728
+      type: 'test'
+      ...
+    # Subtest: $-1,234.56
+    ok 2 - $-1,234.56
+      ---
+      duration_ms: 0.232281
+      type: 'test'
+      ...
+    # Subtest: ($1,234.56)
+    ok 3 - ($1,234.56)
+      ---
+      duration_ms: 0.296662
+      type: 'test'
+      ...
+    # Subtest: +£1,234.56
+    ok 4 - +£1,234.56
+      ---
+      duration_ms: 0.120518
+      type: 'test'
+      ...
+    # Subtest: -€1.234,56
+    ok 5 - -€1.234,56
+      ---
+      duration_ms: 0.893834
+      type: 'test'
+      ...
+    # Subtest: €-1.234,56
+    ok 6 - €-1.234,56
+      ---
+      duration_ms: 0.26225
+      type: 'test'
+      ...
+    # Subtest: (€1.234,56)
+    ok 7 - (€1.234,56)
+      ---
+      duration_ms: 0.192524
+      type: 'test'
+      ...
+    # Subtest: €1.234,56
+    ok 8 - €1.234,56
+      ---
+      duration_ms: 0.117899
+      type: 'test'
+      ...
+    1..8
+ok 135 - common currency/sign positions and accounting parentheses retain the correct sign
+  ---
+  duration_ms: 3.602235
+  type: 'test'
+  ...
+# Subtest: unsupported precision, signs, symbols and formula-like amounts stay invalid without rounding
+    # Subtest: .123USD
+    ok 1 - .123USD
+      ---
+      duration_ms: 0.149747
+      type: 'test'
+      ...
+    # Subtest: .12USD
+    ok 2 - .12USD
+      ---
+      duration_ms: 0.088979
+      type: 'test'
+      ...
+    # Subtest: 1.005USD
+    ok 3 - 1.005USD
+      ---
+      duration_ms: 0.074264
+      type: 'test'
+      ...
+    # Subtest: 1e3USD
+    ok 4 - 1e3USD
+      ---
+      duration_ms: 0.07336
+      type: 'test'
+      ...
+    # Subtest: --1.23USD
+    ok 5 - --1.23USD
+      ---
+      duration_ms: 0.116171
+      type: 'test'
+      ...
+    # Subtest: (-1.23)USD
+    ok 6 - (-1.23)USD
+      ---
+      duration_ms: 0.120427
+      type: 'test'
+      ...
+    # Subtest: −1.23USD
+    ok 7 - −1.23USD
+      ---
+      duration_ms: 0.280132
+      type: 'test'
+      ...
+    # Subtest: $10.00EUR
+    ok 8 - $10.00EUR
+      ---
+      duration_ms: 0.100629
+      type: 'test'
+      ...
+    # Subtest: €10.00USD
+    ok 9 - €10.00USD
+      ---
+      duration_ms: 0.081904
+      type: 'test'
+      ...
+    # Subtest: =1+2USD
+    ok 10 - =1+2USD
+      ---
+      duration_ms: 0.148967
+      type: 'test'
+      ...
+    1..10
+ok 136 - unsupported precision, signs, symbols and formula-like amounts stay invalid without rounding
+  ---
+  duration_ms: 1.849987
+  type: 'test'
+  ...
+# Subtest: numeric spreadsheet cells use raw numeric decimals, independently of text locale
+ok 137 - numeric spreadsheet cells use raw numeric decimals, independently of text locale
+  ---
+  duration_ms: 2.000628
+  type: 'test'
+  ...
+# Subtest: raw originals survive explicit trim/case and locale interpretation, including frozen inputs
+ok 138 - raw originals survive explicit trim/case and locale interpretation, including frozen inputs
+  ---
+  duration_ms: 1.182648
+  type: 'test'
+  ...
+# Subtest: exact mode retains leading zeros, spaces and case; explicit transforms never automatically allocate duplicates
+ok 139 - exact mode retains leading zeros, spaces and case; explicit transforms never automatically allocate duplicates
+  ---
+  duration_ms: 2.153421
+  type: 'test'
+  ...
+# Subtest: smart CSV protects formula prefixes in original values while preserving quotes and newlines
+ok 140 - smart CSV protects formula prefixes in original values while preserving quotes and newlines
+  ---
+  duration_ms: 1.306792
+  type: 'test'
+  ...
+# Subtest: CSV contains every selected row once, including invalid/duplicate/missing rows and original worksheet coordinates
+ok 141 - CSV contains every selected row once, including invalid/duplicate/missing rows and original worksheet coordinates
+  ---
+  duration_ms: 1.568783
+  type: 'test'
+  ...
+# Subtest: physical source lines remain correct for quoted multiline text records
+ok 142 - physical source lines remain correct for quoted multiline text records
+  ---
+  duration_ms: 0.870381
+  type: 'test'
+  ...
+# Subtest: mapped formulas require explicit cached-result permission and retain the disclosure
+ok 143 - mapped formulas require explicit cached-result permission and retain the disclosure
+  ---
+  duration_ms: 0.880426
+  type: 'test'
+  ...
+# Subtest: displayed numeric IDs require explicit choice and preserve both raw and displayed references
+ok 144 - displayed numeric IDs require explicit choice and preserve both raw and displayed references
+  ---
+  duration_ms: 0.444566
+  type: 'test'
+  ...
+# Subtest: original evidence and source provenance are snapshots, not aliases of mutable import state
+ok 145 - original evidence and source provenance are snapshots, not aliases of mutable import state
+  ---
+  duration_ms: 6.039674
+  type: 'test'
+  ...
+# Subtest: CSV 1.3 and JSON 3 preserve financial status while exporting contextual review decisions and row-specific evidence
+ok 146 - CSV 1.3 and JSON 3 preserve financial status while exporting contextual review decisions and row-specific evidence
+  ---
+  duration_ms: 1.442604
+  type: 'test'
+  ...
+# Subtest: a maximum-size duplicate group exports each source row with only its own context and no invented ID pairs
+ok 147 - a maximum-size duplicate group exports each source row with only its own context and no invented ID pairs
+  ---
+  duration_ms: 1465.422543
+  type: 'test'
+  ...
+# Subtest: explicit row exports do not claim complete references without a matching paired sample proof
+ok 148 - explicit row exports do not claim complete references without a matching paired sample proof
+  ---
+  duration_ms: 2.317667
+  type: 'test'
+  ...
+# Subtest: detects csv and preserves exact reference text
+ok 149 - detects csv and preserves exact reference text
+  ---
+  duration_ms: 6.238905
+  type: 'test'
+  ...
+# Subtest: detects tsv and preserves exact reference text
+ok 150 - detects tsv and preserves exact reference text
+  ---
+  duration_ms: 0.794378
+  type: 'test'
+  ...
+# Subtest: detects semicolon and preserves exact reference text
+ok 151 - detects semicolon and preserves exact reference text
+  ---
+  duration_ms: 0.511366
+  type: 'test'
+  ...
+# Subtest: detects pipe and preserves exact reference text
+ok 152 - detects pipe and preserves exact reference text
+  ---
+  duration_ms: 0.597741
+  type: 'test'
+  ...
+# Subtest: quoted delimiter, quote and embedded CRLF retain physical starting line
+ok 153 - quoted delimiter, quote and embedded CRLF retain physical starting line
+  ---
+  duration_ms: 1.016252
+  type: 'test'
+  ...
+# Subtest: BOM UTF-16 is decoded explicitly and bad UTF-8 fails
+ok 154 - BOM UTF-16 is decoded explicitly and bad UTF-8 fails
+  ---
+  duration_ms: 1.594748
+  type: 'test'
+  ...
+# Subtest: ambiguous delimiter needs explicit selection, never silent import
+ok 155 - ambiguous delimiter needs explicit selection, never silent import
+  ---
+  duration_ms: 0.733226
+  type: 'test'
+  ...
+# Subtest: preamble/header detection retains source positions and discloses exclusions
+ok 156 - preamble/header detection retains source positions and discloses exclusions
+  ---
+  duration_ms: 0.745323
+  type: 'test'
+  ...
+# Subtest: duplicate and blank headers are visible but materialization rejects them
+ok 157 - duplicate and blank headers are visible but materialization rejects them
+  ---
+  duration_ms: 1.226172
+  type: 'test'
+  ...
+# Subtest: inconsistent record width is rejected, while blank lines are disclosed
+ok 158 - inconsistent record width is rejected, while blank lines are disclosed
+  ---
+  duration_ms: 0.494162
+  type: 'test'
+  ...
+# Subtest: total-like rows are preserved and no end range is silently shortened
+ok 159 - total-like rows are preserved and no end range is silently shortened
+  ---
+  duration_ms: 0.561716
+  type: 'test'
+  ...
+# Subtest: trial cap rejects 26 rows while preview still shows total count
+ok 160 - trial cap rejects 26 rows while preview still shows total count
+  ---
+  duration_ms: 14.705442
+  type: 'test'
+  ...
+# Subtest: explicit source rows retain a complete scattered duplicate group and original row order
+ok 161 - explicit source rows retain a complete scattered duplicate group and original row order
+  ---
+  duration_ms: 13.021707
+  type: 'test'
+  ...
+# Subtest: explicit source rows reject empty, malformed, duplicate, header, blank and out-of-scope positions
+ok 162 - explicit source rows reject empty, malformed, duplicate, header, blank and out-of-scope positions
+  ---
+  duration_ms: 0.919285
+  type: 'test'
+  ...
+# Subtest: explicit source rows use physical record starts and retain quoted multiline fields
+ok 163 - explicit source rows use physical record starts and retain quoted multiline fields
+  ---
+  duration_ms: 0.549029
+  type: 'test'
+  ...
+# Subtest: explicit selection separately counts outside-range rows, sampling exclusions and scope blanks
+ok 164 - explicit selection separately counts outside-range rows, sampling exclusions and scope blanks
+  ---
+  duration_ms: 0.44192
+  type: 'test'
+  ...
+# Subtest: explicit source-row materialization still hard-rejects 26 selected rows and accepts 25
+ok 165 - explicit source-row materialization still hard-rejects 26 selected rows and accepts 25
+  ---
+  duration_ms: 2.048934
+  type: 'test'
+  ...
+# Subtest: explicit XLSX rows preserve original cell metadata and do not count skipped data as blanks
+ok 166 - explicit XLSX rows preserve original cell metadata and do not count skipped data as blanks
+  ---
+  duration_ms: 88.931136
+  type: 'test'
+  ...
+# Subtest: explicit rows retain conservative merged-range checks even when a merged row is omitted
+ok 167 - explicit rows retain conservative merged-range checks even when a merged row is omitted
+  ---
+  duration_ms: 38.197542
+  type: 'test'
+  ...
+# Subtest: explicit rows apply row-width and outside-column checks to selected records
+ok 168 - explicit rows apply row-width and outside-column checks to selected records
+  ---
+  duration_ms: 1.415546
+  type: 'test'
+  ...
+# Subtest: ordinary contiguous imports retain their existing return shape and exclusion semantics
+ok 169 - ordinary contiguous imports retain their existing return shape and exclusion semantics
+  ---
+  duration_ms: 0.677971
+  type: 'test'
+  ...
+# Subtest: file, document row and cell limits fail without truncation
+ok 170 - file, document row and cell limits fail without truncation
+  ---
+  duration_ms: 0.347519
+  type: 'test'
+  ...
+# Subtest: column cropping records original positions and blocks unexplained outside data
+ok 171 - column cropping records original positions and blocks unexplained outside data
+  ---
+  duration_ms: 0.335925
+  type: 'test'
+  ...
+# Subtest: XLSX simple rows and currency values match equivalent CSV engine results
+ok 172 - XLSX simple rows and currency values match equivalent CSV engine results
+  ---
+  duration_ms: 33.932688
+  type: 'test'
+  ...
+# Subtest: irregular workbook finds row3 B:D, records hidden sheets, preserves row4–6
+ok 173 - irregular workbook finds row3 B:D, records hidden sheets, preserves row4–6
+  ---
+  duration_ms: 21.737324
+  type: 'test'
+  ...
+# Subtest: numeric zero-mask reference requires disclosed displayed choice; no mutation
+ok 174 - numeric zero-mask reference requires disclosed displayed choice; no mutation
+  ---
+  duration_ms: 23.049841
+  type: 'test'
+  ...
+# Subtest: mapped formula rejects by default, missing cache rejects even opted in
+ok 175 - mapped formula rejects by default, missing cache rejects even opted in
+  ---
+  duration_ms: 30.267023
+  type: 'test'
+  ...
+# Subtest: cached formula is explicitly disclosed and never recalculated
+ok 176 - cached formula is explicitly disclosed and never recalculated
+  ---
+  duration_ms: 48.579854
+  type: 'test'
+  ...
+# Subtest: formula-only row with no cache is retained and rejected, never skipped
+ok 177 - formula-only row with no cache is retained and rejected, never skipped
+  ---
+  duration_ms: 31.024502
+  type: 'test'
+  ...
+# Subtest: spreadsheet errors and nonnumeric date values cannot be mapped as amounts
+ok 178 - spreadsheet errors and nonnumeric date values cannot be mapped as amounts
+  ---
+  duration_ms: 23.700772
+  type: 'test'
+  ...
+# Subtest: unsafe numeric IDs block despite displayed option
+ok 179 - unsafe numeric IDs block despite displayed option
+  ---
+  duration_ms: 22.717445
+  type: 'test'
+  ...
+# Subtest: scientific and unsupported custom numeric ID formats block
+ok 180 - scientific and unsupported custom numeric ID formats block
+  ---
+  duration_ms: 46.242917
+  type: 'test'
+  ...
+# Subtest: declared expansion cap rejects before workbook parser
+ok 181 - declared expansion cap rejects before workbook parser
+  ---
+  duration_ms: 0.523804
+  type: 'test'
+  ...
+# Subtest: actual inflation rejects a lying ZIP size rather than allocating its output
+ok 182 - actual inflation rejects a lying ZIP size rather than allocating its output
+  ---
+  duration_ms: 49.631314
+  type: 'test'
+  ...
+# Subtest: CRC errors, duplicate ZIP entries and unsafe paths are rejected
+ok 183 - CRC errors, duplicate ZIP entries and unsafe paths are rejected
+  ---
+  duration_ms: 13.464669
+  type: 'test'
+  ...
+# Subtest: physical cell count and sparse position are bounded before parsing
+ok 184 - physical cell count and sparse position are bounded before parsing
+  ---
+  duration_ms: 37.223298
+  type: 'test'
+  ...
+# Subtest: entity declarations and macro workbook types are refused
+ok 185 - entity declarations and macro workbook types are refused
+  ---
+  duration_ms: 31.535076
+  type: 'test'
+  ...
+# Subtest: merged selected rows are blocked; merged titles outside selected table can remain
+ok 186 - merged selected rows are blocked; merged titles outside selected table can remain
+  ---
+  duration_ms: 23.233859
+  type: 'test'
+  ...
+# Subtest: duplicate cell addresses are rejected instead of last value winning
+ok 187 - duplicate cell addresses are rejected instead of last value winning
+  ---
+  duration_ms: 10.571809
+  type: 'test'
+  ...
+# Subtest: 16-digit numeric IDs block even when trailing zeros are exactly representable
+ok 188 - 16-digit numeric IDs block even when trailing zeros are exactly representable
+  ---
+  duration_ms: 26.509647
+  type: 'test'
+  ...
+# Subtest: happy two-table fixture preserves merged title outside its selected table
+ok 189 - happy two-table fixture preserves merged title outside its selected table
+  ---
+  duration_ms: 20.958223
+  type: 'test'
+  ...
+# Subtest: duplicate row positions cannot merge distinct source records
+ok 190 - duplicate row positions cannot merge distinct source records
+  ---
+  duration_ms: 10.965132
+  type: 'test'
+  ...
+# Subtest: blank worksheet row positions are counted and disclosed inside a selection
+ok 191 - blank worksheet row positions are counted and disclosed inside a selection
+  ---
+  duration_ms: 50.375042
+  type: 'test'
+  ...
+# Subtest: namespace-prefixed workbook retains both tables, styles and every source row
+ok 192 - namespace-prefixed workbook retains both tables, styles and every source row
+  ---
+  duration_ms: 24.86027
+  type: 'test'
+  ...
+# Subtest: worksheet-scoped relationship aliases retain the original worksheet part
+ok 193 - worksheet-scoped relationship aliases retain the original worksheet part
+  ---
+  duration_ms: 18.486884
+  type: 'test'
+  ...
+# Subtest: foreign namespace cells and scoped prefix rebinding cannot become worksheet records
+ok 194 - foreign namespace cells and scoped prefix rebinding cannot become worksheet records
+  ---
+  duration_ms: 33.94358
+  type: 'test'
+  ...
+# Subtest: namespace repair preserves literal CDATA, escaped text and quoted attribute delimiters
+ok 195 - namespace repair preserves literal CDATA, escaped text and quoted attribute delimiters
+  ---
+  duration_ms: 23.892178
+  type: 'test'
+  ...
+# Subtest: prefixed formula cells keep cached-value opt-in and numeric source evidence
+ok 196 - prefixed formula cells keep cached-value opt-in and numeric source evidence
+  ---
+  duration_ms: 34.030571
+  type: 'test'
+  ...
+# Subtest: conflicting reserved relationship aliases fail explicitly instead of losing rows
+ok 197 - conflicting reserved relationship aliases fail explicitly instead of losing rows
+  ---
+  duration_ms: 5.431468
+  type: 'test'
+  ...
+# Subtest: sample retains distant duplicate payments: 30 invoices and 60 payments yield 12 complete ambiguous groups
+ok 198 - sample retains distant duplicate payments: 30 invoices and 60 payments yield 12 complete ambiguous groups
+  ---
+  duration_ms: 22.734852
+  type: 'test'
+  ...
+# Subtest: sample interleaves both sources, retains one-sided references, and never selects by amount or currency
+ok 199 - sample interleaves both sources, retains one-sided references, and never selects by amount or currency
+  ---
+  duration_ms: 3.723082
+  type: 'test'
+  ...
+# Subtest: sample skips whole oversized and capacity-limited groups and reports why they were excluded
+ok 200 - sample skips whole oversized and capacity-limited groups and reports why they were excluded
+  ---
+  duration_ms: 3.429892
+  type: 'test'
+  ...
+# Subtest: sample errors instead of returning a one-source or empty selection
+ok 201 - sample errors instead of returning a one-source or empty selection
+  ---
+  duration_ms: 3.631746
+  type: 'test'
+  ...
+# Subtest: sample discloses blank-reference exclusions and re-expands a prior sample to its full base range without mutation
+ok 202 - sample discloses blank-reference exclusions and re-expands a prior sample to its full base range without mutation
+  ---
+  duration_ms: 1.476305
+  type: 'test'
+  ...
+# Subtest: sample preserves exact case, surrounding spaces and leading zeros; normalization requires a new supported plan
+ok 203 - sample preserves exact case, surrounding spaces and leading zeros; normalization requires a new supported plan
+  ---
+  duration_ms: 1.094144
+  type: 'test'
+  ...
+# Subtest: sample uses the mapped reference column, not the first column or an amount-shaped identifier
+ok 204 - sample uses the mapped reference column, not the first column or an amount-shaped identifier
+  ---
+  duration_ms: 2.160225
+  type: 'test'
+  ...
+# Subtest: sample reuses verified XLSX displayed reference text and preserves original worksheet rows
+ok 205 - sample reuses verified XLSX displayed reference text and preserves original worksheet rows
+  ---
+  duration_ms: 93.616204
+  type: 'test'
+  ...
+# Subtest: sample blocks unsafe and formula reference cells anywhere in the base scope, including after capacity is filled
+ok 206 - sample blocks unsafe and formula reference cells anywhere in the base scope, including after capacity is filled
+  ---
+  duration_ms: 94.367714
+  type: 'test'
+  ...
+# Subtest: sample does not inspect amount formulas as references or silently remove their complete group
+ok 207 - sample does not inspect amount formulas as references or silently remove their complete group
+  ---
+  duration_ms: 36.787243
+  type: 'test'
+  ...
+# Subtest: sample retains physical multiline-record positions and explicitly reports records outside the chosen base range
+ok 208 - sample retains physical multiline-record positions and explicitly reports records outside the chosen base range
+  ---
+  duration_ms: 1.034099
+  type: 'test'
+  ...
+# Subtest: sample validates the whole chosen table and never hides a later malformed text row behind its cap
+ok 209 - sample validates the whole chosen table and never hides a later malformed text row behind its cap
+  ---
+  duration_ms: 2.023412
+  type: 'test'
+  ...
+# Subtest: sample scans beyond the prepared-edition row cap within existing document inspection bounds
+ok 210 - sample scans beyond the prepared-edition row cap within existing document inspection bounds
+  ---
+  duration_ms: 565.862453
+  type: 'test'
+  ...
+# Subtest: report captures confirmed column names and per-source blank IDs without normalizing references
+ok 211 - report captures confirmed column names and per-source blank IDs without normalizing references
+  ---
+  duration_ms: 5.577167
+  type: 'test'
+  ...
+# Subtest: export records normalized configured defaults and safely quotes formula-risk column names
+ok 212 - export records normalized configured defaults and safely quotes formula-risk column names
+  ---
+  duration_ms: 2.276597
+  type: 'test'
+  ...
+# Subtest: new sample report preserves every legacy column and value and its single nonzero delta
+ok 213 - new sample report preserves every legacy column and value and its single nonzero delta
+  ---
+  duration_ms: 38.66743
+  type: 'test'
+  ...
+# Subtest: empty engine results retain zero blank counts and a header-only CSV without fabricated evidence
+ok 214 - empty engine results retain zero blank counts and a header-only CSV without fabricated evidence
+  ---
+  duration_ms: 0.726944
+  type: 'test'
+  ...
+# Subtest: metadata captures selected headers and distinguishes empty, whitespace-only and nonblank exact IDs
+ok 215 - metadata captures selected headers and distinguishes empty, whitespace-only and nonblank exact IDs
+  ---
+  duration_ms: 6.562259
+  type: 'test'
+  ...
+# Subtest: review ZIP pairs complete unchanged CSV bytes with metadata for the same sample run
+ok 216 - review ZIP pairs complete unchanged CSV bytes with metadata for the same sample run
+  ---
+  duration_ms: 28.457556
+  type: 'test'
+  ...
+# Subtest: merged release preserves the published 1.1.0 CSV and agrees with its per-row context
+ok 217 - merged release preserves the published 1.1.0 CSV and agrees with its per-row context
+  ---
+  duration_ms: 9.379393
+  type: 'test'
+  ...
+1..217
+# tests 248
+# suites 0
+# pass 248
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5278.646466
