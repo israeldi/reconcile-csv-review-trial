@@ -1,0 +1,219 @@
+name: Publish verified Reconcile v1.4.3 source
+
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/publish-v1.4.3.yml]
+
+permissions: {}
+
+concurrency:
+  group: reconcile-v1.4.3-publication
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: >-
+      github.repository == 'israeldi/reconcile-csv-review-trial' &&
+      github.ref == 'refs/heads/main' &&
+      github.event.before == '924063cf9549137a7ef81f48ae8a4349ff0762d2'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Verify fixed inputs and publish one release
+        shell: python3 {0}
+        run: |
+          import hashlib, json, os, urllib.error, urllib.request
+
+          REPO = "israeldi/reconcile-csv-review-trial"
+          BASE = "924063cf9549137a7ef81f48ae8a4349ff0762d2"
+          SHA = os.environ["GITHUB_SHA"]
+          TAG = "v1.4.3"
+          WORKFLOW = ".github/workflows/publish-v1.4.3.yml"
+          FILE = "reconcile-free-trial-v1.4.3-source.zip"
+          DIGEST = "9b22826409cdd15bd700f3d8391d5deb5151db8fc6ada18192345c320d0c57ba"
+          API = "https://api.github.com/repos/" + REPO
+          SITE = "https://reconcile-spreadsheet-review.idiego612.chatgpt.site"
+          HEADERS = {
+              "Authorization": "Bearer " + os.environ["GH_TOKEN"],
+              "Accept": "application/vnd.github+json",
+              "X-GitHub-Api-Version": "2026-03-10",
+              "User-Agent": "Reconcile-fixed-release-publication",
+          }
+
+          def request(url, method="GET", data=None, missing=False):
+              assert url.startswith((
+                  API + "/",
+                  "https://uploads.github.com/repos/" + REPO + "/",
+              ))
+              headers = dict(HEADERS)
+              if isinstance(data, bytes):
+                  headers["Content-Type"] = "application/zip"
+                  payload = data
+              elif data is not None:
+                  headers["Content-Type"] = "application/json"
+                  payload = json.dumps(data).encode()
+              else:
+                  payload = None
+              req = urllib.request.Request(
+                  url, data=payload, headers=headers, method=method
+              )
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as response:
+                      return json.load(response)
+              except urllib.error.HTTPError as error:
+                  if missing and error.code == 404:
+                      return None
+                  raise
+
+          def api(path, **kwargs):
+              return request(API + "/" + path, **kwargs)
+
+          def public_bytes(url):
+              with urllib.request.urlopen(url, timeout=30) as response:
+                  data = response.read(5 * 1024 * 1024 + 1)
+              assert len(data) <= 5 * 1024 * 1024, "Unexpected download size"
+              return data
+
+          def raw(ref, path):
+              return public_bytes(
+                  "https://raw.githubusercontent.com/" + REPO + "/" + ref + "/" + path
+              )
+
+          def current_head():
+              head = api("git/ref/heads/main")["object"]
+              assert head["type"] == "commit" and head["sha"] == SHA, "Main moved"
+
+          assert os.environ["GITHUB_REPOSITORY"] == REPO
+          assert os.environ["GITHUB_REF"] == "refs/heads/main"
+          with open(os.environ["GITHUB_EVENT_PATH"]) as event_file:
+              event = json.load(event_file)
+          assert event["before"] == BASE and event["after"] == SHA
+          commit = api("commits/" + SHA)
+          assert [p["sha"] for p in commit["parents"]] == [BASE]
+          assert {f["filename"]: f["status"] for f in commit["files"]} == {
+              "README.md": "modified",
+              "SHA256SUMS": "modified",
+              WORKFLOW: "added",
+          }, "Unexpected publication changes"
+
+          old_readme = raw(BASE, "README.md").decode("utf-8")
+          new_readme = raw(SHA, "README.md").decode("utf-8")
+          B = chr(96)
+          replacements = [
+              (
+                  "Current source is in\n" + B + "releases/v1.4.2/" + B,
+                  "Current source is in\n" + B + "releases/v1.4.3/" + B,
+              ),
+              (
+                  "[the current source](https://github.com/" + REPO +
+                  "/blob/main/releases/v1.4.2/README.md)",
+                  "[the current source](https://github.com/" + REPO +
+                  "/blob/main/releases/v1.4.3/README.md)",
+              ),
+          ]
+          expected_readme = old_readme
+          for old, new in replacements:
+              assert expected_readme.count(old) == 1
+              expected_readme = expected_readme.replace(old, new, 1)
+          assert new_readme == expected_readme, "Unexpected README change"
+          old_hash = hashlib.sha256(old_readme.encode()).hexdigest()
+          new_hash = hashlib.sha256(new_readme.encode()).hexdigest()
+          assert old_hash == "1b1892ea264cc90bf6cd5cb12897dd4db98494658a8508d7a91c82d044303b22"
+          assert new_hash == "d84c1860b2701b7affb4e343ba2feba3488e24fdb7e409ddf1335d81ae893d2f"
+          old_sums = raw(BASE, "SHA256SUMS").decode("utf-8")
+          old_line = old_hash + "  README.md"
+          assert old_sums.splitlines().count(old_line) == 1
+          assert raw(SHA, "SHA256SUMS").decode("utf-8") == old_sums.replace(
+              old_line, new_hash + "  README.md", 1
+          ), "Unexpected checksum-manifest change"
+
+          archive = public_bytes(SITE + "/downloads/" + FILE)
+          assert hashlib.sha256(archive).hexdigest() == DIGEST, "Archive mismatch"
+          current_head()
+          assert api("git/ref/tags/" + TAG, missing=True) is None, "Tag already exists"
+          releases = api("releases?per_page=100")
+          assert len(releases) < 100, "Release inventory requires pagination"
+          assert not any(r["tag_name"] == TAG for r in releases), "Release already exists"
+
+          body = (
+              "Reconcile v1.4.3 clarifies import confirmation when a table or "
+              "reference/amount column needs your selection. It retains v1.4.2's "
+              "pasted-table recovery fix. Detection, mapping, matching, sampling, "
+              "exports and limits are unchanged by v1.4.3.\n\n"
+              "## Download and open\n\n"
+              "Download the attached **" + FILE + "**, extract it, and open "
+              "**index.html** in a recent desktop browser. Python and Node.js are "
+              "needed only if you choose to rebuild the editable source. The ZIP "
+              "includes the prepared free trial, source, instructions, tests, "
+              "fictional examples and licenses.\n\n"
+              "GitHub's automatic Source code ZIP/tar.gz downloads contain the "
+              "whole repository, including historical versions. Use the explicitly "
+              "named attached trial ZIP for the current prepared application.\n\n"
+              "The prepared trial supports **25 selected rows per source**. The "
+              "optional **US$9-minimum, paid-once** prepared full download supports "
+              "**10,000 selected rows per source**. Both use the same comparison "
+              "rules and retain the 5 MiB-per-input, 100-column and other documented "
+              "inspection/import limits. The Apache-2.0 source is editable, "
+              "including its row limit.\n\n"
+              "[Try Reconcile with your own files](" + SITE + "/review/) · "
+              "[Source instructions](https://github.com/" + REPO + "/blob/" +
+              SHA + "/releases/v1.4.3/README.md) · "
+              "[Verification](https://github.com/" + REPO + "/blob/" +
+              SHA + "/releases/v1.4.3/VERIFICATION.md) · "
+              "[Optional prepared full edition](https://idiego612.itch.io/reconcile-csv-review/purchase)\n\n"
+              "## Verification\n\n"
+              "The existing verification record reports **248 passing automated "
+              "checks, zero failures and zero skips**. This publication verifies "
+              "the existing free ZIP without rebuilding or rerunning those checks. "
+              "Earlier release directories and archives remain available.\n\n"
+              "Attached ZIP: **" + str(len(archive)) + " bytes**\n\n"
+              "SHA-256: **" + DIGEST + "**\n\n"
+              "Created by Israel Diego with AI assistance.\n"
+          )
+          current_head()
+          release = api("releases", method="POST", data={
+              "tag_name": TAG, "target_commitish": SHA,
+              "name": "Reconcile v1.4.3 — clearer import confirmation",
+              "body": body, "draft": True, "prerelease": False,
+              "generate_release_notes": False,
+          })
+          release_id = release["id"]
+          assert release["draft"] and release["tag_name"] == TAG
+          current_head()
+          uploaded = request(
+              "https://uploads.github.com/repos/" + REPO + "/releases/" +
+              str(release_id) + "/assets?name=" + FILE,
+              method="POST", data=archive,
+          )
+
+          def valid_asset(asset):
+              return (
+                  asset["name"] == FILE and asset["state"] == "uploaded" and
+                  asset["size"] == len(archive) and
+                  asset.get("digest") == "sha256:" + DIGEST
+              )
+
+          assert valid_asset(uploaded), "Uploaded asset verification failed"
+          check = api("releases/" + str(release_id))
+          assert check["draft"] and len(check["assets"]) == 1
+          assert valid_asset(check["assets"][0])
+          current_head()
+          tag = api("git/ref/tags/" + TAG, missing=True)
+          if tag is not None:
+              assert tag["object"]["type"] == "commit"
+              assert tag["object"]["sha"] == SHA, "Unexpected tag target"
+          api("releases/" + str(release_id), method="PATCH", data={
+              "draft": False, "make_latest": "true",
+          })
+          final = api("releases/latest")
+          assert final["id"] == release_id and final["tag_name"] == TAG
+          assert not final["draft"] and not final["prerelease"]
+          assert len(final["assets"]) == 1 and valid_asset(final["assets"][0])
+          final_tag = api("git/ref/tags/" + TAG)["object"]
+          assert final_tag["type"] == "commit" and final_tag["sha"] == SHA
+          print("Published and verified: " + final["html_url"])

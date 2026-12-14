@@ -148,7 +148,7 @@ Download a fictional two-sheet workbook, trace a USD 20 difference, and inspect
 the recorded CSV/JSON evidence and 52-second walkthrough.
 [Download all example files as a ZIP](https://github.com/israeldi/reconcile-csv-review-trial/raw/refs/heads/main/examples/excel-v1.2.2/reconcile-excel-walkthrough-v1.2.2.zip).
 The example uses its linked v1.2.2 hosted trial. Current source is in
-`releases/v1.4.2/`; the root application files preserve v1.1.1.
+`releases/v1.4.3/`; the root application files preserve v1.1.1.
 
 **[Free Google Sheets walkthrough: do not manufacture missing invoices](examples/google-sheets-reference-population-2026/README.md)** —
 A formula-based exercise using fictional 31-row exports. Reproduce misleading first-25-row checks, preserve duplicate groups, and align reference populations without buying software.
@@ -161,7 +161,7 @@ and seven expected review groups. Use the same inputs in the current browser tri
 
 The hosted product and versioned examples above describe their stated releases.
 The root source and instructions below are the earlier **v1.1.1 CSV trial**.
-Use [the current source](https://github.com/israeldi/reconcile-csv-review-trial/blob/main/releases/v1.4.2/README.md) or the linked hosted trial for
+Use [the current source](https://github.com/israeldi/reconcile-csv-review-trial/blob/main/releases/v1.4.3/README.md) or the linked hosted trial for
 XLSX, pasted tables and customer-context review.
 
 This repository contains the complete source and ready-to-open `index.html` for
