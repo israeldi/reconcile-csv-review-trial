@@ -1,0 +1,42 @@
+<p><strong>Compare invoice and payment records from spreadsheets and exports, then investigate the differences with the original rows beside them.</strong></p>
+
+<p>Reconcile is a local review tool for two lists that share the same invoice or reference IDs. Use it at month-end, or when an invoice register and a separately maintained payment list should agree. It identifies amount differences, missing references, repeated IDs and invalid values.</p>
+
+<p><a href="https://html-classic.itch.zone/html/21152579/index.html?v=1796572120" target="_blank" rel="noopener noreferrer"><strong>Try your own files free</strong></a> — up to 25 selected data rows per source, with the complete import, review and export workflow.</p>
+
+<h2>From spreadsheets to a review</h2>
+
+<ol>
+  <li><strong>Add your records.</strong> Select two files together, add them separately, or paste tables copied from a spreadsheet. A workbook with recognizable tables on separate, clearly named invoice and payment worksheets can fill both sides.</li>
+  <li><strong>Let recognizable inputs load.</strong> Reconcile detects supported formats, tables, title/header rows and familiar column names. Comparison starts when the reference, amount and currency choices are ready. Uncertain choices open the relevant settings; you can inspect or change them.</li>
+  <li><strong>Review and save.</strong> Open an exception to see its source rows and locations. Download an evidence CSV, or a ZIP containing the CSV and JSON review details, including selected ranges and recorded interpretations.</li>
+</ol>
+
+<h2>A concrete example</h2>
+
+<p>In the fictional sample, <strong>INV-1003</strong> is <strong>$920.00 USD</strong> in the invoice register and <strong>$900.00 USD</strong> in the payment list. Reconcile reports <strong>−$20.00</strong> — payment minus invoice — and shows both rows. You investigate whether a fee, credit, timing difference or entry error explains it. The difference alone does not establish its cause.</p>
+
+<h2>Files and limits</h2>
+
+<p>Supports <strong>Excel .xlsx</strong>, <strong>CSV</strong>, <strong>TSV/TAB</strong>, and text with comma, tab, semicolon or pipe separators, plus pasted tables. Text must be UTF-8 or BOM-marked UTF-16. Legacy XLS/XLSB, encrypted or macro-enabled workbooks, PDFs and images are unsupported.</p>
+
+<ul>
+  <li><strong>Free trial:</strong> up to 25 selected data rows per source.</li>
+  <li><strong>Full download:</strong> US$9 minimum, paid once; up to 10,000 selected data rows per source.</li>
+  <li><strong>Both editions:</strong> 5 MiB per file and 100 selected columns. Inspection limits, including 250,000 inspected cells per file, also apply. Wide or complex workbooks can reach those limits before their selected tables are imported; see the included README.</li>
+</ul>
+
+<p>For a smaller review, select complete reference sets on both sides, including every duplicate row. Rows are never silently truncated. Totals are retained with warnings unless you explicitly exclude them using the selected range.</p>
+
+<h2>Clear comparison rules</h2>
+
+<ul>
+  <li>References preserve case, spaces and leading zeros by default. Optional trimming/case rules and supported decimal interpretations are recorded alongside original values. Unsafe numeric IDs are blocked.</li>
+  <li>Duplicates remain review groups: no fuzzy matching, automatic summing, or payment allocation. A missing reference is absent from the selected input, not proof of nonpayment.</li>
+  <li>A currency column or explicit currency choice is required; USD is not assumed.</li>
+  <li>Mapped XLSX formulas are rejected by default. Explicit saved-result use is available, with a warning that results may be stale. Missing/error results remain blocked; formulas are never calculated.</li>
+</ul>
+
+<p><strong>Local processing.</strong> File contents are processed in your browser. No runtime AI or active accounting/bank connection is used. AI assistance was used in development. Version 1.2.0 includes source code: Reconcile is Apache-2.0; bundled ExcelJS is MIT-licensed. The trial source ZIP is free.</p>
+
+<p><small>Older walkthrough and export-example downloads labeled v1.1.1 document the previous CSV workflow. Use the v1.2.0 trial and downloads for the current application. Keep your original files; they are not attached to the review ZIP.</small></p>

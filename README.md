@@ -31,32 +31,38 @@ A reproducible fictional example shows how different export ordering creates
 10 missing-reference groups in a small selection. The aligned sample keeps
 the duplicate-reference warning and USD 20 amount difference visible.
 
-## Current application source — v1.4.1
+## Current application source — v1.4.2
 
-**[Inspect the current free source and instructions](https://github.com/israeldi/reconcile-csv-review-trial/blob/main/releases/v1.4.1/README.md)** —
+**[Inspect the current free source and instructions](https://github.com/israeldi/reconcile-csv-review-trial/blob/main/releases/v1.4.2/README.md)** —
 Excel workbook, delimited-text and pasted-table import; customer-context review;
 readable modules, bundled `index.html`, fictional fixtures, tests and licenses.
-The files in `releases/v1.4.1/` are an unchanged copy of the published free
-v1.4.1 source package. Its [checksums](https://github.com/israeldi/reconcile-csv-review-trial/blob/main/releases/v1.4.1/SHA256SUMS) and
-[verification notes](https://github.com/israeldi/reconcile-csv-review-trial/blob/main/releases/v1.4.1/VERIFICATION.md) travel with the code.
-[Download the same source ZIP](https://reconcile-spreadsheet-review.idiego612.chatgpt.site/downloads/reconcile-free-trial-v1.4.1-source.zip).
-[Find the same ZIP and its checksum on GitHub Releases](https://github.com/israeldi/reconcile-csv-review-trial/releases/tag/v1.4.1).
+The files in `releases/v1.4.2/` are an unchanged copy of the published free
+v1.4.2 source package. Its [checksums](https://github.com/israeldi/reconcile-csv-review-trial/blob/main/releases/v1.4.2/SHA256SUMS) and
+[verification notes](https://github.com/israeldi/reconcile-csv-review-trial/blob/main/releases/v1.4.2/VERIFICATION.md) travel with the code.
+[Download the same source ZIP](https://reconcile-spreadsheet-review.idiego612.chatgpt.site/downloads/reconcile-free-trial-v1.4.2-source.zip).
+[Previous v1.4.1 source release](https://github.com/israeldi/reconcile-csv-review-trial/releases/tag/v1.4.1) remains available.
 
 ### Verify the free source download
 
-The GitHub and project downloads contain the same ZIP. On macOS or Linux, run
+The project download contains the same files as the versioned source directory. On macOS or Linux, run
 the following command in the directory containing the downloaded file.
 
 ```sh
-shasum -a 256 reconcile-free-trial-v1.4.1-source.zip
+shasum -a 256 reconcile-free-trial-v1.4.2-source.zip
 ```
 
-The expected SHA-256 is `aba9b2d7746c4f5cfd9a1cff0c8deb7562bd6ce2dc835d239da4cba6856ffc99`.
+The expected SHA-256 is `614c8a4407c11551512d3d5f67b1df9ffab37217b37aa8b3a15458b5c739fc6a`.
 
 The `index.html` checksum in the source package applies to the
-[pinned archived application bundle](https://github.com/israeldi/reconcile-csv-review-trial/blob/e236ef0391fff99b2cfcae54dbdd48e9b3e47184/releases/v1.4.1/index.html). The web host adds
+[versioned application bundle](https://github.com/israeldi/reconcile-csv-review-trial/blob/main/releases/v1.4.2/index.html). The web host adds
 markup when serving the browser trial, so verify a downloaded source copy
 against that HTML entry.
+
+**v1.4.2 repairs pasted-table recovery:** a pasted table above the trial limit
+now enables the missing-source action or complete-reference sample as soon as
+reading finishes. No manual settings change is required to refresh the controls.
+Another source still reading continues to block sampling. The compiled full/trial
+gate passed 208 tests with zero failures or skips; matching and limits are unchanged.
 
 **v1.4.1 keeps an oversized paired workbook table available:** when a recognized
 invoice sheet fits the free trial but its paired payment sheet is larger, the
@@ -94,7 +100,7 @@ or **Clear files**. Matching rules, export formats and edition limits are unchan
 From a checkout, serve the current trial locally with Python 3:
 
 ```sh
-python3 -m http.server 8000 --directory releases/v1.4.1
+python3 -m http.server 8000 --directory releases/v1.4.2
 ```
 
 Then open `http://localhost:8000/` in a desktop browser. The prepared free trial
@@ -135,7 +141,7 @@ Download a fictional two-sheet workbook, trace a USD 20 difference, and inspect
 the recorded CSV/JSON evidence and 52-second walkthrough.
 [Download all example files as a ZIP](https://github.com/israeldi/reconcile-csv-review-trial/raw/refs/heads/main/examples/excel-v1.2.2/reconcile-excel-walkthrough-v1.2.2.zip).
 The example uses its linked v1.2.2 hosted trial. Current source is in
-`releases/v1.4.1/`; the root application files preserve v1.1.1.
+`releases/v1.4.2/`; the root application files preserve v1.1.1.
 
 **[Free Google Sheets walkthrough: do not manufacture missing invoices](examples/google-sheets-reference-population-2026/README.md)** —
 A formula-based exercise using fictional 31-row exports. Reproduce misleading first-25-row checks, preserve duplicate groups, and align reference populations without buying software.
@@ -148,7 +154,7 @@ and seven expected review groups. Use the same inputs in the current browser tri
 
 The hosted product and versioned examples above describe their stated releases.
 The root source and instructions below are the earlier **v1.1.1 CSV trial**.
-Use [the current source](https://github.com/israeldi/reconcile-csv-review-trial/blob/main/releases/v1.4.1/README.md) or the linked hosted trial for
+Use [the current source](https://github.com/israeldi/reconcile-csv-review-trial/blob/main/releases/v1.4.2/README.md) or the linked hosted trial for
 XLSX, pasted tables and customer-context review.
 
 This repository contains the complete source and ready-to-open `index.html` for
@@ -319,4 +325,5 @@ scope. The trial passed a desktop Chromium check over HTTP, including native fil
 selection, paste rejection, exports, the 25/26-row boundary and the purchase
 link. Direct file:// opening, mobile layouts, Safari and Firefox were not
 verified; packaging all assets inline does not itself prove compatibility.
+
 

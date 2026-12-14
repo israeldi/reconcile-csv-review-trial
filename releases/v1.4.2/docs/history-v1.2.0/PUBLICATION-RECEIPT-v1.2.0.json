@@ -1,0 +1,118 @@
+{
+  "version": "1.2.0",
+  "recordedAtUtc": "2026-12-06T15:54:27Z",
+  "publicationDateLocal": "2026-12-06",
+  "timezone": "America/Detroit",
+  "projectId": 5530024,
+  "title": "Reconcile \u2014 Invoice & Payment Review",
+  "productUrl": "https://idiego612.itch.io/reconcile-csv-review",
+  "trialUrl": "https://html-classic.itch.zone/html/21152579/index.html?v=1796572120",
+  "status": "Published and verified through native browser UI",
+  "uploads": [
+    {
+      "id": 21152580,
+      "file": "reconcile-manual-v1.2.0.zip",
+      "role": "paid full download",
+      "minimumUsd": 9,
+      "hidden": false,
+      "sha256": "8d675c892f3ad84898715fac9bc23b50633b8cf9b3331beb70640a738cf4c791"
+    },
+    {
+      "id": 21152579,
+      "file": "reconcile-free-trial-v1.2.0-browser.zip",
+      "role": "free embedded browser trial",
+      "playedInBrowser": true,
+      "sha256": "b2b5fe11c4e2fd074189a29b21594c1c413055c95f03f24b1b1be3f8c51946ee"
+    },
+    {
+      "id": 21152578,
+      "file": "reconcile-free-trial-v1.2.0-source.zip",
+      "role": "free downloadable offline trial and source",
+      "demo": true,
+      "hidden": false,
+      "sha256": "ac0f8abc67583a7cf020e6de667b79a7cc884caf47c815d2204c88843546ed3c"
+    }
+  ],
+  "priorCurrentUploadsHidden": [
+    21151326,
+    21151327
+  ],
+  "priorFreeExamplesKept": [
+    21149874,
+    21151325,
+    21151324
+  ],
+  "storefront": {
+    "newTitleAndTaglineVerified": true,
+    "descriptionPublished": true,
+    "instructionsPublished": true,
+    "directTrialLinkVerified": true,
+    "priceVerifiedUsd": 9,
+    "trialSourceFreeVerified": true,
+    "legacyWalkthroughClearlyLabeled": true
+  },
+  "publicNativeSmoke": {
+    "fixture": "two-tables-happy.xlsx",
+    "action": "One Add my records file selection",
+    "automaticBothSources": true,
+    "worksheets": [
+      "Invoices",
+      "Payments"
+    ],
+    "sourceRows": 4,
+    "coveredRows": 4,
+    "matchedGroups": 1,
+    "amountMismatchGroups": 1,
+    "deltaCurrency": "USD",
+    "deltaCents": -2000,
+    "evidence": {
+      "reference": "00123",
+      "invoiceWorksheetRow": 4,
+      "paymentWorksheetRow": 2,
+      "invoiceOriginalAmount": "920",
+      "paymentOriginalAmount": "900"
+    },
+    "settingsCollapsed": true,
+    "numericReferenceInterpretationDisclosed": true,
+    "testedAppHtmlSha256": "576b3bfc8ed57bf519f02428b85183c3cb567331a2b3b095b215e2fa8def36b6"
+  },
+  "publicMaterialsUpdated": [
+    {
+      "kind": "edited existing promotion comment",
+      "url": "https://www.reddit.com/r/smallbusiness/comments/1wwpjlw/comment/19tp4xza12a3l/"
+    },
+    {
+      "kind": "edited existing post body",
+      "url": "https://www.reddit.com/r/alphaandbetausers/comments/1yebyhh/web_test_an_invoicepayment_csv_reviewer_with_your/"
+    },
+    {
+      "kind": "edited existing accounting post body",
+      "postId": "1ye26xb",
+      "observedVia": "https://www.reddit.com/r/AccountingDepartment/comments/1ye26xb/comment/19tpw313cpekk/"
+    }
+  ],
+  "customerWorkflowReply": {
+    "incomingUrl": "https://www.reddit.com/r/AccountingDepartment/comments/1ye26xb/comment/19tpw6iqnc3ya/",
+    "incomingSummary": "Reader enters checks directly in cash receipts in the AR module and does not export data to apply payments.",
+    "publishedReplyUrl": "https://www.reddit.com/r/AccountingDepartment/comments/1ye26xb/comment/19tpyiik7u8le/",
+    "replySummary": "Acknowledged that Reconcile would not improve that payment-entry step; it suits a separate comparison of independently maintained records with shared IDs. No push to create extra work or buy.",
+    "notBuyerOrSale": true
+  },
+  "revenue": {
+    "source": "Native itch.io project analytics",
+    "url": "https://itch.io/game/summary/5530024",
+    "observedLocalApprox": "2026-12-06 10:52 America/Detroit",
+    "grossRevenueUsd": 0,
+    "payments": 0,
+    "displayedViews": 27,
+    "displayedDownloads": 5,
+    "displayedSevenDayImpressions": 90,
+    "viewAndDownloadCaveat": "Counts contain internal and external activity; do not treat as unique organic visitors, customer trials, or payments.",
+    "incomeGoalMet": false
+  },
+  "connections": {
+    "googleSheets": "Development module with 14 mocked tests only; not activated; requires registered HTTPS origin, Google OAuth client/consent configuration and real customer-account read/disconnect verification.",
+    "activeCustomerPlatformConnections": false
+  },
+  "coordination": "Existing public GitHub trial remains earlier v1.1.1 and belongs to the parallel owner. Do not overwrite or launch duplicate channel/repository/PH campaign. Current v1.2 trial source is free through itch.io."
+}

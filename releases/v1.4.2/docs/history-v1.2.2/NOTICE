@@ -1,0 +1,72 @@
+Reconcile — Invoice & Payment Review
+Local file review edition 1.2.2
+
+Derived from Reconcile source commit:
+a7149febee6112c01a6743a61b462b43fcabfaaf
+
+Reconcile application code retains the Apache License, Version 2.0.
+Bundled ExcelJS 4.4.0 is MIT-licensed; see vendor/EXCELJS-LICENSE and
+vendor/PROVENANCE.md. Its license is not replaced by the application license.
+The underlying comparison engine and synthetic CSV sample inputs are retained.
+Import interpretation and evidence exports changed as described below.
+No upstream NOTICE file was present in the source snapshot.
+
+Changes made on 2026-11-24:
+- Removed optional AI controls, runtime imports and Firebase configuration.
+- Embedded the synthetic examples, JavaScript and styles into one HTML file.
+- Replaced sample fetches with local embedded sample text.
+- Added a restrictive no-network content policy and a visible license notice.
+- Added packaging instructions, source provenance and verification scripts.
+
+Changes made on 2026-12-06 (version 1.1.0):
+- Captured the selected reference, amount and currency column names per result.
+- Appended those names, any default currency, exact-ID rules, blank-ID rules and
+  per-source blank-ID row counts to each exported evidence row.
+- Preserved existing CSV column order, evidence rows, matching and amounts.
+- Updated sample output, regression checks and release documentation.
+
+Changes made on 2026-12-06 (version 1.1.1):
+- Retained the published 1.1.0 CSV schema and all nine appended context columns.
+- Added a ZIP export pairing that CSV with per-run JSON details including
+  column positions, source row counts and separate empty/whitespace-only counts.
+- Retired the opposite fictional source on the first successful personal import
+  while preserving failed imports and independently pending file reads.
+- Closed and cleared stale evidence dialogs when a review is invalidated.
+- Merged regression checks from both development branches and added CSV/JSON
+  agreement checks. Matching, amount parsing and arithmetic remain unchanged.
+
+Changes made on 2026-12-06 (version 1.2.0):
+- Added local XLSX parsing with the bundled ExcelJS 4.4.0 browser artifact,
+  bounded ZIP/XML inspection, and explicit handling of formula/ID hazards.
+- Added comma/tab/semicolon/pipe text parsing, BOM-aware UTF-16 support,
+  title/header/table detection, and optional worksheet/row/column ranges.
+- Added automatic comparison for recognizable inputs and two distinct named
+  invoice/payment worksheet tables supplying both source sides when available.
+- Required a currency column or an explicit supported source default; recorded
+  decimal/reference interpretation alongside original values and source locations.
+- Retained exact grouping in the underlying engine; no fuzzy matching, duplicate
+  aggregation, payment allocation, or currency conversion was added.
+- Added CSV report schema 1.2.0 and JSON details format 2, including selected
+  ranges, exclusion counts, mapped workbook metadata, and interpretation evidence.
+- Built the full and 25-row trial editions from common application source.
+- Included optional Google Sheets connector development source and architecture
+  notes. The connector is not activated and is not part of either HTML runtime.
+
+AI assistance was used to develop the code, documentation and packaging.
+The distributed application does not call an AI service.
+
+This notice is informational and does not modify the Apache-2.0 license.
+
+Changes made on 2026-12-06 (version 1.2.1):
+- Added namespace-scoped XML name normalization for the unchanged ExcelJS parser.
+- Preserved relationship aliases, source coordinates, styles and formula safeguards.
+- Represented CDATA as equivalent escaped text in the parser-only copy so literal values are retained.
+- Added focused importer and actual-edition regression coverage.
+- Retained comparison-engine bytes, CSV schema 1.2.0, JSON format 2, edition limits and local-only operation.
+
+Changes made on 2026-12-06 (version 1.2.2):
+- Clear explicit default currency and rediscover columns for replacement sources or different worksheet tables.
+- Retain confirmed mappings and currency when editing the same unchanged source table, including data-row range changes.
+- Restore named-workbook automatic loading after Clear files, while protecting pending reads and manual table choices.
+- Reject stale settings and prevent late asynchronous reads from replacing newer source selections.
+- Add nine compiled-workflow regression tests while retaining the complete namespace repair, comparison engine, CSV schema, JSON format and edition limits.

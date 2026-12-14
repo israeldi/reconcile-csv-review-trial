@@ -1,0 +1,42 @@
+{
+  "version": "1.2.1",
+  "scope": "unpublished repair package; publication recorded separately",
+  "automatedGate": {
+    "command": "node --test tests/*.test.mjs tests/*.test.js connectors/*.test.mjs",
+    "tests": 150,
+    "passed": 150,
+    "failed": 0,
+    "skipped": 0
+  },
+  "newImporterTests": 6,
+  "newCompiledEditionTests": 2,
+  "engineSha256": "753fa9d735c6985e1ac0c7274392e9439208f6503742503941effc388f5957ed",
+  "vendorSha256": "7e49da68588e250dbb8bba190d2caa8ab3787cc0284bda1d8b2f805c4df742c9",
+  "fixture": {
+    "path": "tests/fixtures/namespace-prefixed-two-tables.xlsx",
+    "sha256": "24cf549dee48ec01f8a09ee32f80b9bd14313f8df31e8a74de1975bfd1502660",
+    "origin": "Existing independent openpyxl two-tables-happy.xlsx, XML parts reserialized with Python ElementTree to generate standard explicit prefixes",
+    "expected": {
+      "sourceRows": 4,
+      "matches": 1,
+      "reviewGroups": 1,
+      "differenceCentsUSD": -2000,
+      "invoiceRows": [
+        4,
+        5
+      ],
+      "paymentRows": [
+        2,
+        3
+      ]
+    }
+  },
+  "preserved": {
+    "matchingEngineVersion": "1.1.1",
+    "csvReportVersion": "1.2.0",
+    "jsonDetailsFormat": 2,
+    "trialRowLimit": 25,
+    "fullRowLimit": 10000,
+    "activeCustomerConnections": false
+  }
+}

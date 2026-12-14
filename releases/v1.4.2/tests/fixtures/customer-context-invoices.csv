@@ -1,0 +1,3 @@
+reference,amount,currency,invoice_date,customer_id,customer_name
+CONTEXT-001,920.00,USD,2026-11-30,CUST-A,Fictional North
+CHECK-002,100.00,USD,2026-12-01,CUST-A,Fictional North

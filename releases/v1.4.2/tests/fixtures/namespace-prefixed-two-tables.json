@@ -1,0 +1,19 @@
+{
+  "path": "tests/fixtures/namespace-prefixed-two-tables.xlsx",
+  "sha256": "24cf549dee48ec01f8a09ee32f80b9bd14313f8df31e8a74de1975bfd1502660",
+  "origin": "Existing independent openpyxl two-tables-happy.xlsx, XML parts reserialized with Python ElementTree to generate standard explicit prefixes",
+  "expected": {
+    "sourceRows": 4,
+    "matches": 1,
+    "reviewGroups": 1,
+    "differenceCentsUSD": -2000,
+    "invoiceRows": [
+      4,
+      5
+    ],
+    "paymentRows": [
+      2,
+      3
+    ]
+  }
+}

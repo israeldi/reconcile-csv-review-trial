@@ -1,0 +1,112 @@
+TAP version 13
+# Subtest: row-limit offer: trial opens the purchase path at 26 rows and clears it when the range fits
+ok 1 - row-limit offer: trial opens the purchase path at 26 rows and clears it when the range fits
+  ---
+  duration_ms: 100.055543
+  type: 'test'
+  ...
+# Subtest: row-limit offer: 10000 selected rows qualify but 10001 do not imply a paid resolution
+ok 2 - row-limit offer: 10000 selected rows qualify but 10001 do not imply a paid resolution
+  ---
+  duration_ms: 323.89697
+  type: 'test'
+  ...
+# Subtest: row-limit offer: an unrelated range or header error clears the prior purchase callout
+ok 3 - row-limit offer: an unrelated range or header error clears the prior purchase callout
+  ---
+  duration_ms: 16.271561
+  type: 'test'
+  ...
+# Subtest: row-limit offer: Cancel, native dismissal and Clear files reset the visible notice
+ok 4 - row-limit offer: Cancel, native dismissal and Clear files reset the visible notice
+  ---
+  duration_ms: 19.73444
+  type: 'test'
+  ...
+# Subtest: row-limit offer: the next pending source is evaluated afresh and ignores the prior close event
+ok 5 - row-limit offer: the next pending source is evaluated afresh and ignores the prior close event
+  ---
+  duration_ms: 22.932947
+  type: 'test'
+  ...
+# Subtest: row-limit offer: delimiter re-read hides stale eligibility before a new parse failure
+ok 6 - row-limit offer: delimiter re-read hides stale eligibility before a new parse failure
+  ---
+  duration_ms: 17.617194
+  type: 'test'
+  ...
+# Subtest: row-limit offer: the full edition never shows an upgrade offer, including its own row-limit error
+ok 7 - row-limit offer: the full edition never shows an upgrade offer, including its own row-limit error
+  ---
+  duration_ms: 319.416926
+  type: 'test'
+  ...
+# Subtest: row-limit offer: the link is inside the modal, explicit and separate from any automatic request
+ok 8 - row-limit offer: the link is inside the modal, explicit and separate from any automatic request
+  ---
+  duration_ms: 20.037267
+  type: 'test'
+  ...
+# Subtest: full: successive main-picker selections retain the first file and export both sources
+ok 9 - full: successive main-picker selections retain the first file and export both sources
+  ---
+  duration_ms: 62.902433
+  type: 'test'
+  ...
+# Subtest: full: a main-picker table awaiting confirmation keeps its slot and retains its original values
+ok 10 - full: a main-picker table awaiting confirmation keeps its slot and retains its original values
+  ---
+  duration_ms: 20.815205
+  type: 'test'
+  ...
+# Subtest: full: standalone local vendor/app, CSP and no external resources
+ok 11 - full: standalone local vendor/app, CSP and no external resources
+  ---
+  duration_ms: 5.832844
+  type: 'test'
+  ...
+# Subtest: full: empty startup and explicitly loaded sample produce all original evidence
+ok 12 - full: empty startup and explicitly loaded sample produce all original evidence
+  ---
+  duration_ms: 15.390291
+  type: 'test'
+  ...
+# Subtest: trial: successive main-picker selections retain the first file and export both sources
+ok 13 - trial: successive main-picker selections retain the first file and export both sources
+  ---
+  duration_ms: 36.121076
+  type: 'test'
+  ...
+# Subtest: trial: a main-picker table awaiting confirmation keeps its slot and retains its original values
+ok 14 - trial: a main-picker table awaiting confirmation keeps its slot and retains its original values
+  ---
+  duration_ms: 19.4404
+  type: 'test'
+  ...
+# Subtest: trial: standalone local vendor/app, CSP and no external resources
+ok 15 - trial: standalone local vendor/app, CSP and no external resources
+  ---
+  duration_ms: 4.983571
+  type: 'test'
+  ...
+# Subtest: trial: empty startup and explicitly loaded sample produce all original evidence
+ok 16 - trial: empty startup and explicitly loaded sample produce all original evidence
+  ---
+  duration_ms: 16.918071
+  type: 'test'
+  ...
+# Subtest: bundle CSV equals standalone CSV and includes all rows regardless of filter/search
+ok 17 - bundle CSV equals standalone CSV and includes all rows regardless of filter/search
+  ---
+  duration_ms: 18.929923
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1239.969301

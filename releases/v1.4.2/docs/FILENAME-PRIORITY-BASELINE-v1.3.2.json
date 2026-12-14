@@ -1,0 +1,29 @@
+{
+  "baselineVersion": "1.3.2",
+  "execution": "New registered batch-file event regressions against unchanged released full and trial HTML; in-memory module with only file locations redirected",
+  "expectedFailureConfirmedBothEditions": true,
+  "results": [
+    {
+      "name": "full: filename priority keeps exclusive source roles and exported amounts in either selection order",
+      "passed": false,
+      "actual": "invoice-payments.csv",
+      "expected": "invoices.csv",
+      "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'invoice-payments.csv'\n- 'invoices.csv'\n          ^\n"
+    },
+    {
+      "name": "full: filename priority preserves the existing fallback when no unique exclusive role exists",
+      "passed": true
+    },
+    {
+      "name": "trial: filename priority keeps exclusive source roles and exported amounts in either selection order",
+      "passed": false,
+      "actual": "invoice-payments.csv",
+      "expected": "invoices.csv",
+      "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'invoice-payments.csv'\n- 'invoices.csv'\n          ^\n"
+    },
+    {
+      "name": "trial: filename priority preserves the existing fallback when no unique exclusive role exists",
+      "passed": true
+    }
+  ]
+}

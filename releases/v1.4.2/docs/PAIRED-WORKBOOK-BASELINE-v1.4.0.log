@@ -1,0 +1,46 @@
+✖ paired workbook preserves the oversized mate after a fitting invoice worksheet (278.820151ms)
+✖ paired workbook preserves the oversized mate after a fitting payment worksheet (134.839523ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 659.916724
+
+✖ failing tests:
+
+test at tests/bundle.test.mjs:1047:5
+✖ paired workbook preserves the oversized mate after a fitting invoice worksheet (278.820151ms)
+  AssertionError [ERR_ASSERTION]: The oversized paired worksheet must remain available in import settings: {"feedback":"First source ready. Add the other source to generate the review automatically.","left-row-count":"20 rows","right-row-count":"No file","import-issue":"","import-error":"","paste-error":""}
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///workspace/shared/reconcile-v1.4.1-paired-workbook-20261207/tests/bundle.test.mjs:1063:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/bundle.test.mjs:1047:5
+✖ paired workbook preserves the oversized mate after a fitting payment worksheet (134.839523ms)
+  AssertionError [ERR_ASSERTION]: The oversized paired worksheet must remain available in import settings: {"feedback":"First source ready. Add the other source to generate the review automatically.","left-row-count":"No file","right-row-count":"20 rows","import-issue":"","import-error":"","paste-error":""}
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///workspace/shared/reconcile-v1.4.1-paired-workbook-20261207/tests/bundle.test.mjs:1063:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
