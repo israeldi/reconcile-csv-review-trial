@@ -128,6 +128,10 @@ v1.1.1 CSV trial. Start with the versioned source above for the current product.
 
 ## Follow a worked example
 
+**[Keep leading zeros in invoice references when importing a CSV into Excel](examples/reference-leading-zeros/README.md)** —
+Try three fictional CSVs to see how `000418` and `418` create two unmatched groups,
+then use the original payment export to recover the exact match.
+
 **[Why equal invoice and payment totals still need review](https://israeldi.github.io/reconcile-matching-reference-totals/)**
 Compare two fictional six-row files and inspect a repeated reference that totals $100 on each side.
 
