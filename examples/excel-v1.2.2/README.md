@@ -2,6 +2,8 @@
 
 **Fictional records, recorded with Reconcile v1.2.2 on December 6, 2026.**
 
+**Working with your own spreadsheet?** [Open the current free browser trial](https://reconcile-spreadsheet-review.idiego612.chatgpt.site/try/) to review an XLSX or CSV file. For the prepared download, open the [Reconcile product page](https://idiego612.itch.io/reconcile-csv-review). You can also [subscribe to product release updates](https://israeldi.github.io/portfolio-release-feed/products/).
+
 Download the [example workbook](namespace-prefixed-two-tables.xlsx), then open the
 [frozen v1.2.2 browser trial](https://html-classic.itch.zone/html/21156658/index.html?v=1796579330).
 On GitHub, use **Download raw file** to save the workbook. If you downloaded the
@@ -21,8 +23,6 @@ The expected difference is **−USD 20**, calculated as payment minus invoice.
 5. Choose **CSV + review details** to download your review.
 
 [Watch the existing 52-second walkthrough](https://www.youtube.com/shorts/Mc5rJf0ISZ0).
-For the current release and your own records, use the
-[Reconcile product page](https://idiego612.itch.io/reconcile-csv-review).
 
 **Version boundary:** this repository's application and source remain the
 **v1.1.1 CSV trial**, which cannot import XLSX. Use the linked browser trial for
