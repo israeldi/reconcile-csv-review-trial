@@ -49,6 +49,9 @@ v1.4.3 source package. Its [checksums](https://github.com/israeldi/reconcile-csv
 [Download the same source ZIP](https://reconcile-spreadsheet-review.idiego612.chatgpt.site/downloads/reconcile-free-trial-v1.4.3-source.zip).
 [Previous v1.4.1 source release](https://github.com/israeldi/reconcile-csv-review-trial/releases/tag/v1.4.1) remains available.
 
+[Follow Reconcile trial releases in your feed reader (Atom)](https://github.com/israeldi/reconcile-csv-review-trial/releases.atom)
+for published versions and their release notes.
+
 ### Verify the free source download
 
 The project download contains the same files as the versioned source directory. On macOS or Linux, run
