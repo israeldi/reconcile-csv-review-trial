@@ -7,8 +7,14 @@
   "upstream_release_commit": "dc82f5bab0507e25127ac0127f29353c160a297f",
   "upstream_asset_sha256": "9b22826409cdd15bd700f3d8391d5deb5151db8fc6ada18192345c320d0c57ba",
   "files": {
-    "index.html": "4f3c0e647caab12a5eda29e64c4ceb27d4d25829ff5e3259b9b0cdaa01c29bac",
+    "index.html": "0db66b0068063950aef95f38bcb32fb72d4167a358d6b92bd642c972030641d6",
     "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
     "NOTICE": "1e735c6f732d6937e3ea162a20f51a11d9909551734e57d206e6cc72b5652c7d"
+  },
+  "pages_deployment_overlay": {
+    "index.html": {
+      "upstream_sha256": "4f3c0e647caab12a5eda29e64c4ceb27d4d25829ff5e3259b9b0cdaa01c29bac",
+      "change": "Added the canonical URL to the Pages HTML head."
+    }
   }
 }
