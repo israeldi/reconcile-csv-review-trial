@@ -11,6 +11,8 @@ preloaded review with four source rows. Inspect the original rows behind a
 customer-ID flag and a $20 amount difference. You can export the evidence from
 the example without supplying any files.
 
+**[Open the browser trial on GitHub Pages](https://israeldi.github.io/reconcile-csv-review-trial/)** — try the fictional invoice and payment example directly in your browser.
+
 **[Try Reconcile with your own files — free](https://reconcile-spreadsheet-review.idiego612.chatgpt.site/review/)** —
 a guided entry to the existing 25-selected-row-per-source browser trial. To open
 the import controls directly, [use the standalone trial](https://reconcile-spreadsheet-review.idiego612.chatgpt.site/try/).
