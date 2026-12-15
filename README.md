@@ -6,6 +6,11 @@ and pasted tables. It reviews exact shared references, amount differences and
 customer-ID flags, with customer details, dates and memos available as context.
 File contents are processed in your browser.
 
+**[Try the live fictional example](https://reconcile-spreadsheet-review.idiego612.chatgpt.site/walkthrough/)** — open a
+preloaded review with four source rows. Inspect the original rows behind a
+customer-ID flag and a $20 amount difference. You can export the evidence from
+the example without supplying any files.
+
 **[Try Reconcile with your own files — free](https://reconcile-spreadsheet-review.idiego612.chatgpt.site/review/)** —
 a guided entry to the existing 25-selected-row-per-source browser trial. To open
 the import controls directly, [use the standalone trial](https://reconcile-spreadsheet-review.idiego612.chatgpt.site/try/).
