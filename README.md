@@ -131,6 +131,10 @@ v1.1.1 CSV trial. Start with the versioned source above for the current product.
 
 ## Follow a worked example
 
+**[See how spaces and case affect invoice matching](examples/reference-spaces-and-case/README.md)** —
+Compare four fictional pairs under the three reference rules. See the original and
+comparison IDs, including the pair that still differs by leading zeros.
+
 **[Keep leading zeros in invoice references when importing a CSV into Excel](examples/reference-leading-zeros/README.md)** —
 Try three fictional CSVs to see how `000418` and `418` create two unmatched groups,
 then use the original payment export to recover the exact match.
