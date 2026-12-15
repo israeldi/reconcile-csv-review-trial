@@ -1,0 +1,14 @@
+{
+  "name": "Reconcile free browser trial",
+  "version": "1.4.3",
+  "edition": "free-browser-trial",
+  "first_party_project": "https://github.com/israeldi/reconcile-csv-review-trial",
+  "upstream_release": "https://github.com/israeldi/reconcile-csv-review-trial/releases/tag/v1.4.3",
+  "upstream_release_commit": "dc82f5bab0507e25127ac0127f29353c160a297f",
+  "upstream_asset_sha256": "9b22826409cdd15bd700f3d8391d5deb5151db8fc6ada18192345c320d0c57ba",
+  "files": {
+    "index.html": "4f3c0e647caab12a5eda29e64c4ceb27d4d25829ff5e3259b9b0cdaa01c29bac",
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "NOTICE": "1e735c6f732d6937e3ea162a20f51a11d9909551734e57d206e6cc72b5652c7d"
+  }
+}
