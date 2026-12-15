@@ -2,6 +2,8 @@
 
 An invoice reference such as `000418` may be stored as text in a CSV. If Excel converts that field to a number, the next export can contain `418`. Reconcile compares the reference text from both inputs, so that change can produce a missing payment and a payment without a matching invoice, even when both show $100.
 
+[Run the Python notebook on Kaggle](https://www.kaggle.com/code/israeldiegoguerra/keep-leading-zeros-in-invoice-references) to compare the two reference values with standard-library Python and see which amount differences stay the same.
+
 ## Reproduce the difference in the free browser trial
 
 1. Download the [fictional invoice CSV](invoices.csv) and the [payment CSV after conversion](payments-after-conversion.csv) using each file’s **Raw** download. Keep the CSV contents as supplied.
